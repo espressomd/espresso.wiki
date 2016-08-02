@@ -13,7 +13,7 @@ Examples: ``class File;``, ``struct ParticleProperties;``.
 Methods and free functions names should be lower case, and use underscore notation
 if they contain multiple words.  They should include
 a verb if they do something. Example:
-## Data memebers
+## Data members
 Data members should use underscores. E.g. `struct Particle { int type_id; };`
 The name of private data members should start with `m_`, e.g. `class A { int m_private_member; };`
 
