@@ -1,4 +1,4 @@
-# Namespaces and user define names
+# Namespaces and user defined names
 ## Namespaces
 Namespaces are CamelCase. Namespaces should represent logical parts of
 the code, for example all classes and functions that implement a specific
