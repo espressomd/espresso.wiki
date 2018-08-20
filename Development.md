@@ -15,7 +15,7 @@ pypresso --gdb my_script.py
 To pass additional arguments, you can do
 ```
 pypresso --TOOL=<ADITIONAL_ARUGMENTS> <OTHER_ARGUMENTS>
-```,
+```
 e.g. to use `gdb` and directly run the program until main, you can use
 ```
 pypresso --gdb="--exec=start" my_script.py
