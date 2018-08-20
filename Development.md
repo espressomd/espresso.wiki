@@ -7,7 +7,7 @@ Espresso. Currently supported are `gdb`, `lldb`, `valgrind`, `cuda-gdb`,
 `cuda-memcheck`. They can be used like
 ```
 pypresso --<TOOL> <OTHER_ARGS>
-```,
+```
 e.g. do use `gdb` to debug Espresso running `my_script.py`, you can issue
 ```
 pypresso --gdb my_script.py
