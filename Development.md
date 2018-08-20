@@ -23,7 +23,7 @@ pypresso --gdb="--exec=start" my_script.py
 
 # Ccache
 When developing on Espresso build times can be
-reduced by using ccache. Starting from cmake 3.4
+reduced by using [ccache](https://ccache.samba.org/). Starting from cmake 3.4
 This can be easily configured as a cmake compiler
 launcher by running
 ```
