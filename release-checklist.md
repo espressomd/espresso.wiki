@@ -1,3 +1,4 @@
+
 # Release checklist
 
 ## May change repository
@@ -6,29 +7,29 @@
    * Update CI containers to recent version of libs and distributions
       + There should be CI for a current and a previous or LTS release
       + Still older distribution releases can be removed from CI
-      + There shuold be containers for the current and previous CUDA version
-   * Check Python modules version in [`/requirements.txt`](python/requirements.txt)
-   * Check CMake version in [`/CMakeLists.txt`](python/CMakeLists.txt)
-   * Check contributors in [`/AUTHORS`](python/AUTHORS)
-      + relevant script: [`find_potentially_missing_authors`](python/maintainer/find_potentially_missing_authors)
+      + There should be containers for the current and previous CUDA version
+   * Check Python modules version in [`/requirements.txt`](https://github.com/espressomd/espresso/blob/python/requirements.txt)
+   * Check CMake version in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
+   * Check contributors in [`/AUTHORS`](https://github.com/espressomd/espresso/blob/python/AUTHORS)
+      + relevant script: [`/maintainer/find_potentially_missing_authors`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors)
       + The result has to be checked manually, since some people commit
         using different names/addresses
       + Update names of core developers if applicable
    
 ### For all releases   
-   * Update NEWS file to include release notes for current release
+   * Update [`/NEWS`](https://github.com/espressomd/espresso/blob/python/NEWS) file to include release notes for current release
    * Check tutorials and samples
-      + Manually run the scripts in samples/
-      + Manually run the tutorials in doc/tutorials using ipython
+      + Manually run the scripts in [`/samples/`](https://github.com/espressomd/espresso/tree/python/samples)
+      + Manually run the tutorials in [`/doc/tutorials/`](https://github.com/espressomd/espresso/tree/python/doc/tutorials) using IPython
    * Spell and grammar check comments and docs
-      + relevant thread: #2216
+      + relevant thread: [#2216](https://github.com/espressomd/espresso/pull/2216)
    * Check and fix copyright headers
-      + Update existing headers to include copyright for current yera:
-        maintainer/update_headers.sh. Edit the current year in the 
+      + Update existing headers to include copyright for current year:
+        [`/maintainer/update_header.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/update_header.sh). Edit the current year in the 
         sed-expression
-      + Header tempalte for new headers: maintainer/header_template.txt
-      + Add headers to files that don't have one: maintainer/add_missing_headers.sh
-      + relevant threads: #2198, #1421
+      + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
+      + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
+      + relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
    * Make and test Tarball
       + Manually unpack, configure, make check from tarball
       + Manually test installation `make check_cmake_install`
@@ -40,4 +41,3 @@
    * Tag release
    * Build and deploy static Sphinx documentation and tutorials to [espressomd.org/html/doc](http://espressomd.org/html/doc/)
    * Publish release notes on website and mailing list
-
