@@ -1,0 +1,43 @@
+# Release checklist
+
+## May change repository
+
+### For new-features releases:
+   * Update CI containers to recent version of libs and distributions
+      + There should be CI for a current and a previous or LTS release
+      + Still older distribution releases can be removed from CI
+      + There shuold be containers for the current and previous CUDA version
+   * Check Python modules version in [`/requirements.txt`](python/requirements.txt)
+   * Check CMake version in [`/CMakeLists.txt`](python/CMakeLists.txt)
+   * Check contributors in [`/AUTHORS`](python/AUTHORS)
+      + relevant script: [`find_potentially_missing_authors`](python/maintainer/find_potentially_missing_authors)
+      + The result has to be checked manually, since some people commit
+        using different names/addresses
+      + Update names of core developers if applicable
+   
+### For all releases   
+   * Update NEWS file to include release notes for current release
+   * Check tutorials and samples
+      + Manually run the scripts in samples/
+      + Manually run the tutorials in doc/tutorials using ipython
+   * Spell and grammar check comments and docs
+      + relevant thread: #2216
+   * Check and fix copyright headers
+      + Update existing headers to include copyright for current yera:
+        maintainer/update_headers.sh. Edit the current year in the 
+        sed-expression
+      + Header tempalte for new headers: maintainer/header_template.txt
+      + Add headers to files that don't have one: maintainer/add_missing_headers.sh
+      + relevant threads: #2198, #1421
+   * Make and test Tarball
+      + Manually unpack, configure, make check from tarball
+      + Manually test installation `make check_cmake_install`
+   * Test builds on i386 and some big-endian architectures 
+
+## No changes after this
+
+   * Fork to version branch
+   * Tag release
+   * Build and deploy static Sphinx documentation and tutorials to [espressomd.org/html/doc](http://espressomd.org/html/doc/)
+   * Publish release notes on website and mailing list
+
