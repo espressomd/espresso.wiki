@@ -34,6 +34,7 @@
       + Manually unpack, configure, make check from tarball
       + Manually test installation `make check_cmake_install`
    * Test builds on i386 and some big-endian architectures 
+   * Check base version in `src/config/version.hpp.in`
 
 ## No changes after this
 
