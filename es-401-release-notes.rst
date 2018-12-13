@@ -14,34 +14,46 @@ ticket numbers on http://github.com/espressomd/espresso
 
 Physics related corrections:
   * The GPU lattice Boltzmann method produced incorrect results when
-    EXTERNAL_FORCES was not declared in myconfig.hpp (#2241)
+    EXTERNAL_FORCES was not declared in myconfig.hpp.
+    This issue was present since around June 2018 (#2241)
 
   * The temperature fluctuations for the GPU lattice Boltzmann implementation
     were larger than the ones for the Cpu lattice Boltzmann implementation.
     The cause was likely weak or incorrect random number generation.
-    The issue was resolved by using library code for a counter-based
+    It is not clear since when this issue existed.
+    It has been resolved by using library code for a counter-based
     random number generator (Philox) rather than the existing custom code.
 
   * Particles create by the reaction algorithm were created at rest.
     When combined with MD integration between reaction moves, this might
-    lead for a temporary lowering of the temperature. Particles are now
-    inserted with a random velocity drawn from the Maxwell-Boltzmann
-    distribution (#2377).
+    lead for a temporary lowering of the temperature. 
+    This was the case since the introduction of the feature.
+    Particles are now inserted with a random velocity drawn from the 
+    Maxwell-Boltzmann distribution (#2377).
 
-  * The torque on self-propelled particles in a lattice-Boltzmann
-    fluid was incorrect due to a sign error in the ENGINE feature (#2383)
+  * Under some conditions, the torque on self-propelled particles 
+    in a lattice-Boltzmann fluid was incorrect due to a sign error in the 
+    ENGINE feature. This was the case since the introduction of the feature
+    (#2383)
 
   * The SimplePore shape was incorrect (#2379)
   
-  * The parameters passed to some features were narrowed to single precision.
-    I.e., the values used for only accurate up to the 7th-8th significant digit.
+  * The parameters passed from Python to some features were narrowed to single 
+    precision. I.e., the values used were only accurate up to the 7th-8th 
+    significant digit. Further calculations with those values still were
+    done using double precision.
     Classes backed by the script interface were affected. This includes
-    shapes, LB boundaries, pair criteria and the collision detection (#2379)
+    shapes, LB boundaries, pair criteria and the collision detection.
+    This issue was likely present since the introduction of Python support
+    for the relevant features. (#2379)
   
-  * Forces on LB boundaries were incorrect for the CPU LB implementation
-    (#2366)
+  * Forces on LB boundaries retrieved via the LbBoundary.get_force() method
+    in a Python script were incorrect for the CPU LB implementation.
+    The GPU implementation was not affected.
+    It is not clear, when the issue was introduced. (#2366)
 
-  * In some cases, the Widdom insertion scheme did not fulfil detailed balance (#2294)
+  * In some cases, the Widdom insertion scheme did not fulfil detailed balance 
+    (#2294)
 
 
 Further general corrections and improvements:
@@ -58,7 +70,6 @@ Further general corrections and improvements:
   * Prevent access to non-existent lb nodes from Python
   
   * Opengl wildcard imports + mac fix  (#2295)
-
 
 
 Documentation and tutorials corrections and improvements: 
