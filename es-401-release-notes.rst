@@ -23,23 +23,23 @@ Physics related corrections:
     random number generator (Philox) rather than the existing custom code.
 
   * Particles create by the reaction algorithm were created at rest.
-  When combined with MD integration between reaction moves, this might
-  lead for a temporary lowering of the temperature. Particles are now
-  inserted with a random velocity drawn from the Maxwell-Boltzmann
-  distribution (#2377).
+    When combined with MD integration between reaction moves, this might
+    lead for a temporary lowering of the temperature. Particles are now
+    inserted with a random velocity drawn from the Maxwell-Boltzmann
+    distribution (#2377).
 
   * The torque on self-propelled particles in a lattice-Boltzmann
-  fluid was incorrect due to a sign error in the ENGINE feature (#2383)
+    fluid was incorrect due to a sign error in the ENGINE feature (#2383)
 
   * The SimplePore shape was incorrect (#2379)
   
   * The parameters passed to some features were narrowed to single precision.
-  I.e., the values used for only accurate up to the 7th-8th significant digit.
-  Classes backed by the script interface were affected. This includes
-  shapes, LB boundaries, pair criteria and the collision detection (#2379)
+    I.e., the values used for only accurate up to the 7th-8th significant digit.
+    Classes backed by the script interface were affected. This includes
+    shapes, LB boundaries, pair criteria and the collision detection (#2379)
   
   * Forces on LB boundaries were incorrect for the CPU LB implementation
-  (#2366)
+    (#2366)
 
   * In some cases, the Widdom insertion scheme did not fulfil detailed balance (#2294)
 
@@ -53,7 +53,7 @@ Further general corrections and improvements:
   * Support checkpointing of the collision detection parameters (#2342)
   
   * Virtual sites tracers: don't complain about missing lb for non-virtual 
-  part (#2341)
+    part (#2341)
   
   * Prevent access to non-existent lb nodes from Python
   
@@ -81,7 +81,7 @@ Build system and platform related corrections and improvements:
   * Properly detect CUDA libraries if multiple are available (#2352)
 
   * Guard tests and compilation for different feature sets
-  in myconfig.hpp (#2344, #2326, #2350, #2349, #2335, #2337, #2266)
+    in myconfig.hpp (#2344, #2326, #2350, #2349, #2335, #2337, #2266)
 
   * install libH5mdCore (#2277)
   
