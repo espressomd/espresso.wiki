@@ -24,9 +24,11 @@ Physics related corrections:
     It has been resolved by using library code for a counter-based
     random number generator (Philox) rather than the existing custom code.
 
-  * Particles which were moved with the configuration changing moves (MC) implemented in the reaction ensemble module did not get assigned a random velocity. This was not a problem if you were looking at observables which do not depend on velocity.
+  * Particles which were moved with the configuration changing moves (MC) implemented in the reaction ensemble 
+    module did not get assigned a random velocity. This was not a problem if you were looking at observables 
+    which do not depend on velocity.
     
-   * Particles which were created in the Reaction Ensemble module were assigned a random velocity wich was not distributed according to the Maxwell-Boltzmann distr. This was not a problem if you were looking at observables which do not depend on velocity. If you looked at velocity dependent observables but used a thermostat for thermalization before taking a sample you are also fine.  (#2377).
+  * Particles which were created in the Reaction Ensemble module were assigned a random velocity wich was not distributed according to the Maxwell-Boltzmann distr. This was not a problem if you were looking at observables which do not depend on velocity. If you looked at velocity dependent observables but used a thermostat for thermalization before taking a sample you are also fine.  (#2377).
 
   * Under some conditions, the torque on self-propelled particles 
     in a lattice-Boltzmann fluid was incorrect due to a sign error in the 
@@ -55,71 +57,71 @@ Physics related corrections:
 
 Further general corrections and improvements:
   
-  * Allow neutral systems in reaction ensemble (#2378)
+* Allow neutral systems in reaction ensemble (#2378)
 
-  * Support re-tuning the dipolar p3m method (#2351, #1937)
+* Support re-tuning the dipolar p3m method (#2351, #1937)
   
-  * Support checkpointing of the collision detection parameters (#2342)
+* Support checkpointing of the collision detection parameters (#2342)
   
-  * Virtual sites tracers: don't complain about missing lb for non-virtual 
+* Virtual sites tracers: don't complain about missing lb for non-virtual 
     part (#2341)
   
-  * Prevent access to non-existent lb nodes from Python
+* Prevent access to non-existent lb nodes from Python
   
-  * Opengl wildcard imports + mac fix  (#2295)
+* Opengl wildcard imports + mac fix  (#2295)
 
 
 Documentation and tutorials corrections and improvements: 
 
-  * Mention how to read h5md files in the docs (#2353)
+* Mention how to read h5md files in the docs (#2353)
 
-  * Correct docs for setting the skin (#2340)
+* Correct docs for setting the skin (#2340)
 
-  * Corrections to the Lennard-Jones tutorial (#2339)
+* Corrections to the Lennard-Jones tutorial (#2339)
 
-  * doc: Fixed Gay-Bern formula (#2234)
+* doc: Fixed Gay-Bern formula (#2234)
 
-  * Update PDF of tutorial 6 with bibliography (#2285)
+* Update PDF of tutorial 6 with bibliography (#2285)
 
 
 Build system and platform related corrections and improvements:
 
-  * Fix Cython detection on Fedora 29 (#2371)
+* Fix Cython detection on Fedora 29 (#2371)
 
-  * Properly detect CUDA libraries if multiple are available (#2352)
+* Properly detect CUDA libraries if multiple are available (#2352)
 
-  * Guard tests and compilation for different feature sets
-    in myconfig.hpp (#2344, #2326, #2350, #2349, #2335, #2337, #2266)
+* Guard tests and compilation for different feature sets
+  in myconfig.hpp (#2344, #2326, #2350, #2349, #2335, #2337, #2266)
 
-  * install libH5mdCore (#2277)
+* install libH5mdCore (#2277)
   
-  * Fix MPI on Ubuntu 18.04 with CUDA (#2271)
+* Fix MPI on Ubuntu 18.04 with CUDA (#2271)
   
-  * Fix PARTIAL_PERIODIC on big-endian platforms (#2259)
+* Fix PARTIAL_PERIODIC on big-endian platforms (#2259)
 
-  * Fixes for OpenSUSE rpm build (#2255)
+* Fixes for OpenSUSE rpm build (#2255)
 
-  * ctest: add ARGS option to custom 'make check' (#2252)
+* ctest: add ARGS option to custom 'make check' (#2252)
   
-  * cmake: workaround for cmake bug#18349 (#2244)
+* cmake: workaround for cmake bug#18349 (#2244)
 
-  * Remove some superfluous executable bits (#2242)
+* Remove some superfluous executable bits (#2242)
   
-  * Silence arm32 warnings (#2267)
+* Silence arm32 warnings (#2267)
   
-  * Fix unit test without SSE instructions (#2265)
+* Fix unit test without SSE instructions (#2265)
 
 Improved testing:
 
-  * Test the LB thermostat (#2391, #2362)
+* Test the LB thermostat (#2391, #2362)
   
-  * Better stability of the LB test (#2360)
+* Better stability of the LB test (#2360)
   
-  * testsuite: fix checkpoint test (#2336)
+* testsuite: fix checkpoint test (#2336)
   
-  * Test the installation routine (#2268)
+* Test the installation routine (#2268)
 
-  * Improved testing of the cylindrical lb profile observables (#2272)
+* Improved testing of the cylindrical lb profile observables (#2272)
   
-  * testsuite: Check planar shear profile of LB (#2263)
+* testsuite: Check planar shear profile of LB (#2263)
 
