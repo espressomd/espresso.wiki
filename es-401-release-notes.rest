@@ -24,12 +24,9 @@ Physics related corrections:
     It has been resolved by using library code for a counter-based
     random number generator (Philox) rather than the existing custom code.
 
-  * Particles create by the reaction algorithm were created at rest.
-    When combined with MD integration between reaction moves, this might
-    lead for a temporary lowering of the temperature. 
-    This was the case since the introduction of the feature.
-    Particles are now inserted with a random velocity drawn from the 
-    Maxwell-Boltzmann distribution (#2377).
+  * Particles which were moved with the configuration changing moves (MC) implemented in the reaction ensemble module did not get assigned a random velocity. This was not a problem if you were looking at observables which do not depend on velocity.
+    
+   * Particles which were created in the Reaction Ensemble module were assigned a random velocity wich was not distributed according to the Maxwell-Boltzmann distr. This was not a problem if you were looking at observables which do not depend on velocity. If you looked at velocity dependent observables but used a thermostat for thermalization before taking a sample you are also fine.  (#2377).
 
   * Under some conditions, the torque on self-propelled particles 
     in a lattice-Boltzmann fluid was incorrect due to a sign error in the 
