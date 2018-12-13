@@ -64,7 +64,7 @@ Further general corrections and improvements:
 * Support checkpointing of the collision detection parameters (#2342)
   
 * Virtual sites tracers: don't complain about missing lb for non-virtual 
-    part (#2341)
+  part (#2341)
   
 * Prevent access to non-existent lb nodes from Python
   
