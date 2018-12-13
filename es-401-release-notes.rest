@@ -51,7 +51,7 @@ Physics related corrections:
     The GPU implementation was not affected.
     It is not clear, when the issue was introduced. (#2366)
 
-  * In highly dense systems, the Widdom insertion scheme reported wrong values
+  * In highly dense systems, the Wisdom insertion scheme reported wrong values
     (#2294)
 
 
