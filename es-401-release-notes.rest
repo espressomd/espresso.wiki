@@ -57,6 +57,8 @@ Physics related corrections:
 
 Further general corrections and improvements:
   
+* Fix restoring checkpointed simulations which contain exclusions (#2418)
+
 * Allow neutral systems in reaction ensemble (#2378)
 
 * Support re-tuning the dipolar p3m method (#2351, #1937)
@@ -70,6 +72,9 @@ Further general corrections and improvements:
   
 * Opengl wildcard imports + mac fix  (#2295)
 
+* Fix segfaults in virtual sites based collision detection schemes on more than one processor core (#2195)
+
+* Fixed find_current_cell() (#2410)
 
 Documentation and tutorials corrections and improvements: 
 
@@ -124,4 +129,8 @@ Improved testing:
 * Improved testing of the cylindrical lb profile observables (#2272)
   
 * testsuite: Check planar shear profile of LB (#2263)
+
+* Test builds without optional dependencies (#2406)
+
+* Test builds on non-Amd64 architectures (#2401)
 
