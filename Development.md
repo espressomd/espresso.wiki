@@ -30,3 +30,25 @@ launcher by running
 cmake -DCMAKE_CXX_COMPILER_LAUNCHER=ccache .
 ```
 in the build dir.
+
+# Applying formatting locally
+
+To apply the formatting enforced in the CI on your local tree, you can run
+```
+maintainer/CI/fix_style.sh
+```
+from the Espresso source tree. This requires Clang 6.0 and autoepep8 0.9.1.
+If your distro has a different version of autopep8, you can use virtualenv as follows to create an environment with the correct version.
+```
+virtualenv es-ci
+. es-ci/bin/activate.sh
+pip install autopep8==0.9.1
+```
+This will create a directory es-ci. You can use a different name.
+To activate it for the current shell:
+```
+. es-ci/bin/activate
+```
+Tested on Ubuntu 18.04.
+
+
