@@ -54,6 +54,7 @@ Physics related corrections:
   * In highly dense systems, the Wisdom insertion scheme reported wrong values
     (#2294)
 
+  * Fixed the Gay-Berne potential for sigma != 1. Downgraded the GAY_BERNE feature to an experimental feature due to insufficient testing (#2424)
 
 Further general corrections and improvements:
   
@@ -75,6 +76,8 @@ Further general corrections and improvements:
 * Fix segfaults in virtual sites based collision detection schemes on more than one processor core (#2195)
 
 * Fixed find_current_cell() (#2410)
+
+* Fixed coordinate folding for corner cases (0 - epsilon on 32 bit architectures) (#2415)
 
 Documentation and tutorials corrections and improvements: 
 
@@ -116,6 +119,11 @@ Build system and platform related corrections and improvements:
   
 * Fix unit test without SSE instructions (#2265)
 
+* Turn of ScaFaCoS support by default. Has to be enabled explicitly using -DWITH_SCAFACOS=on in CMake. (#2417)
+
+* Fix builds with the Gnu Scientific Library in non-standard locations (#2429)
+
+
 Improved testing:
 
 * Test the LB thermostat (#2391, #2362)
@@ -133,4 +141,8 @@ Improved testing:
 * Test builds without optional dependencies (#2406)
 
 * Test builds on non-Amd64 architectures (#2401)
+
+* Improved test coverage of the Wang-Landau reaction ensemble (#2404)
+
+* Testing of the electrostatic pressure (#2409)
 
