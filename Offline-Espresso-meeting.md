@@ -10,12 +10,17 @@ If you want to discuss an issue feel free to at it to the List in the next secti
 
 ## Date
 
-The scheduled date for the next meeting is the 30. Oct. 2018, 10:30am.
+The scheduled date for the next meeting is Jan 22nd.
 
-## Agenda for next me
+## Agenda for next meeting
 
-1. Progress on Espresso Paper (@fweik)
-2. Status on Bugfix release, tickets see https://github.com/espressomd/espresso/milestone/3
+* Droppping support for older distros
+
+* Removal of features without a Python interface
+
+* Progress on current projects (lb, ghosts, local_paritlces[], tutorials testing)
+
+
 
 # Proceedings of the Espresso meeting
 - [2018-09-11](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2018-09-11)
