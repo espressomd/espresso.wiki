@@ -30,11 +30,31 @@
       + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
       + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
       + relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
-   * Make and test Tarball
+   * Make and test tarball
+      + Push the release to a new branch in the main repository
+      + Make the tarball using the script below
       + Manually unpack, configure, make check from tarball
       + Manually test installation `make check_cmake_install`
    * Test builds on i386 and some big-endian architectures 
    * Check base version in `src/config/version.hpp.in`
+
+#### Making the tarball
+```bash
+release="4.0.1"
+tarball="espresso-${release}.tar.gz"
+# fetch the bash script
+cd /work/jgrad/git
+mkdir git-archive-all
+git clone https://github.com/meitar/git-archive-all.sh.git git-archive-all
+# tar the release branch
+cd /work/jgrad/git/espresso-fork
+git fetch upstream ${release}
+git checkout ${release}
+git merge upstream/${release}
+bash ../git-archive-all/git-archive-all.sh --format tar.gz --prefix "espresso/" ${tarball}
+# sign the tarball
+gpg --output ${tarball}.sig --detach-sig ${tarball}
+```
 
 ## No changes after this
 
