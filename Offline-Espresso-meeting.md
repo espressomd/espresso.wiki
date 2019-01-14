@@ -16,10 +16,13 @@ The scheduled date for the next meeting is Jan 22nd.
 
 * Droppping support for older distros
 
+* When/how to end Python 2 support?
+
 * Removal of features without a Python interface
 
 * Progress on current projects (lb, ghosts, local_paritlces[], tutorials testing)
 
+* Planning next coding day
 
 
 # Proceedings of the Espresso meeting
