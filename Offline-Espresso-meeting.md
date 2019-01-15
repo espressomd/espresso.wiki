@@ -19,6 +19,9 @@ The scheduled date for the next meeting is Jan 22nd.
 * When/how to end Python 2 support?
 
 * Removal of features without a Python interface
+  - GHMC
+  - NEMD
+  - MEMD
 
 * Progress on current projects (lb, ghosts, local_paritlces[], tutorials testing)
 
