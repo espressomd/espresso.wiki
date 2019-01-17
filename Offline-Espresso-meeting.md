@@ -27,6 +27,7 @@ The scheduled date for the next meeting is Jan 22nd.
 
 * Planning next coding day
 
+* New Espresso HiWi
 
 # Proceedings of the Espresso meeting
 - [2018-09-11](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2018-09-11)
