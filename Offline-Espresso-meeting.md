@@ -14,6 +14,8 @@ The scheduled date for the next meeting is Jan 22nd.
 
 ## Agenda for next meeting
 
+* I386 issues and 4.0.1
+
 * Droppping support for older distros
 
 * When/how to end Python 2 support?
