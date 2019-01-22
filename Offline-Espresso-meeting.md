@@ -10,27 +10,11 @@ If you want to discuss an issue feel free to at it to the List in the next secti
 
 ## Date
 
-The scheduled date for the next meeting is Jan 22nd.
+The scheduled date for the next meeting is Feb 12th.
 
 ## Agenda for next meeting
 
-* I386 issues and 4.0.1
-
-* Droppping support for older distros
-
-* When/how to end Python 2 support?
-
-* Removal of features without a Python interface
-  - GHMC
-  - NEMD
-  - MEMD
-
-* Progress on current projects (lb, ghosts, local_paritlces[], tutorials testing)
-
-* Planning next coding day
-
-* New Espresso HiWi
-
 # Proceedings of the Espresso meeting
+- [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
 - [2018-09-11](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2018-09-11)
 
