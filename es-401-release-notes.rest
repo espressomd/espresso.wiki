@@ -28,7 +28,7 @@ Physics related corrections:
     module did not get assigned a random velocity. This was not a problem if you were looking at observables 
     which do not depend on velocity.
     
-  * Particles which were created in the Reaction Ensemble module were assigned a random velocity wich was not distributed according to the Maxwell-Boltzmann distr. This was not a problem if you were looking at observables which do not depend on velocity. If you looked at velocity dependent observables but used a thermostat for thermalization before taking a sample you are also fine.  (#2377).
+  * Particles which were created in the Reaction Ensemble module were assigned a random velocity which was not distributed according to the Maxwell-Boltzmann distribution. This was not a problem if you were looking at observables which do not depend on velocity. If you looked at velocity dependent observables but used a thermostat for thermalization before taking a sample you are also fine.  (#2377).
 
   * Under some conditions, the torque on self-propelled particles 
     in a lattice-Boltzmann fluid was incorrect due to a sign error in the 
@@ -51,7 +51,7 @@ Physics related corrections:
     The GPU implementation was not affected.
     It is not clear, when the issue was introduced. (#2366)
 
-  * In highly dense systems, the Wisdom insertion scheme reported wrong values
+  * In highly dense systems, the Widdom insertion scheme reported wrong values
     (#2294)
 
   * Fixed the Gay-Berne potential for sigma != 1. Downgraded the GAY_BERNE feature to an experimental feature due to insufficient testing (#2424)
@@ -62,7 +62,7 @@ Further general corrections and improvements:
 
 * Allow neutral systems in reaction ensemble (#2378)
 
-* Support re-tuning the dipolar p3m method (#2351, #1937)
+* Support re-tuning the dipolar P3M method (#2351, #1937)
   
 * Support checkpointing of the collision detection parameters (#2342)
   
@@ -75,7 +75,7 @@ Further general corrections and improvements:
 
 * Fix segfaults in virtual sites based collision detection schemes on more than one processor core (#2195)
 
-* Fixed find_current_cell() (#2410)
+* Fixed find_current_cell() and particle deletion (#2410, #2441)
 
 * Fixed coordinate folding for corner cases (0 - epsilon on 32 bit architectures) (#2415)
 
@@ -119,9 +119,11 @@ Build system and platform related corrections and improvements:
   
 * Fix unit test without SSE instructions (#2265)
 
-* Turn of ScaFaCoS support by default. Has to be enabled explicitly using -DWITH_SCAFACOS=on in CMake. (#2417)
+* Turn off ScaFaCoS support by default. Has to be enabled explicitly using -DWITH_SCAFACOS=on in CMake. (#2417)
 
 * Fix builds with the Gnu Scientific Library in non-standard locations (#2429)
+
+* Resolve some floating point rounding issues on I386 32-bit (#2454)
 
 
 Improved testing:
