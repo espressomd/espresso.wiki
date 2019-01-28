@@ -14,6 +14,8 @@ The scheduled date for the next meeting is Feb 12th.
 
 ## Agenda for next meeting
 
+- CI quality assurance, resposibilities and documentation.
+
 # Proceedings of the Espresso meeting
 - [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
 - [2018-09-11](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2018-09-11)
