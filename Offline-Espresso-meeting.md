@@ -17,6 +17,8 @@ The scheduled date for the next meeting is Feb 12th.
 - CI quality assurance, responsibilities and documentation.
 - assign coding day tasks
 - discuss which material could be presented at the [deRSE19](https://www.de-rse.org/en/conf2019/call.html) (poster, short talk: deadline Feb 28th)
+- should we try to make a bigger effort to include off-site users into the meeting
+  (announce on ML, post minutes, ...)
 
 # Proceedings of the Espresso meeting
 - [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
