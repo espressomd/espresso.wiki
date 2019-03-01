@@ -14,7 +14,7 @@ The scheduled date for the next meeting is March 5th.
 
 ## Agenda for next meeting
 
-- What's new with C+14
+- What's new with C++14
 
 # Proceedings of the Espresso meeting
 - [2019-02-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-02-12)
