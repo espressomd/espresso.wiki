@@ -14,11 +14,11 @@ The scheduled date for the next meeting is March 5th.
 
 ## Agenda for next meeting
 - Coding day wrapup
-
 - Espresso 4.0.2
-
 - What's new with C++14
   - https://github.com/AnthonyCalandra/modern-cpp-features/blob/master/CPP14.md
+- Doxygen coverage
+
 # Proceedings of the Espresso meeting
 - [2019-02-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-02-12)
 - [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
