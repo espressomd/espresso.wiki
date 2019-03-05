@@ -4,14 +4,18 @@
 * polymer placement code: in progress
 * soft-sphere: done
 * LB checkpoint: [#2555](https://github.com/espressomd/espresso/issues/2555)
-* Python3: not done yet
+* waLBerla integration: in progress, [todo list](../walblera_integration_todods)
+* containers migration to Python3: not done yet
 
 # Espresso plans
+
 * Espresso 4.0.2 bugfix release:
    * time-step change causes velocity change
    * wrong sign in tabulated potentials
+   * [milestone](https://github.com/espressomd/espresso/milestone/6?closed=1)
 * mailing list: communicate on platforms removed from testing
 * consider binary releases (Flatpak)
+* consider moving the developer's guide from Sphinx to the GitHub wiki ([Development](../Development))
 
 # Doxygen coverage
 
