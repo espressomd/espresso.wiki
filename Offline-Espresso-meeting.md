@@ -7,7 +7,7 @@ Please contact one of the maintainers for further information.
 If you want to discuss an issue feel free to add it to the List in the next section.
 
 # Next meeting
-
+- discuss what should happen with the LB boundary force code that is currently broken.
 ## Date
 
 The scheduled date for the next meeting is March 26th.
