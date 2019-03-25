@@ -6,8 +6,6 @@ Everybody who wants to attend in person or via video conferencing is welcome to 
 Please contact one of the maintainers for further information.
 If you want to discuss an issue feel free to add it to the List in the next section.
 
-# Next meeting
-- discuss what should happen with the LB boundary force code that is currently broken.
 ## Date
 
 The scheduled date for the next meeting is March 26th.
@@ -19,7 +17,7 @@ The scheduled date for the next meeting is March 26th.
 - Espresso 4.1 roadmap
 - Tutorials
 - Next coding day
-
+- discuss what should happen with the LB boundary force code that is currently broken.
 
 # Proceedings of the Espresso meeting
 - [2019-03-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-05)
