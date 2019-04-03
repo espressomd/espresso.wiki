@@ -8,19 +8,12 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is March 26th.
+The scheduled date for the next meeting is April 16th.
 
 ## Agenda for next meeting
-- CI robustness, monitoring
-- Introduction of a staging branch
-- Open and recently merged pull requests
-- Espresso 4.1 roadmap
-- discuss what should happen with the LB boundary force code that is currently broken.
-- Tutorials
-- Next coding day
-
 
 # Proceedings of the Espresso meeting
+- [2019-03-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-26)
 - [2019-03-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-05)
 - [2019-02-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-02-12)
 - [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
