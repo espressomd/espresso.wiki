@@ -15,11 +15,16 @@ Corrections for bugs that may harm simulation results:
   * A sign error in tabulated interactions was corrected such that
     the force equals the negative gradient of the potential. (#2519,2520)
   
+  * Corrected the force acting on LB Boundaries for the case of
+    agrid and density not equal to 1 (#2624).
+  
   * Corrected the cutoff calculation for the soft sphere interaction. In the 
     previous implementation, the offset parameter was ignored. (#2505)
   
   * The "three point coupling" of particles to the lattice-Boltzmann method
-    has been removed due to errors. A corrected implementation is available in 
+    has been removed. While it works in most environments, for some compilers
+    the calculation gives wrong values. This is likely caused by undefined
+    behavior. A corrected implementation is available in 
     ESPResSo's development branch. It cannot be safely backported to 4.0.2,
     because the code has diverged too far. (#2516, #2517)
     Users who did not explicitly activate this coupling via couple="3pt" are 
