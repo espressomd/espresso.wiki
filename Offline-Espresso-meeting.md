@@ -14,6 +14,7 @@ The scheduled date for the next meeting is April 16th.
 
 - Evaluate recent changes to github repository: branch protection and `bors` tooling
 - LB/Ekin/Walberla strategy/time line
+- ELC dielectric contrast state and bad test coverage
 
 # Proceedings of the Espresso meeting
 - [2019-03-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-26)
