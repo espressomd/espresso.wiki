@@ -9,5 +9,5 @@ By following the links on the side bar, you can:
 
 External resources:
 * [user's guide](http://espressomd.org/html/doc/)
-* [developer's guide](http://espressomd.org/html/dox/)
+* [core documentation](http://espressomd.org/html/dox/)
 * [official website](http://espressomd.org/wordpress/)
