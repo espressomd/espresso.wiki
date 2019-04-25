@@ -7,7 +7,4 @@ By following the links on the side bar, you can:
 * read summaries of the core developers meetings
 * find material to start contributing to the code
 
-External resources:
-* [user's guide](http://espressomd.org/html/doc/)
-* [core documentation](http://espressomd.org/html/dox/)
-* [official website](http://espressomd.org/wordpress/)
+External resources: the [user's guide](http://espressomd.org/html/doc/) provides instructions to compile and install ESPResSo on Ubuntu and MacOS X and gives an overview of the features accessible via the Python interface, the [core documentation](http://espressomd.org/html/dox/) covers the C++ code and the [official website](http://espressomd.org/wordpress/) provides information on stable releases, summer schools and publications citing the software.
