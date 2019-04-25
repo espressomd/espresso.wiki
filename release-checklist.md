@@ -1,42 +1,48 @@
 
 # Release checklist
 
+* Create the release candidate
+   * Create a new branch in a fork of the espressomd/espresso repository
+   * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
+   * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`
+
 ## May change repository
 
 ### For new-features releases:
-   * Update CI containers to recent version of libs and distributions
-      + There should be CI for a current and a previous or LTS release
-      + Still older distribution releases can be removed from CI
-      + There should be containers for the current and previous CUDA version
-   * Check Python modules version in [`/requirements.txt`](https://github.com/espressomd/espresso/blob/python/requirements.txt)
-   * Check CMake version in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
-   * Check contributors in [`/AUTHORS`](https://github.com/espressomd/espresso/blob/python/AUTHORS)
-      + relevant script: [`/maintainer/find_potentially_missing_authors`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors)
-      + The result has to be checked manually, since some people commit
-        using different names/addresses
-      + Update names of core developers if applicable
+* Update CI containers to recent version of libs and distributions
+   + There should be CI for a current and a previous or LTS release
+   + Still older distribution releases can be removed from CI
+   + There should be containers for the current and previous CUDA version
+* Check Python modules version in [`/requirements.txt`](https://github.com/espressomd/espresso/blob/python/requirements.txt)
+* Check CMake version in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
+* Check contributors in [`/AUTHORS`](https://github.com/espressomd/espresso/blob/python/AUTHORS)
+   + Relevant script: [`/maintainer/find_potentially_missing_authors`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors)
+   + The result has to be checked manually, since some people commit using different names/addresses
+   + Update names of core developers if applicable
    
-### For all releases   
-   * Update [`/NEWS`](https://github.com/espressomd/espresso/blob/python/NEWS) file to include release notes for current release
-   * Check tutorials and samples
-      + Manually run the scripts in [`/samples/`](https://github.com/espressomd/espresso/tree/python/samples)
-      + Manually run the tutorials in [`/doc/tutorials/`](https://github.com/espressomd/espresso/tree/python/doc/tutorials) using IPython
-   * Spell and grammar check comments and docs
-      + relevant thread: [#2216](https://github.com/espressomd/espresso/pull/2216)
-   * Check and fix copyright headers
-      + Update existing headers to include copyright for current year:
-        [`/maintainer/update_header.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/update_header.sh). Edit the current year in the 
-        sed-expression
-      + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
-      + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
-      + relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
-   * Make and test tarball
-      + Push the release to a new branch in the main repository
-      + Make the tarball using the script below
-      + Manually unpack, configure, make check from tarball
-      + Manually test installation `make check_cmake_install`
-   * Test builds on i386 and some big-endian architectures 
-   * Check base version in `src/config/version.hpp.in`
+### For all releases
+* Update [`/NEWS`](https://github.com/espressomd/espresso/blob/python/NEWS) file to include release notes for current release
+* Check tutorials and samples
+   + Manually run the scripts in [`/samples/`](https://github.com/espressomd/espresso/tree/python/samples)
+   + Manually run the tutorials in [`/doc/tutorials/`](https://github.com/espressomd/espresso/tree/python/doc/tutorials) using IPython
+* Spell and grammar check comments and docs
+   + Relevant thread: [#2216](https://github.com/espressomd/espresso/pull/2216)
+* Check and fix copyright headers
+   + Update existing headers to include copyright for current year:
+     [`/maintainer/update_header.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/update_header.sh).
+     Edit the current year in the sed-expression
+   + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
+   + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
+   + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
+* Push the release candidate to a new branch in the main repository
+* Make and test tarball
+   + Make the tarball using the script below
+   + Manually unpack, configure, make check from tarball
+   + Manually test installation `make check_cmake_install`
+* Test builds on i386 and some big-endian architectures
+   + Containers: `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
+   + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
+* Check base version in `src/version.hpp.in`
 
 #### Making the tarball
 ```bash
@@ -57,8 +63,10 @@ gpg --output ${tarball}.sig --detach-sig ${tarball}
 ```
 
 ## No changes after this
-
-   * Fork to version branch
-   * Tag release
-   * Build and deploy static Sphinx documentation and tutorials to [espressomd.org/html/doc](http://espressomd.org/html/doc/)
-   * Publish release notes on website and mailing list
+* Fork to version branch
+* Tag release
+* Deploy static documentation to the website
+   + Run and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
+   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
+   + Add new entry to http://espressomd.org/wordpress/documentation
+* Publish release notes on website and mailing list
