@@ -34,39 +34,61 @@
    + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
    + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
    + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
-* Push the release candidate to a new branch in the main repository
-* Make and test tarball
-   + Make the tarball using the script below
-   + Manually unpack, configure, make check from tarball
-   + Manually test installation `make check_cmake_install`
 * Test builds on i386 and some big-endian architectures
    + Containers: `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
    + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
+* Push the release candidate to a new branch in the main repository
+  ```bash
+  git checkout 4.0.2rc
+  git push upstream 4.0.2rc:release-4.0.2
+  ```
+* Make tarball
+   + Create tarball
+     ```bash
+     release="4.0.2"
+     tarball="espresso-${release}.tar.gz"
+     # fetch the bash script
+     cd /work/jgrad/git
+     mkdir git-archive-all
+     git clone https://github.com/meitar/git-archive-all.sh.git git-archive-all
+     # tar the release branch
+     cd /work/jgrad/git/espresso-fork
+     git fetch upstream release-${release}
+     git checkout release-${release}
+     bash ../git-archive-all/git-archive-all.sh --format tar.gz --prefix "espresso/" ${tarball}
+     ```
+   + Manually unpack tarball, configure with maxset and test installation
+     ```bash
+     tar xfz ${tarball}
+     cd espresso
+     mkdir build
+     cd build
+     cp ../maintainer/configs/maxset.hpp myconfig.hpp
+     cmake ..
+     make -j`nproc`
+     make -j`nproc` check
+     make check_cmake_install
+     ```
+   + Build documentation
+     ```bash
+     make -j`nproc` sphinx
+     make doxygen
+     make tutorials_html
+     make tutorials_python
+     ```
+   + Sign tarball
+     ```bash
+     gpg --output ${tarball}.sig --detach-sig ${tarball}
+     gpg --verify ${tarball}.sig ${tarball}
+     ```
+   + Upload tarball+signature and tag release at https://github.com/espressomd/espresso/releases
 * Check base version in `src/version.hpp.in`
-
-#### Making the tarball
-```bash
-release="4.0.1"
-tarball="espresso-${release}.tar.gz"
-# fetch the bash script
-cd /work/jgrad/git
-mkdir git-archive-all
-git clone https://github.com/meitar/git-archive-all.sh.git git-archive-all
-# tar the release branch
-cd /work/jgrad/git/espresso-fork
-git fetch upstream ${release}
-git checkout ${release}
-git merge upstream/${release}
-bash ../git-archive-all/git-archive-all.sh --format tar.gz --prefix "espresso/" ${tarball}
-# sign the tarball
-gpg --output ${tarball}.sig --detach-sig ${tarball}
-```
 
 ## No changes after this
 * Fork to version branch
 * Tag release
 * Deploy static documentation to the website
-   + Run and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
+   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
    + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
    + Add new entry to http://espressomd.org/wordpress/documentation
 * Publish release notes on website and mailing list
