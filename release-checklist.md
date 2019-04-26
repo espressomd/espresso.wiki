@@ -37,11 +37,25 @@
 * Test builds on i386 and some big-endian architectures
    + Containers: `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
    + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
-* Push the release candidate to a new branch in the main repository
-  ```bash
-  git checkout 4.0.2rc
-  git push upstream 4.0.2rc:release-4.0.2
-  ```
+* Push the release candidate
+   + Major release: push to new branch "X.0"
+     ```bash
+     git checkout 4.0rc
+     git push upstream 4.0rc:4.0
+     ```
+   + Minor release: push to new branch "X.Y"
+     ```bash
+     git checkout 4.1rc
+     git push upstream 4.1rc:4.1
+     ```
+   + Bugfix release: push to old branch "X.Y"
+     ```bash
+     git fetch upstream 4.1
+     git checkout 4.1
+     git merge 4.1.2rc
+     git push upstream
+     ```
+   + Relevant thread: [#2585](https://github.com/espressomd/espresso/pull/2585#issuecomment-487079922)
 * Make tarball
    + Create tarball
      ```bash
