@@ -81,12 +81,10 @@
      gpg --output ${tarball}.sig --detach-sig ${tarball}
      gpg --verify ${tarball}.sig ${tarball}
      ```
-   + Upload tarball+signature and tag release at https://github.com/espressomd/espresso/releases
 * Check base version in `src/version.hpp.in`
 
 ## No changes after this
-* Fork to version branch
-* Tag release
+* Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
    + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
    + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
