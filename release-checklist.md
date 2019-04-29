@@ -101,6 +101,22 @@
 * Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
    + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
+     ```bash
+     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html \
+         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc4.0.2
+     ```
    + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
-   + Add new entry to http://espressomd.org/wordpress/documentation
+     ```bash
+     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/tutorials/08-visualization \
+         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/tutorials_html/08-visualization
+     ```
+   + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
+* Update website using the CMS
+   + in http://espressomd.org/wordpress/documentation
+      - Add link to the stable release documentation
+      - Update list of tutorials if anything changed
+   + in http://espressomd.org/wordpress/download
+      - Add link to the stable release documentation
+   + in http://espressomd.org/wordpress/
+      - Add release news
 * Publish release notes on website and mailing list
