@@ -1,0 +1,26 @@
+- Rudolf: failure rate too high to rely on
+- Michael: failure rate of 5% of jobs is usual in many open-source projects, equals one failed job in each of our builds build
+- Rudolf: too many Mac runners, too few Linux runners. Michael: slots are used interchangably, Gitlab statistics do not reflect that. Florian: sometimes only 6 Linux jobs running. Michael: let me know next time it happens, may be config issue.
+- Frank: 8 builders with 4 cores, 1 with 6 cores => 19 slots available
+- Florian: slowest job is sanitizer
+- Rudolf: build takes about half of the total job time
+- categories of issues:
+	- timeouts: Rudolf seems to have fixed this by preventing GPU oversubscription
+	- Gitlab/Docker bugs - we can't fix, but don't happen that often (#2742)
+	- nightly builds vs. automatic updates - fixed already by moving the nightly builds to midnight while the automatic updates are at 05:00
+	- Gitlab updates and registry maintenance: Michael can move that to a better time at night so it doesn't collide with the nightly build
+	- s390x emulation: library linkage issue, can hopefully be fixed by Michael (#2766)
+	- Jean-Noel: some tests get stuck and time out. Michael: attach a debugger next time and check whetere it is stuck.
+	- dead build machines, currently restarted manually by Frank, maybe he can set up monitoring
+- hardware:
+	- can't add more tower PCs because we don't have enough space
+	- some money is available, but also needed for new storage system
+		- buy AMD desktops instead of servers, they are relatively cheap per core
+	- cloud?
+		- expensive too
+		- Amazon Spot instances $0.003 per core hour, perfect for burst usage
+		- GPUs disproportionately expensive
+		- is it worth it if we still need to run some on-premises runners?
+	- buy two more AMD Vega 56, one for debugging on a desktop and one for a runner
+- drop Python 2 on the master branch, three fewer CI jobs
+	- append "-python3" to all container names so they don't conflict with the containers used by the 4.0 branch
