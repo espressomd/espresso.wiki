@@ -100,15 +100,15 @@
 ## No changes after this
 * Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
-   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
+   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/` (note the trailing slash)
      ```bash
-     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html \
-         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}
+     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html/ \
+         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}/
      ```
-   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
+   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/` (note the trailing slash)
      ```bash
-     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/tutorials/08-visualization \
-         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/tutorials_html/08-visualization
+     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/tutorials/08-visualization/ \
+         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/tutorials_html/08-visualization/
      ```
    + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
 * Update website using the CMS
