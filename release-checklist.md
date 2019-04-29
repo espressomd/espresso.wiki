@@ -113,10 +113,10 @@
    + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
 * Update website using the CMS
    + in http://espressomd.org/wordpress/documentation
-      - Add link to the stable release documentation
+      - Update the stable release documentation
       - Update list of tutorials if anything changed
    + in http://espressomd.org/wordpress/download
-      - Add link to the stable release documentation
+      - Add link to the stable release tarball
    + in http://espressomd.org/wordpress/
       - Add release news
 * Publish release notes on website and mailing list
