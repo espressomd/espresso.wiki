@@ -100,12 +100,12 @@
 ## No changes after this
 * Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
-   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
+   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
      ```bash
      rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html \
-         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc4.0.2
+         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}
      ```
-   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/`
+   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/`
      ```bash
      rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/tutorials/08-visualization \
          espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/tutorials_html/08-visualization
