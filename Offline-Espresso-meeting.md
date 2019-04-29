@@ -13,10 +13,10 @@ The scheduled date for the next meeting is May 7th.
 ## Agenda for next meeting
 
 # Proceedings of the Espresso meeting
+- [2019-04-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-29)
 - [2019-04-16](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-16)
 - [2019-03-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-26)
 - [2019-03-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-03-05)
 - [2019-02-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-02-12)
 - [2019-01-22](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-01-22)
 - [2018-09-11](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2018-09-11)
-
