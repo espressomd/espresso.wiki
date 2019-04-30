@@ -120,4 +120,4 @@
    + in http://espressomd.org/wordpress/
       - Add release news post
       - Remove release posts of older versions
-* Publish release notes on website and mailing list
+* Post release notes to the users mailing list (`espressomd-users@nongnu.org`)
