@@ -12,6 +12,8 @@ The scheduled date for the next meeting is May 7th.
 
 ## Agenda for next meeting
 
+- Documentation of the CI system
+
 # Proceedings of the Espresso meeting
 - [2019-04-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-29)
 - [2019-04-16](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-16)
