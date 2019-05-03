@@ -12,7 +12,13 @@ The scheduled date for the next meeting is May 7th.
 
 ## Agenda for next meeting
 
+- Steps to end Python 2 support
 - Documentation of the CI system
+- Brief info:
+  - Progress on: current Espresso on bee
+  - Progress on: CI reliability improvement
+
+
 
 # Proceedings of the Espresso meeting
 - [2019-04-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-29)
