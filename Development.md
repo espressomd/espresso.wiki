@@ -5,6 +5,7 @@
 The source tree has the following structure:
 
 * [src](https://github.com/espressomd/espresso/tree/python/src): the actual source code
+   * [utils](https://github.com/espressomd/espresso/tree/python/src/utils): C++ utility functions
    * [core](https://github.com/espressomd/espresso/tree/python/src/core): C++ source code of the simulation core
       * [unit_tests](https://github.com/espressomd/espresso/tree/python/src/core/unit_tests): unit tests
    * [python/espressomd](https://github.com/espressomd/espresso/tree/python/src/python/espressomd): espressomd Python module and its submodules
