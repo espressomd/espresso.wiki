@@ -11,18 +11,13 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 
 # List of functions in lb_interface to implement and expected behaavior:
 
-- const Utils::Vector19d lb_lbnode_get_pop(const Utils::Vector3i &ind); Todo
 - const Utils::Vector6d lb_lbfluid_get_stress(); Todo
 - const Utils::Vector6d lb_lbnode_get_pi(const Utils::Vector3i &ind); Todo
 - const Utils::Vector6d lb_lbnode_get_pi_neq(const Utils::Vector3i &ind); Todo
-- double lb_lbfluid_get_density(); Todo
 - double lb_lbfluid_get_lattice_speed(); Todo, maybe just works
 - double lb_lbfluid_get_viscosity(); Todo
-- double lb_lbnode_get_density(const Utils::Vector3i &ind); Todo
-- void lb_lbnode_set_density(const Utils::Vector3i &ind, double density); Todo
-- void lb_lbnode_set_pop() Todo
+- double lb_lbfluid_get_density(); Todo
 - const Utils::Vector3d lb_lbfluid_get_ext_force_density(); Todo
-- int lb_lbnode_get_boundary(const Utils::Vector3i &ind); Todo
 - Utils::Vector3d lb_lbfluid_calc_fluid_momentum(); Todo
 - void lb_lbfluid_load_checkpoint(const std::string &filename, int binary); Todo
 - void lb_lbfluid_print_boundary(const std::string &filename); Todo
@@ -42,6 +37,9 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 - void lb_lbfluid_set_viscosity(double p_visc); Todo
 - void lb_lbfluid_set_kT(double kT); Todo. No thermalization yet.
 
+## Done, but not tested
+- int lb_lbnode_get_boundary(const Utils::Vector3i &ind);
+
 ## Done
 - ActiveLB lb_lbfluid_get_lattice_switch(); Done
 - bool lb_lbnode_is_index_valid(const Utils::Vector3i &ind); Done
@@ -50,6 +48,10 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 - double lb_lbfluid_get_tau(); Done
 - void lb_lbfluid_set_lattice_switch(ActiveLB local_lattice_switch); Done
 - void lb_lbnode_set_velocity(...) Done
+- const Utils::Vector19d lb_lbnode_get_pop(const Utils::Vector3i &ind); Done
+- void lb_lbnode_set_pop(const Utils::Vector3i &ind); Done
+- double lb_lbnode_get_density(const Utils::Vector3i &ind); Done
+- void lb_lbnode_set_density(const Utils::Vector3i &ind, double density); Todo
 
 
 ## Not needed:
