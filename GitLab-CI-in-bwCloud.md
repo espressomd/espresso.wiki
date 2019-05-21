@@ -13,7 +13,7 @@ Once you have access, log into https://portal.bw-cloud.org/, which is the OpenSt
 
 On elk, run `sudo gitlab-runner register --executor docker+machine`. Tell it to register with `https://gitlab.icp.uni-stuttgart.de` and add the tags `docker,linux,nofirewall,ptrace`. Then edit /etc/gitlab-runner/config.toml until it looks like this:
 
-```
+```toml
 concurrent = 100
 check_interval = 0
 
@@ -72,7 +72,7 @@ check_interval = 0
 ```
 
 Now put the following into /etc/gitlab-runner/cloud-runner.sh:
-```
+```bash
 #!/bin/bash
 
 which cloud-init >/dev/null
@@ -111,11 +111,11 @@ An acXXXXXX account name is used in the configuration file, which might become a
 ## Root disk is only 12 GB
 
 All instances have a 12 GB root disk, which only a few builds and Docker images fit onto. One could attach 40 GB temporary disks to the instance via
-```
+```bash
 openstack server create --image "Debian 9" --flavor m1.nano --block-device vdb=empty:snapshot:40:true test1
 ```
 after creating a blank snapshot via
-```
+```bash
 openstack volume create --size 1 empty
 openstack volume snapshot create --volume empty empty
 ```
