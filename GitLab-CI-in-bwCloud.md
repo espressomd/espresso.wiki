@@ -96,9 +96,17 @@ On elk, you can directly use `docker-machine` by running _sudo -H docker-machine
 
 # Shortcomings
 
+docker-machine's OpenStack support is quite incompletes. This makes the configuration file less pretty in two ways, slows down builds by requiring unnecessary reboots and prevents the use of ccache.
+
+The provided Linux images are also not perfect. A bug in the current Debian image delays the boot process unnecessarily, while a missing kernel module in the Ubuntu image breaks QEMU support for us.
+
 ## Hexadecimal project ID in config file
 
 It is also possible to specify `openstack-tenant-name`, but that uses a deprecated API that bwCloud no longer supports. Ticket: https://github.com/docker/machine/issues/3774.
+
+## Personal user account in config file
+
+An acXXXXXX account name is used in the configuration file, which might become a problem once that person leaves the university. One could create a project token under _Identity_, _Application Credentials_, but docker-machine cannot currently use that. Ticket: https://github.com/docker/machine/issues/4684.
 
 ## Root disk is only 12 GB
 
@@ -115,12 +123,12 @@ but docker-machine doesn't support block device mappings. Once it does, one can 
 
 Current workaround: set `MaxBuilds = 4` so machines are discarded after a few builds.
 
+## ccache is not persistent and docker images are always pulled from our GitLab server
+
+Possible workaround: install an NFS server and a Docker registry proxy in a permanently-running instance. Beware that the NFS server would be writable to all bwCloud users because we can't simultaneously use a private and a public network. Ticket: https://github.com/docker/machine/issues/1444.
+
 ## Two-minute delay booting Debian 9
 
 There is a bug in Debian 9's version of cloud-init that causes a two-minute delay during instance boot. Ticket: https://bugs.launchpad.net/ubuntu/+source/cloud-init/+bug/1298921. We can't use the Ubuntu images instead because their _-kvm_ kernel flavor doesn't include the _binfmt_misc_ module that we need for QEMU.
 
 Possible workarounds: Wait for Debian 10, manually create a Debian 9 image with newer cloud-init, or manually create an Ubuntu image with the _-generic_ kernel flavor.
-
-## ccache is not persistent and docker images are always pulled from our GitLab server
-
-Possible workaround: install an NFS server and a Docker registry proxy in a permanently-running instance. Beware that the NFS server would be writable to all bwCloud users because we can't simultaneously use a private and a public network. Ticket: https://github.com/docker/machine/issues/1444.
