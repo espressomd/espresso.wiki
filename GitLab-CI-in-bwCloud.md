@@ -90,9 +90,37 @@ apt-get update
 apt-get install -y qemu-user-static
 ```
 
-# Manually using docker-machine
+# Using docker-machine manually
 
-On elk, you can directly use `docker-machine` by running _sudo -H docker-machine ls_. You can manually create machines by using the same arguments given in the `MachineOptions` section above, i.e. `openstack-username` becomes `--username`.
+On elk, you can directly use `docker-machine`.
+You need to use `sudo -H` to get access to the instances created by gitlab-runner.
+If you want to create your own instances for testing, you can do that without `sudo`.
+
+To view running instances created by gitlab-runner:
+```bash
+sudo -H docker-machine ls
+```
+To log into one of them:
+```bash
+sudo -H docker-machine ssh runner-ZZZZZZZZ-gitlab-ci-NNNNNNNNNN-HHHHHHHH
+```
+To manually create an instance (the arguments are the same as those given in the `MachineOptions` section above, i.e. `openstack-username` becomes `--openstack-username`.):
+```bash
+docker create --driver openstack --openstack-keypair-name=gitlab --openstack-private-key-file=./bwcloud.pem \
+  --openstack-domain-name=Default --openstack-tenant-id=cceb6ed21ffc4b32a26169873a531ba8 \
+  --openstack-username=acXXXXXX@uni-stuttgart.de --openstack-password=YYYYYYYYYY \
+  --openstack-auth-url https://idm01.bw-cloud.org:5000/v3/ --openstack-flavor-name=m1.medium \
+  --openstack-image-name="Debian 9" --openstack-region=Mannheim --openstack-ssh-user=debian \
+  --openstack-sec-groups=default,gitlab-runner my_test_vm
+```
+To log into that instance:
+```bash
+docker-machine ssh my_test_vm
+```
+To delete your instance:
+```bash
+docker-machine rm -f my_test_vm
+```
 
 # Shortcomings
 
