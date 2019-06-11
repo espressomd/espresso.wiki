@@ -2,6 +2,12 @@ New or significantly changed features will only be accepted if they have a test 
 
 To execute the unit and integration tests, simply run `make check` in the top build directory. The other tests (tutorials, samples, installation) are described in the following sections. All tests are executed on our GitLab-CI infrastructure.
 
+Table of Contents
++ [C++ unit tests](#c-unit-tests)
++ [Python integration tests](#python-integration-tests)
++ [Tutorials, samples, benchmarks](#tutorials-samples-benchmarks)
++ [Installation tests](#installation-tests)
+
 # C++ unit tests
 
 Testing individual C++ functions and classes.
@@ -144,9 +150,9 @@ the test is determined by CMake. Use `LABELS gpu` to mark tests that
 require a GPU, so as to avoid locking the GPU when tests run in
 parallel. Files listed in `DEPENDENCIES` are passed to `configure_file()`.
 
-# Tutorials and samples
+# Tutorials, samples, benchmarks
 
-[samples/](https://github.com/espressomd/espresso/tree/python/samples) contains Python scripts showcasing typical uses of ESPResSo. [doc/tutorials/](https://github.com/espressomd/espresso/tree/python/doc/tutorials) contains Jupyter notebooks and bonus Python scripts used in teaching sessions.
+[samples/](https://github.com/espressomd/espresso/tree/python/samples) contains Python scripts showcasing typical uses of ESPResSo. [doc/tutorials/](https://github.com/espressomd/espresso/tree/python/doc/tutorials) contains Jupyter notebooks and bonus Python scripts used in teaching sessions. [maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks) contains benchmarks used to check performance improvements of pull requests.
 
 ## Running tests
 
@@ -155,6 +161,7 @@ To build and run the tests in parallel:
 ```bash
 make -j$(nproc) check_tutorials ARGS=-j$(nproc)
 make -j$(nproc) check_samples ARGS=-j$(nproc)
+make -j$(nproc) check_benchmarks ARGS=-j$(nproc)
 ```
 
 ## Writing tests
@@ -166,8 +173,9 @@ module because of their non-standard filenames. Some scripts need to be
 imported together in the same Python session for them to work, while others
 need to access resources (i.e. .dat files) found in the same directory as
 the scripts. This last issue is solved by copying the complete
-`/samples` directory to `/build/testsuite/scripts/samples/local_samples` and the
-`/doc/tutorials` directory to `/build/testsuite/scripts/tutorials/local_tutorials`.
+`/samples` directory to `/build/testsuite/scripts/samples/local_samples`, the
+`/doc/tutorials` directory to `/build/testsuite/scripts/tutorials/local_tutorials` and the
+`/maintainer/benchmarks` directory to `/build/testsuite/scripts/benchmarks/local_benchmarks`.
 
 Since importing a Python script causes its execution, the simulation will
 run upon import, at which point all global variables become accessible to
@@ -239,9 +247,11 @@ assigned randomly), it is necessary to run new tests multiple times to ensure
 reproducibility of the numerical results being tested. Here is one method:
 
 ```bash
+cd testsuite/scripts/samples/
 for i in {1..50}
 do
-  ../../../pypresso test_drude_bmimpf6_with_cpu.py
+  rm -f local_samples/p3m_processed.py
+  ../../../pypresso test_p3m.py
   if [ $? != "0" ]
   then
     echo $i
@@ -250,7 +260,7 @@ do
 done
 ```
 
-Store new tests in [testsuite/scripts/samples/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples) and [testsuite/scripts/tutorials/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials).
+Store new tests in [testsuite/scripts/samples/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples), [testsuite/scripts/tutorials/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials) and [testsuite/scripts/benchmarks/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/benchmarks).
 
 ## CMakeLists.txt
 
