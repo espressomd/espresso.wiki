@@ -105,11 +105,11 @@ Store new unit tests in [testsuite/python/](https://github.com/espressomd/espres
 ```python
 # /testsuite/python/constraint_shape_based.py
 import unittest as ut
+import unittest_decorators as utx
 import numpy as np
 import espressomd
 
-@ut.skipIf(not espressomd.has_features(["LENNARD_JONES_GENERIC"]),
-           "Features not available, skipping test!")
+@utx.skipIfMissingFeatures(["LENNARD_JONES_GENERIC"])
 class ShapeBasedConstraintTest(ut.TestCase):
 
     box_l = 30.
@@ -129,9 +129,14 @@ if __name__ == "__main__":
     ut.main()
 ```
 
-Python decorators `@ut.skipIf(<condition>)` are used to skip classes and
-methods when optional features are not compiled in.
-
+Python decorators are used to skip tests when a condition is not met. They
+start with the symbol `@` and can be stacked above a class declaration or a
+method declaration to disable it. The most commonly used decorators are:
+- `@utx.skipIfMissingFeatures(<features>)` to skip a test when required
+  features are not compiled in
+- `@utx.skipIfMissingGPU()` to skip a GPU-based test when no GPU is available
+  or when feature `CUDA` is not compiled in
+- `@ut.skipIf(<condition>, <message>)` to create a custom condition
 
 ## CMakeLists.txt
 
@@ -152,7 +157,12 @@ parallel. Files listed in `DEPENDENCIES` are passed to `configure_file()`.
 
 # Tutorials, samples, benchmarks
 
-[samples/](https://github.com/espressomd/espresso/tree/python/samples) contains Python scripts showcasing typical uses of ESPResSo. [doc/tutorials/](https://github.com/espressomd/espresso/tree/python/doc/tutorials) contains Jupyter notebooks and bonus Python scripts used in teaching sessions. [maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks) contains benchmarks used to check performance improvements of pull requests.
+[samples/](https://github.com/espressomd/espresso/tree/python/samples) contains
+Python scripts showcasing typical uses of ESPResSo.
+[doc/tutorials/](https://github.com/espressomd/espresso/tree/python/doc/tutorials)
+contains Jupyter notebooks and bonus Python scripts used in teaching sessions.
+[maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks)
+contains benchmarks used to check performance improvements of pull requests.
 
 ## Running tests
 
@@ -218,10 +228,12 @@ if __name__ == "__main__":
     ut.main()
 ```
 
-Contrary to the [Python integration tests](#python-integration-tests) where fixtures
-`@ut.skipIf(<condition>)` are used to disable tests for missing features,
-tutorials and samples already have `espressomd.assert_features()` statements
-from which a fixture `@skipIfMissingFeatures` is automatically created.
+Contrary to the [Python integration tests](#python-integration-tests) where
+decorators `@utx.skipIfMissingFeatures(<features>)` are manually created to
+disable tests for missing features, tutorials and samples already have
+`espressomd.assert_features()` statements from which `@skipIfMissingFeatures`
+decorators are automatically created.
+
 When importing multiple scripts in the same test (for example, some tutorials
 have bonus scripts that don't necessarily require `assert_features()`),
 on the first import failure all subsequent imports will be skipped.
