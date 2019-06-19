@@ -11,6 +11,12 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 The scheduled date for the next meeting is June 25th.
 
 ## Agenda for next meeting
+- Report on the state of Lees Edwards integration
+
+- Removing AMD Gpu support from the development branch for now
+
+- Simplifying the CI infrastructure (particularly on the Docker repo)
+
 
 
 # Proceedings of the Espresso meeting
