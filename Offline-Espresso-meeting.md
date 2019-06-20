@@ -13,10 +13,14 @@ The scheduled date for the next meeting is June 25th.
 ## Agenda for next meeting
 - Report on the state of Lees Edwards integration
 
+
+- Report on the state of Walberla integration
+
 - Removing AMD Gpu support from the development branch for now
 
 - Simplifying the CI infrastructure (particularly on the Docker repo)
 
+- Date of feature-freeze of 4.1
 
 
 # Proceedings of the Espresso meeting
