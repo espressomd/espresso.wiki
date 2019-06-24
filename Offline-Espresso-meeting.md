@@ -16,9 +16,11 @@ The scheduled date for the next meeting is June 25th.
 
 - Report on the state of Walberla integration
 
-- Removing AMD Gpu support from the development branch for now
+- Removing AMD GPU support from the development branch for now
 
 - Simplifying the CI infrastructure (particularly on the Docker repo)
+  - use docker-in-docker for image build?
+  - testing CI dependencies (*e.g.* python packages needed by ```gh_post_status.sh```
 
 - Date of feature-freeze of 4.1
 
