@@ -21,6 +21,7 @@ The scheduled date for the next meeting is June 25th.
 - Simplifying the CI infrastructure (particularly on the Docker repo)
   - use docker-in-docker for image build?
   - testing CI dependencies (*e.g.* python packages needed by ```gh_post_status.sh```)
+  - staging branch for docker CI?
 
 - Date of feature-freeze of 4.1
 
