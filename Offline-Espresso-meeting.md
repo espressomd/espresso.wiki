@@ -8,25 +8,13 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is June 25th.
+The scheduled date for the next meeting is July 16th.
 
 ## Agenda for next meeting
-- Report on the state of Lees Edwards integration
-
-
-- Report on the state of Walberla integration
-
-- Removing AMD GPU support from the development branch for now
-
-- Simplifying the CI infrastructure (particularly on the Docker repo)
-  - use docker-in-docker for image build?
-  - testing CI dependencies (*e.g.* python packages needed by ```gh_post_status.sh```)
-  - staging branch for docker CI?
-
-- Date of feature-freeze of 4.1
 
 
 # Proceedings of the Espresso meeting
+- [2019-06-25](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-06-25)
 - [2019-05-07](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-05-07)
 - [2019-04-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-29)
 - [2019-04-16](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-04-16)
