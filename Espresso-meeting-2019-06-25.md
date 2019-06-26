@@ -47,3 +47,5 @@
    * for the slow emulated containers:
       + espressomd/espresso: only activate them on release branches
       + espressomd/docker: build becomes manual
+  @RudolfWeeber: I understood the outcome of the discussion as follows: Both, Intel and emulated containers are only built manually and the CI jobs in Espressomd are triggerd manually, before the release is made.
+
