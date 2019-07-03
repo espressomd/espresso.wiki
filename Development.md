@@ -71,7 +71,7 @@ See the "Running tests" sections for
 
 # Benchmarking
 
-The folder [maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks) contains Python scripts for common simulation techniques (P3M algorithm, LJ liquid) and bash scripts to run them for various configurations and commits. In `runner.sh` you can setup custom configuration files and choose the CMake options. In `suite.sh` you need to provide a whitespace-separated list of commits to compare. In `CMakeLists.txt` you may control the simulation setup for each Python script.
+The folder [maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks) contains Python scripts for common simulation techniques (P3M algorithm, LJ liquid) and bash scripts to run them for various configurations and commits. In `runner.sh` you can setup custom configuration files and choose the CMake options. In `suite.sh` you need to provide a whitespace-separated list of commits to compare. In `CMakeLists.txt` you may control the simulation setup for each Python script. Run the benchmarks with `bash suite.sh`.
 
 By default, each simulation will run with MPI using 1, 2, 4 and 8 threads. The resulting data will be stored as comma-separated values in file `benchmarks_suite.csv` with the following structure:
 
