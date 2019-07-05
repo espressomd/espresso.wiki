@@ -12,6 +12,16 @@ The scheduled date for the next meeting is July 16th.
 
 ## Agenda for next meeting
 
+- How to handle Lees Edwards/LBCPU incompatibility for 4.1
+
+- Remaining tasks for 4.1
+
+- Responsibilities for lectures/tutorials at Espresso Summer School
+
+
+
+
+
 
 # Proceedings of the Espresso meeting
 - [2019-06-25](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-06-25)
