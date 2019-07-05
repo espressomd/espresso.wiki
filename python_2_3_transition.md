@@ -9,7 +9,10 @@ Python 3 was released in 2008. Espresso 4.0 can be used with both, Python 2 and 
 ## Presence of dependencies to build Espresso
 
 Current Linux distros such as Ubuntu 18.04 LTS already support Python 3. All of Espresso's dependencies can be installed from the Distros package manager, e.g., python3-numpy.
-If you are using Espresso on an hpc cluster, please check if a Python 3 module with the necessary packages such as NumPy is available. If such a module is not available, please ask the cluster operators to install it.
+We have updated the installation instructions for Ubuntu and Mac:
+http://espressomd.org/html/doc/installation.html
+
+If you are using Espresso on an HPC cluster, please check if a Python 3 module with the necessary packages such as NumPy is available. If such a module is not available, please ask the cluster operators to install it.
 On many clusters, the command "module avail" provides a list of loadable modules.
 
 ## Converting simulation scripts
@@ -25,4 +28,7 @@ The most relevant ones for simulation scripts are:
   ```
     x = list(range(5))
   ```
+
+The official documentation is at https://docs.python.org/3/howto/pyporting.html
+There are also tools for automatic conversion: https://docs.python.org/2/library/2to3.html
 
