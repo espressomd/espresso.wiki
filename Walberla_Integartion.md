@@ -12,8 +12,6 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 # List of functions in lb_interface to implement and expected behaavior:
 
 - const Utils::Vector6d lb_lbfluid_get_stress(); Todo
-- const Utils::Vector6d lb_lbnode_get_pi(const Utils::Vector3i &ind); Todo
-- const Utils::Vector6d lb_lbnode_get_pi_neq(const Utils::Vector3i &ind); Todo
 - double lb_lbfluid_get_lattice_speed(); Todo, maybe just works
 - double lb_lbfluid_get_viscosity(); Todo
 - double lb_lbfluid_get_density(); Todo
@@ -22,8 +20,6 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 - void lb_lbfluid_load_checkpoint(const std::string &filename, int binary); Todo
 - void lb_lbfluid_print_boundary(const std::string &filename); Todo
 - void lb_lbfluid_print_velocity(const std::string &filename); Todo
-- void lb_lbfluid_print_vtk_boundary(const std::string &filename); Todo
-- void lb_lbfluid_print_vtk_velocity(...) Todo
 - void lb_lbfluid_save_checkpoint(const std::string &filename, int binary); Todo
 - double lb_lbfluid_get_bulk_viscosity(); Todo
 - double lb_lbfluid_get_gamma_even(); Todo
@@ -39,6 +35,10 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 
 ## Done, but not tested
 - int lb_lbnode_get_boundary(const Utils::Vector3i &ind);
+- const Utils::Vector6d lb_lbnode_get_pi(const Utils::Vector3i &ind);
+- const Utils::Vector6d lb_lbnode_get_pi_neq(const Utils::Vector3i &ind);
+- void lb_lbfluid_print_vtk_boundary(const std::string &filename);
+- void lb_lbfluid_print_vtk_velocity(...);
 
 ## Done
 - ActiveLB lb_lbfluid_get_lattice_switch(); Done
