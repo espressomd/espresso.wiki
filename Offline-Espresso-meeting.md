@@ -8,7 +8,7 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is July 16th.
+The scheduled date for the next meeting is August 6th.
 
 ## Agenda for next meeting
 
@@ -41,11 +41,7 @@ The scheduled date for the next meeting is July 16th.
     of the code, which hampers the extensibility of the code. We can now either learn from
     this and rectify this mistake, or replicate the problem. (fw)
 
-- Remaining tasks for 4.1
-
 - Responsibilities for lectures/tutorials at Espresso Summer School
-
-
 
 
 
