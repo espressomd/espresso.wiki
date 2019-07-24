@@ -17,10 +17,8 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 - double lb_lbfluid_get_density(); Todo
 - const Utils::Vector3d lb_lbfluid_get_ext_force_density(); Todo
 - Utils::Vector3d lb_lbfluid_calc_fluid_momentum(); Todo
-- void lb_lbfluid_load_checkpoint(const std::string &filename, int binary); Todo
 - void lb_lbfluid_print_boundary(const std::string &filename); Todo
 - void lb_lbfluid_print_velocity(const std::string &filename); Todo
-- void lb_lbfluid_save_checkpoint(const std::string &filename, int binary); Todo
 - double lb_lbfluid_get_bulk_viscosity(); Todo
 - double lb_lbfluid_get_gamma_even(); Todo
 - double lb_lbfluid_get_kT(); Todo
@@ -51,7 +49,9 @@ Getters/setters that need to run on all mpi ranks are defined in lb_walberla_int
 - const Utils::Vector19d lb_lbnode_get_pop(const Utils::Vector3i &ind); Done
 - void lb_lbnode_set_pop(const Utils::Vector3i &ind); Done
 - double lb_lbnode_get_density(const Utils::Vector3i &ind); Done
-- void lb_lbnode_set_density(const Utils::Vector3i &ind, double density); Todo
+- void lb_lbnode_set_density(const Utils::Vector3i &ind, double density); Done
+- void lb_lbfluid_save_checkpoint(const std::string &filename, int binary); Done
+- void lb_lbfluid_load_checkpoint(const std::string &filename, int binary); Done
 
 
 ## Not needed:
