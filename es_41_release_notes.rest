@@ -2,6 +2,20 @@ These are the draft release notes for Espresso 4.1
 Work in progress as of Jul 24th.
 
 
+Espresso 4.1
+============
+This is a feature release, i.e., new functionality is added to Espresso.
+An addition focus of this release is quality assurance and modernization.
+The testing of Espresso's functionality has been extended considerably. Also, sample and tutorial scripts are now automatically tested.
+Moreover, a large effort was put into modernising the C++ simulation core. Work has been done, e.g., on particle sorting, the MPI communication infrastructure, and the lattice Boltzmann implementations. Electrostatic and magnetostatic methods now have a clear and common interface.
+These changes will facilitate future extensions of Espresso and make the code better understandable for new developers.
+
+We recommend that this release be used for all production simulations. Now further bug fix releases will be provided for the 4.0 line, and not all fixes are present in Espresso 4.0.2.
+
+Please carefully read the detailed list of changes below before using this release.
+Issues can be reported at https://github.com/espressomd/espresso.
+
+
 Changed requirements
 --------------------
 * Python 2 support has been dropped. Espresso now requires Python 3. For additional information, please see  https://github.com/espressomd/espresso/wiki/python_2_3_transition
