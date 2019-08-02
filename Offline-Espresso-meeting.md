@@ -12,36 +12,43 @@ The scheduled date for the next meeting is August 6th.
 
 ## Agenda for next meeting
 
-- How to handle Lees Edwards/LBCPU incompatibility for 4.1
-  - Since I won't be at the meeting here is my opinion: 
-    I think the actual point here is to find a proper solution for
-    the LB particle coupling. The problems stem from the fact that
-    for LE the ghost shifts have been removed. The fact that this
-    broke the LB coupling should already be a clear pointer that the
-    current particle coupling scheme is not a good design, clearly the
-    LB coupling an the internals of the DD should be independent. 
-    Currently the LB couples also to ghost particles, which don't get forces
-    from the coupling but contribute to the force density field of the LB. In
-    doing this, it makes implicit assumptions about the ghost particles, which
-    are an implementation detail of the cell system, including assumptions about
-    the ghost shifts; these implicit assumptions are broken by removing the ghost
-    shifts, which breaks the coupling. 
-    Removing the CPU LB won't solve anything, because the exact same issue
-    will arise with walberla.
-    The proper solution for this would be to only couple to the local particles
-    of each node, and the reduce the halo regions of the LB force density across
-    nodes. With this the LB coupling only needs the bounding box for the local particles
-    as input. It can then choose a halo which extends its local grid volume so that it
-    covers this bounding box, and otherwise work independent of the cell system. Code for
-    this already exists in Espresso, because this is exactly how the charge density for
-    P3M is collected. This code could be reused. This is clearly the better solution.
-    I think this needs to be properly addressed before the ghost shifts can be removed. 
-    More generally speaking, the current implementation tries to be _clever_ and avoid one
-    communication by introducing additional coupling between otherwise independent components
-    of the code, which hampers the extensibility of the code. We can now either learn from
-    this and rectify this mistake, or replicate the problem. (fw)
+- explain recent major changes to the codebase
+   - "newstyle" classes in Python3 and simplified inheritance syntax ([#3026](https://github.com/espressomd/espresso/pull/3026))
+   - tutorials now in continuous delivery ([#3024](https://github.com/espressomd/espresso/pull/3024))
+   - Vector3d-based operations on vectors, force/energy kernels refactor (target: 4.1, [#3032](https://github.com/espressomd/espresso/pull/3032), [#3039](https://github.com/espressomd/espresso/pull/3039))
+   - planned refactoring of bonded IA structures and force/energy kernel signatures (target: 4.1 or 5, [project Interaction Kernel Refactoring](https://github.com/espressomd/espresso/projects/6))
+- handle long-standing PRs
+   - MMM2D and ELC ([#2725](https://github.com/espressomd/espresso/pull/2725), overlap with [#3022](https://github.com/espressomd/espresso/pull/3022)?)
+   - Lees-Edwards/LBCPU incompatibility for 4.1
+      - Since I won't be at the meeting here is my opinion: 
+         I think the actual point here is to find a proper solution for
+         the LB particle coupling. The problems stem from the fact that
+         for LE the ghost shifts have been removed. The fact that this
+         broke the LB coupling should already be a clear pointer that the
+         current particle coupling scheme is not a good design, clearly the
+         LB coupling an the internals of the DD should be independent. 
+         Currently the LB couples also to ghost particles, which don't get forces
+         from the coupling but contribute to the force density field of the LB. In
+         doing this, it makes implicit assumptions about the ghost particles, which
+         are an implementation detail of the cell system, including assumptions about
+         the ghost shifts; these implicit assumptions are broken by removing the ghost
+         shifts, which breaks the coupling. 
+         Removing the CPU LB won't solve anything, because the exact same issue
+         will arise with walberla.
 
-- Responsibilities for lectures/tutorials at Espresso Summer School
+         The proper solution for this would be to only couple to the local particles
+         of each node, and the reduce the halo regions of the LB force density across
+         nodes. With this the LB coupling only needs the bounding box for the local particles
+         as input. It can then choose a halo which extends its local grid volume so that it
+         covers this bounding box, and otherwise work independent of the cell system. Code for
+         this already exists in Espresso, because this is exactly how the charge density for
+         P3M is collected. This code could be reused. This is clearly the better solution.
+         I think this needs to be properly addressed before the ghost shifts can be removed. 
+         More generally speaking, the current implementation tries to be _clever_ and avoid one
+         communication by introducing additional coupling between otherwise independent components
+         of the code, which hampers the extensibility of the code. We can now either learn from
+         this and rectify this mistake, or replicate the problem. (fw)
+
 
 
 
