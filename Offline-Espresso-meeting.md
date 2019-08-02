@@ -50,8 +50,9 @@ The scheduled date for the next meeting is August 6th.
          communication by introducing additional coupling between otherwise independent components
          of the code, which hampers the extensibility of the code. We can now either learn from
          this and rectify this mistake, or replicate the problem. (fw)
-
-
+   - Brownian Dynamics
+   - ENGINE on CPU LB
+   - Brownian dynamics
 
 
 
