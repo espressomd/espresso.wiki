@@ -18,7 +18,9 @@ The scheduled date for the next meeting is August 6th.
    - Vector3d-based operations on vectors, force/energy kernels refactor (target: 4.1, [#3032](https://github.com/espressomd/espresso/pull/3032), [#3039](https://github.com/espressomd/espresso/pull/3039))
    - planned refactoring of bonded IA structures and force/energy kernel signatures (target: 4.1 or 5, [project Interaction Kernel Refactoring](https://github.com/espressomd/espresso/projects/6))
 - handle long-standing PRs
-   - MMM2D and ELC ([#2725](https://github.com/espressomd/espresso/pull/2725), overlap with [#3022](https://github.com/espressomd/espresso/pull/3022)?)
+   - MMM2D and ELC ([#2725](https://github.com/espressomd/espresso/pull/2725))
+      - consider closing the PR and only keep the cherry-picked improvements in mmm2d.cpp ([python...reinaual:singleCharge2D](https://github.com/espressomd/espresso/compare/python...reinaual:singleCharge2D#diff-74287e0a2c4962018f15a9145a4464a4), maybe conflicts with [#3022](https://github.com/espressomd/espresso/pull/3022))
+      - evaluate the maintenance effort of the ELC feature in light of the numerous issues ([#2685](https://github.com/espressomd/espresso/issues/2685), [#3001](https://github.com/espressomd/espresso/issues/3001), [#3003](https://github.com/espressomd/espresso/pull/3003))
    - Lees-Edwards/LBCPU incompatibility for 4.1
       - Since I won't be at the meeting here is my opinion: 
          I think the actual point here is to find a proper solution for
