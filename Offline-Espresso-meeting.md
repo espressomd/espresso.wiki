@@ -21,6 +21,17 @@ The scheduled date for the next meeting is August 6th.
    - MMM2D and ELC ([#2725](https://github.com/espressomd/espresso/pull/2725))
       - consider closing the PR and only keep the cherry-picked improvements in mmm2d.cpp ([python...reinaual:singleCharge2D](https://github.com/espressomd/espresso/compare/python...reinaual:singleCharge2D#diff-74287e0a2c4962018f15a9145a4464a4), maybe conflicts with [#3022](https://github.com/espressomd/espresso/pull/3022))
       - evaluate the maintenance effort of the ELC feature in light of the numerous issues ([#2685](https://github.com/espressomd/espresso/issues/2685), [#3001](https://github.com/espressomd/espresso/issues/3001), [#3003](https://github.com/espressomd/espresso/pull/3003))
+      - I think MMM2d is typically only used as a reference method and not for production, where one would
+        use ELC. I think it's therefore an unreasonable burden to have it around in it's current form. 
+        In it's current form it is the only method that requires direct access to the cells (because it
+        uses those as layers), it is the only method that has an anisotropic cutoff and this only method
+        that needs the layerd cell system. Especially the direct cell access is problematic, as this blocks
+        separating the interaction calculation from the cell system implentation; I can't see how we can
+        maintain this in the future. The dielectric support also has very poor code quality (it was
+        apparently added after the original implementation). MMM2d can also be run as a pure pair interaction
+        using the nsquare cell system. This of course has worse performance, but it makes most of the code
+        go away. I think this is good enough for a reference method. (fw)
+        
    - Lees-Edwards/LBCPU incompatibility for 4.1
       - Since I won't be at the meeting here is my opinion: 
          I think the actual point here is to find a proper solution for
