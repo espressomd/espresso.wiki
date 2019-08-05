@@ -1,5 +1,5 @@
 These are the draft release notes for Espresso 4.1
-Work in progress as of Jul 24th.
+Work in progress as of Aug 3rd.
 
 
 Espresso 4.1
@@ -46,6 +46,11 @@ Added functionality and documentation
 
 * A Weeks-Chanlder-Anderson short range potential has been added (WCA)
 
+* The external force density applied to a lattice-Boltzmann fluid can now be changed during the simulation
+
+* Sanity checks for Mach limits and unequal MD and lattice-Boltzmann time steps have been added
+
+* The system.cell_sytem.tune_skin() method now has a keyword argument `adjust_max_skin`. If set to `True`, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
 
 Feature configuration at compile time
 -------------------------------------
@@ -65,9 +70,12 @@ changed and removed functionality
 
 * Checkpointing has been added for the electrokinetics method
 
-* The global random number seed has been replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin thermostat.
+* The global random number seed has been replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin, DPD and lattice-Boltzmann thermostats via a `seed` keyword argument.
 
-* The random number generator has been switched to Philox.
+* The random number generator has been switched to Philox for most algorithms requiring random numbers.
+
+* Limitations on the exclusion radius have been relaxed in the reaction ensemble method.
+
 
 Performance enhancements
 ------------------------
@@ -104,6 +112,8 @@ Under the hood changes
 * The rotation-related code has been simplified
 
 * Long-ranged electrostatic and magnetostatic methods now have a common interface
+
+* The kernels for short-ranged and bonded interactions have been simplified
 
 * The CMake build system has been refactored and dependencies between different parts of the code have been made clear
 
