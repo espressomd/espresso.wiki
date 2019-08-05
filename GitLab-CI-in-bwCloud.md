@@ -159,7 +159,7 @@ Possible workaround: install an NFS server and a Docker registry proxy in a perm
 
 There is a bug in Debian 9's version of cloud-init that causes a two-minute delay during instance boot. Ticket: https://bugs.launchpad.net/ubuntu/+source/cloud-init/+bug/1298921. We can't use the Ubuntu images instead because their _-kvm_ kernel flavor doesn't include the _binfmt_misc_ module that we need for QEMU.
 
-Possible workarounds: Wait for Debian 10, manually create a Debian 9 image with newer cloud-init, or manually create an Ubuntu image with the _-generic_ kernel flavor.
+Workaround: Switched to Debian 10 after it was released.
 
 ## Leftover instances
 
