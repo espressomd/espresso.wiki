@@ -51,8 +51,9 @@ The scheduled date for the next meeting is August 6th.
          of the code, which hampers the extensibility of the code. We can now either learn from
          this and rectify this mistake, or replicate the problem. (fw)
    - Brownian Dynamics
+     - I'm strongly against adding anything to the integration/propagation before it has
+       been refactored to state that one can reason about it. (fw)
    - ENGINE on CPU LB
-   - Brownian dynamics
 
 
 
