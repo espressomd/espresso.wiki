@@ -55,7 +55,7 @@ check_interval = 0
       "openstack-region=Mannheim",
       "openstack-auth-url=https://idm01.bw-cloud.org:5000/v3",
       "openstack-flavor-name=m1.medium",
-      "openstack-image-name=Debian 9",
+      "openstack-image-name=Debian 10",
       "openstack-ssh-user=debian",
       "openstack-keypair-name=gitlab",
       "openstack-user-data-file=/etc/gitlab-runner/cloud-runner.sh",
@@ -110,7 +110,7 @@ docker create --driver openstack --openstack-keypair-name=gitlab --openstack-pri
   --openstack-domain-name=Default --openstack-tenant-id=cceb6ed21ffc4b32a26169873a531ba8 \
   --openstack-username=acXXXXXX@uni-stuttgart.de --openstack-password=YYYYYYYYYY \
   --openstack-auth-url https://idm01.bw-cloud.org:5000/v3/ --openstack-flavor-name=m1.medium \
-  --openstack-image-name="Debian 9" --openstack-region=Mannheim --openstack-ssh-user=debian \
+  --openstack-image-name="Debian 10" --openstack-region=Mannheim --openstack-ssh-user=debian \
   --openstack-sec-groups=default,gitlab-runner my_test_vm
 ```
 To log into that instance:
@@ -140,7 +140,7 @@ An acXXXXXX account name is used in the configuration file, which might become a
 
 All instances have a 12 GB root disk, which only a few builds and Docker images fit onto. One could attach 40 GB temporary disks to the instance via
 ```bash
-openstack server create --image "Debian 9" --flavor m1.nano --block-device vdb=empty:snapshot:40:true test1
+openstack server create --image "Debian 10" --flavor m1.nano --block-device vdb=empty:snapshot:40:true test1
 ```
 after creating a blank snapshot via
 ```bash
@@ -154,12 +154,6 @@ Current workaround: set `MaxBuilds = 4` so machines are discarded after a few bu
 ## ccache is not persistent and docker images are always pulled from our GitLab server
 
 Possible workaround: install an NFS server and a Docker registry proxy in a permanently-running instance. Beware that the NFS server would be writable to all bwCloud users because we can't simultaneously use a private and a public network. Ticket: https://github.com/docker/machine/issues/1444.
-
-## Two-minute delay booting Debian 9
-
-There is a bug in Debian 9's version of cloud-init that causes a two-minute delay during instance boot. Ticket: https://bugs.launchpad.net/ubuntu/+source/cloud-init/+bug/1298921. We can't use the Ubuntu images instead because their _-kvm_ kernel flavor doesn't include the _binfmt_misc_ module that we need for QEMU.
-
-Workaround: Switched to Debian 10 after it was released.
 
 ## Leftover instances
 
