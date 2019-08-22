@@ -105,12 +105,8 @@
      rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html/ \
          espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}/
      ```
-   + Run, save and deploy IPython notebooks to `/web/espresso/public_html/html/tutorials_html/` (note the trailing slash)
-     ```bash
-     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/tutorials/08-visualization/ \
-         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/tutorials_html/08-visualization/
-     ```
-   + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
+   + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights for other users (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
+   + Jupyter and LaTeX tutorials are automatically deployed ([#3024](https://github.com/espressomd/espresso/pull/3024))
 * Update website using the CMS
    + in http://espressomd.org/wordpress/documentation
       - Update the latest release documentation
