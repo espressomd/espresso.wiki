@@ -18,7 +18,7 @@ Issues can be reported at https://github.com/espressomd/espresso.
 
 Changed requirements
 --------------------
-* Python 2 support has been dropped. Espresso now requires Python 3. For additional information, please see  https://github.com/espressomd/espresso/wiki/python_2_3_transition
+* Python 2 support has been dropped. Espresso now requires Python 3. For additional information, please see  https://github.com/espressomd/espresso/wiki/python_2_3_transition.
 
 * Espresso now needs a C++14-capable compiler, such as GCC 4.9 or later and Clang 4 and later. 
 
@@ -26,19 +26,19 @@ Changed requirements
 
 Added functionality and documentation
 -------------------------------------
-* The distance between a shape (such as sphere) and a position can now be queried via shape.calc_distance().
+* The distance between a shape (such as sphere) and a position can now be queried via ``shape.calc_distance()``.
 
-* The lattice nodes of a lattice-Boltzmann fluid can now be iterated using LBFluid.nodes()
+* The lattice nodes of a lattice-Boltzmann fluid can now be iterated using ``LBFluid.nodes()``.
 
-* A tutorial on magnetic fluids has been added
+* A tutorial on magnetic fluids has been added.
 
-* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the DPDStess observable
+* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the ``DPDStess`` observable.
 
-* A torus shape has been added
+* A torus shape has been added.
 
-* Two new accumulators for observables have been added: MeanVarianceCalculator and TimeSeries
+* Two new accumulators for observables have been added: ``MeanVarianceCalculator`` and ``TimeSeries``.
 
-* An ElectricPlaneWave constraint was added
+* An ``ElectricPlaneWave`` constraint was added.
 
 * Experimental support for AMD GPUs via HIP. The future of this feature is unclear. Please do not base hardware buying decisions on its presence.
 
@@ -50,7 +50,7 @@ Added functionality and documentation
 
 * Sanity checks for Mach limits and unequal MD and lattice-Boltzmann time steps have been added
 
-* The system.cell_system.tune_skin() method now has a keyword argument `adjust_max_skin`. If set to `True`, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
+* The ``system.cell_system.tune_skin()`` method now has a keyword argument ``adjust_max_skin``. If set to ``True``, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
 
 Feature configuration at compile time
 -------------------------------------
@@ -60,15 +60,15 @@ Feature configuration at compile time
 
 Changed and removed functionality
 ---------------------------------
-* The remove_total_momentum() method for lattice-Boltzmann fluids has been removed. The overall velocity of a fluid can be changed using the lb_fluid.nodes() iterator.
+* The ``remove_total_momentum()`` method for lattice-Boltzmann fluids has been removed. The overall velocity of a fluid can be changed using the ``lb_fluid.nodes()`` iterator.
 
-* The CATALYTIC_REACTIONS feature has been removed
+* The ``CATALYTIC_REACTIONS`` feature has been removed
 
-* The method for creating a polymer has been replaced. espressomd.polymer.positions() can now be used to obtain particle positions for one or more polymer chains.
+* The method for creating a polymer has been replaced. ``espressomd.polymer.positions()`` can now be used to obtain particle positions for one or more polymer chains.
 
 * Checkpointing has been added for the electrokinetics method
 
-* The global random number seed has been partly replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin, DPD and lattice-Boltzmann thermostats via a `seed` keyword argument.
+* The global random number seed has been partly replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin, DPD and lattice-Boltzmann thermostats via a ``seed`` keyword argument.
 
 * The random number generator has been switched to Philox for most algorithms requiring random numbers.
 
@@ -78,7 +78,7 @@ Performance enhancements
 ------------------------
 * Speedup in the short-range force calculation in situations where the short range cutoff varies strongly for different pairs of particles, e.g., in a bidisperse fluid
 
-* Speedup in particle resorting triggered when particles have moved by more than a skin
+* Speedup in particle resorting triggered when particles have moved by more than a skin.
 
 * Significantly faster back-transfer of particle forces from GPU-based methods such as the GPU implementations of lattice Boltzmann and P3M.
 
@@ -135,4 +135,3 @@ Under the hood changes
 * The kernels for short-ranged and bonded interactions have been simplified
 
 * The CMake build system has been refactored and dependencies between different parts of the code have been made clear
-
