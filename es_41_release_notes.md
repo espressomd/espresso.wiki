@@ -95,7 +95,7 @@ Interface changes
    * [Widom insertion method](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.WidomInsertion)
 
 * Changes in the lattice-Boltzmann (LB) interface:
-   * By default the LB fluid is not thermalized. A temperature can be set using the ``LBFluid``s keyword parameter ``kT``. If ``kT > 0`` also a ``seed`` has to be provided.
+   * By default the LB fluid is not thermalized. A temperature can be set using the ``LBFluid``'s keyword parameter ``kT``. If ``kT > 0`` also a ``seed`` has to be provided.
    * The LB thermostat gets its temperature from the LB fluid.
    * The frictional coupling coefficient ``gamma`` is now a keyword parameter of the LB thermostat. 
 
