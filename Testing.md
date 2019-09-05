@@ -260,13 +260,12 @@ reproducibility of the numerical results being tested. Here is one method:
 
 ```bash
 cd testsuite/scripts/samples/
-for i in {1..50}
-do
-  rm -f local_samples/p3m_processed.py
-  ../../../pypresso test_p3m.py
-  if [ $? != "0" ]
-  then
-    echo $i
+test_name="p3m"
+for i in {1..100}; do
+  rm -f local_samples/${test_name}_processed.py
+  ../../../pypresso test_${test_name}.py
+  if [ $? != "0" ]; then
+    echo "failure after ${i} trials"
     break
   fi
 done
