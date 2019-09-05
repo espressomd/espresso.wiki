@@ -58,7 +58,7 @@ Feature configuration at compile time
 
 * The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default featuer configuration.
 
-changed and removed functionality
+Changed and removed functionality
 ---------------------------------
 * The remove_total_momentum() method for lattice-Boltzmann fluids has been remoed. The overall velocity of a fluid can be changed using the lb_fluid.nodes() iterator.
 
