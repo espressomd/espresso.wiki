@@ -24,15 +24,15 @@ Changed requirements
 
 * It is discouraged to use Espresso with Boost versions below 1.67.
 
-* The distance between a shape (such as sphere) and a position can now be queried via shape.calc_distance(). 
-
 Added functionality and documentation
 -------------------------------------
+* The distance between a shape (such as sphere) and a position can now be queried via shape.calc_distance().
+
 * The lattice nodes of a lattice-Boltzmann fluid can now be iterated using LBFluid.nodes()
 
 * A tutorial on magnetic fluids has been added
 
-* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtinaed via the DPDStess observable
+* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the DPDStess observable
 
 * A torus shape has been added
 
@@ -42,40 +42,37 @@ Added functionality and documentation
 
 * Experimental support for AMD GPUs via HIP. The future of this feature is unclear. Please do not base hardware buying decisions on its presence.
 
-* Visualization of slit pores in the OpenGl visualizer
+* Visualization of slit pores in the OpenGL visualizer
 
-* A Weeks-Chanlder-Anderson short range potential has been added (WCA)
+* A Weeks-Chandler-Anderson short range potential has been added (WCA)
 
 * The external force density applied to a lattice-Boltzmann fluid can now be changed during the simulation
 
 * Sanity checks for Mach limits and unequal MD and lattice-Boltzmann time steps have been added
 
-* The system.cell_sytem.tune_skin() method now has a keyword argument `adjust_max_skin`. If set to `True`, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
+* The system.cell_system.tune_skin() method now has a keyword argument `adjust_max_skin`. If set to `True`, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
 
 Feature configuration at compile time
 -------------------------------------
 * The number of features which need to be defined at compile time in myconfig.hpp has been reduced.
 
-* The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default featuer configuration.
+* The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default feature configuration.
 
 Changed and removed functionality
 ---------------------------------
-* The remove_total_momentum() method for lattice-Boltzmann fluids has been remoed. The overall velocity of a fluid can be changed using the lb_fluid.nodes() iterator.
+* The remove_total_momentum() method for lattice-Boltzmann fluids has been removed. The overall velocity of a fluid can be changed using the lb_fluid.nodes() iterator.
 
 * The CATALYTIC_REACTIONS feature has been removed
 
-* The method for creating a polymer has been replaced. esperssomd.polymer.positions() can now be used to obtain particle positions for one or more polymer chains.
-
-* It is now ensured that the boundary velocity  on lattice-Boltzmann boundaries is below the speed of sound.
+* The method for creating a polymer has been replaced. espressomd.polymer.positions() can now be used to obtain particle positions for one or more polymer chains.
 
 * Checkpointing has been added for the electrokinetics method
 
-* The global random number seed has been replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin, DPD and lattice-Boltzmann thermostats via a `seed` keyword argument.
+* The global random number seed has been partly replaced by method specific ones. These are specified when activating the relevant feature such as the Langevin, DPD and lattice-Boltzmann thermostats via a `seed` keyword argument.
 
 * The random number generator has been switched to Philox for most algorithms requiring random numbers.
 
 * Limitations on the exclusion radius have been relaxed in the reaction ensemble method.
-
 
 Performance enhancements
 ------------------------
@@ -84,6 +81,28 @@ Performance enhancements
 * Speedup in particle resorting triggered when particles have moved by more than a skin
 
 * Significantly faster back-transfer of particle forces from GPU-based methods such as the GPU implementations of lattice Boltzmann and P3M.
+
+Interface changes
+-----------------
+
+* Several parts of Espresso now use a method specific seed for random number generation. For the following individual methods a random number seed has to be passed using the keyword argument ``seed``:
+   * [Langevin thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_langevin)
+   * [DPD thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_dpd)
+   * [LB Thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_lb)
+   * [Thermalized bond](http://espressomd.org/html/doc/espressomd.html?#espressomd.interactions.ThermalizedBond)
+   * [Wang-Landau reaction ensemble](http://espressomd.org/html/doc/espressomd.html?#module-espressomd.reaction_ensemble)
+   * [Constant pH ensemble](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.ConstantpHEnsemble)
+   * [Widom insertion method](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.WidomInsertion)
+
+* Changes in the lattice-Boltzmann (LB) interface:
+   * By default the LB fluid is not thermalized. A temperature can be set using the ``LBFluid``s keyword parameter ``kT``. If ``kT > 0`` also a ``seed`` has to be provided.
+   * The LB thermostat gets its temperature from the LB fluid.
+   * The frictional coupling coefficient ``gamma`` is now a keyword parameter of the LB thermostat. 
+
+  For more detailed information on how to set up a LB fluid and thermostat, please see http://espressomd.org/html/doc/lb.html.
+
+ * The method for polymer creation has been replaced. Now ``espressomd.polymer.positions()`` can be used to obtain particle positions for one or more polymer chains. Based on these positions polymers can be created, for an example please see http://espressomd.org/html/doc/particles.html#setting-up-polymer-chains.
+
 
 Bug fixes
 ---------
@@ -99,13 +118,13 @@ Bug fixes
 
 Under the hood changes
 ----------------------
-* Automated testing has been enhanced. It now also includes samples and tutorials. The overall test coverage for the simulation core has increas by ~12% since Espresso 4.0.2.
+* Automated testing has been enhanced. It now also includes samples and tutorials. The overall test coverage for the simulation core has increased by ~12% since Espresso 4.0.2.
 
-* The CPU LB and LB-particle couling have been refactored.
+* The CPU LB and LB-particle coupling have been refactored.
 
 * Particle resorting has been simplified and sped-up
 
-* The MPI callback mechanism has been simplified. Furthermroe, reduction operations such as summing values from all MPI ranks can now be performed.
+* The MPI callback mechanism has been simplified. Furthermore, reduction operations such as summing values from all MPI ranks can now be performed.
 
 * Nearly all manual memory management and C-style arrays have been removed
 
