@@ -54,9 +54,39 @@ Added functionality and documentation
 
 Feature configuration at compile time
 -------------------------------------
-* The number of features which need to be defined at compile time in myconfig.hpp has been reduced.
+* The number of features which need to be defined at compile time in myconfig.hpp has been reduced. These are
+  
+  * PARTIAL_PERIODIC
+  * LB
+  * LB_GPU (for builds with CUDA)
+  * IMMERSED_BOUNDARY
+  * BOND_AGNLE
+
+* For most compilers, it is checked that only known features are declared in myconfig.hpp.
 
 * The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default feature configuration.
+
+Interface changes
+-----------------
+
+* Several parts of Espresso now use a method specific seed for random number generation. For the following individual methods a random number seed has to be passed using the keyword argument ``seed``:
+   * [Langevin thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_langevin)
+   * [DPD thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_dpd)
+   * [LB Thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_lb)
+   * [Thermalized bond](http://espressomd.org/html/doc/espressomd.html?#espressomd.interactions.ThermalizedBond)
+   * [Wang-Landau reaction ensemble](http://espressomd.org/html/doc/espressomd.html?#module-espressomd.reaction_ensemble)
+   * [Constant pH ensemble](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.ConstantpHEnsemble)
+   * [Widom insertion method](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.WidomInsertion)
+
+* Changes in the lattice-Boltzmann (LB) interface:
+   * By default the LB fluid is not thermalized. A temperature can be set using the ``LBFluid``'s keyword parameter ``kT``. If ``kT > 0`` also a ``seed`` has to be provided.
+   * The LB thermostat gets its temperature from the LB fluid.
+   * The frictional coupling coefficient ``gamma`` is now a keyword parameter of the LB thermostat. 
+
+  For more detailed information on how to set up a LB fluid and thermostat, please see http://espressomd.org/html/doc/lb.html.
+
+* The method for polymer creation has been replaced. Now ``espressomd.polymer.positions()`` can be used to obtain particle positions for one or more polymer chains. Based on these positions polymers can be created, for an example please see http://espressomd.org/html/doc/particles.html#setting-up-polymer-chains.
+
 
 Changed and removed functionality
 ---------------------------------
@@ -81,28 +111,6 @@ Performance enhancements
 * Speedup in particle resorting triggered when particles have moved by more than a skin.
 
 * Significantly faster back-transfer of particle forces from GPU-based methods such as the GPU implementations of lattice Boltzmann and P3M.
-
-Interface changes
------------------
-
-* Several parts of Espresso now use a method specific seed for random number generation. For the following individual methods a random number seed has to be passed using the keyword argument ``seed``:
-   * [Langevin thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_langevin)
-   * [DPD thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_dpd)
-   * [LB Thermostat](http://espressomd.org/html/doc/espressomd.html?#espressomd.thermostat.Thermostat.set_lb)
-   * [Thermalized bond](http://espressomd.org/html/doc/espressomd.html?#espressomd.interactions.ThermalizedBond)
-   * [Wang-Landau reaction ensemble](http://espressomd.org/html/doc/espressomd.html?#module-espressomd.reaction_ensemble)
-   * [Constant pH ensemble](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.ConstantpHEnsemble)
-   * [Widom insertion method](http://espressomd.org/html/doc/espressomd.html?#espressomd.reaction_ensemble.WidomInsertion)
-
-* Changes in the lattice-Boltzmann (LB) interface:
-   * By default the LB fluid is not thermalized. A temperature can be set using the ``LBFluid``'s keyword parameter ``kT``. If ``kT > 0`` also a ``seed`` has to be provided.
-   * The LB thermostat gets its temperature from the LB fluid.
-   * The frictional coupling coefficient ``gamma`` is now a keyword parameter of the LB thermostat. 
-
-  For more detailed information on how to set up a LB fluid and thermostat, please see http://espressomd.org/html/doc/lb.html.
-
- * The method for polymer creation has been replaced. Now ``espressomd.polymer.positions()`` can be used to obtain particle positions for one or more polymer chains. Based on these positions polymers can be created, for an example please see http://espressomd.org/html/doc/particles.html#setting-up-polymer-chains.
-
 
 Bug fixes
 ---------
