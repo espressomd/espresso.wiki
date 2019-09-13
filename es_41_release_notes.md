@@ -52,6 +52,8 @@ Added functionality and documentation
 
 * The ``system.cell_system.tune_skin()`` method now has a keyword argument ``adjust_max_skin``. If set to ``True``, the maximum skin to be tested will be reduced such that it is compatible to the local box size.
 
+* For the CPU lattice-Boltzmann implementation, the limit on the Verlet list skin (<0.5 agrid) has been lifted.
+
 Feature configuration at compile time
 -------------------------------------
 * The number of features which need to be defined at compile time in myconfig.hpp has been reduced. These are
@@ -104,6 +106,9 @@ Changed and removed functionality
 
 * Limitations on the exclusion radius have been relaxed in the reaction ensemble method.
 
+* An observable for calculating polymer persistance lengths (CosPersistanceAngles) has been added
+
+
 Performance enhancements
 ------------------------
 * Speedup in the short-range force calculation in situations where the short range cutoff varies strongly for different pairs of particles, e.g., in a bidisperse fluid
@@ -123,6 +128,21 @@ Bug fixes
 * Deadlocks on certain GPUs have been resolved for the dipolar Barnes-Hut method (#2719)
 
 * The visualization of dihedrals has been fixed (#2677)
+
+* The ENGINE implementation for CPU LB has been fixed (#3025)
+
+* The external force density in lattice-Boltzmann fluids is no longer ignored in the first integration step after setting the force density (#3144)
+
+* The positions of virtual sites and the charges of ICC particles are now updated before observable calculation (#3128)
+
+* The forces and torques for the Gay-Berne potential have been corrected (#3091)
+___
+New tutorials
+-------------
+Tutorials for simulating ferrofluids and for using the constant-pH method have been added.
+
+
+
 
 Under the hood changes
 ----------------------
