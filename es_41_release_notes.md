@@ -136,6 +136,8 @@ Bug fixes
 * The positions of virtual sites and the charges of ICC particles are now updated before observable calculation (#3128)
 
 * The forces and torques for the Gay-Berne potential have been corrected (#3091)
+
+* Remove undocumented behaviour in the case of using a cylindrical sampling area in the reaction ensemble/constant pH ensemble/ Wang-Landau ensemble/ Widom-Insertion method. (#3174)
 ___
 New tutorials
 -------------
