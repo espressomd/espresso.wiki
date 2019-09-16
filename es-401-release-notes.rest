@@ -60,7 +60,7 @@ Further general corrections and improvements:
   
 * Fix restoring checkpointed simulations which contain exclusions (#2418)
 
-* Allow neutral systems in reaction ensemble (#2378)
+* Allow reactions of purely neutral particles in reaction ensemble/cpH ensemble/Wang-Landau reaction ensemble (#2378)
 
 * Support re-tuning the dipolar P3M method (#2351, #1937)
   
