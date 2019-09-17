@@ -2,9 +2,9 @@
 # Release checklist
 
 * Create the release candidate
-   * Create a new branch in a fork of the espressomd/espresso repository
+   * Create a new branch in a __fork__ of the espressomd/espresso repository
    * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
-   * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`
+   * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`, to help visualize the diff (for major and minor releases, that PR will not be merged, but instead moved to its own branch)
 
 ## May change repository
 
@@ -22,9 +22,6 @@
    
 ### For all releases
 * Update [`/NEWS`](https://github.com/espressomd/espresso/blob/python/NEWS) file to include release notes for current release
-* Check tutorials and samples
-   + Manually run the scripts in [`/samples/`](https://github.com/espressomd/espresso/tree/python/samples)
-   + Manually run the tutorials in [`/doc/tutorials/`](https://github.com/espressomd/espresso/tree/python/doc/tutorials) using IPython
 * Spell and grammar check comments and docs
    + Relevant thread: [#2216](https://github.com/espressomd/espresso/pull/2216)
 * Check and fix copyright headers
@@ -34,8 +31,8 @@
    + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
    + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
    + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
-* Test builds on i386 and some big-endian architectures
-   + Containers: `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
+* Run CI jobs that are set to manual
+   + Containers: `intel:18`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
    + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
 * Push the release candidate
    + Major release: push to new branch "X.0"
@@ -88,7 +85,6 @@
      make -j`nproc` sphinx
      make doxygen
      make tutorials_html
-     make tutorials_python
      ```
    + Sign tarball
      ```bash
@@ -106,7 +102,7 @@
          espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}/
      ```
    + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights for other users (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
-   + Jupyter and LaTeX tutorials are automatically deployed ([#3024](https://github.com/espressomd/espresso/pull/3024))
+   + Nothing to do for Jupyter and LaTeX tutorials, they are deployed automatically ([#3024](https://github.com/espressomd/espresso/pull/3024))
 * Update website using the CMS
    + in http://espressomd.org/wordpress/documentation
       - Update the latest release documentation
