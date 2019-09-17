@@ -7,4 +7,5 @@
 * [Offline Espresso meeting](Offline-Espresso-meeting)
 * Releases
    * [4.0.1 release notes](es-401-release-notes)
-   * [4.0.2rc release notes](es-402-release-notes)
+   * [4.0.2 release notes](es-402-release-notes)
+   * [4.1 release notes](es_41_release_notes)
