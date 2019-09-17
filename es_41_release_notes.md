@@ -108,7 +108,7 @@ Changed and removed functionality
 
 * An observable for calculating polymer persistance lengths (CosPersistanceAngles) has been added.
 
-* ELC has been disabled for non-neutral systems with dielectric contrast.
+* ELC has been disabled for non-neutral systems with constant potential.
 
 
 Performance enhancements
