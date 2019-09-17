@@ -106,7 +106,9 @@ Changed and removed functionality
 
 * Limitations on the exclusion radius have been relaxed in the reaction ensemble method.
 
-* An observable for calculating polymer persistance lengths (CosPersistanceAngles) has been added
+* An observable for calculating polymer persistance lengths (CosPersistanceAngles) has been added.
+
+* ELC has been disabled for non-neutral systems with dielectric contrast.
 
 
 Performance enhancements
@@ -138,6 +140,8 @@ Bug fixes
 * The forces and torques for the Gay-Berne potential have been corrected (#3091)
 
 * Remove undocumented behaviour in the case of using a cylindrical sampling area in the reaction ensemble/constant pH ensemble/ Wang-Landau ensemble/ Widom-Insertion method. (#3174)
+
+* The ELC tuning error calculation has been rearranged to produce correct results for higher accuracies. (#3123)
 ___
 New tutorials
 -------------
