@@ -54,6 +54,8 @@ Added functionality and documentation
 
 * For the CPU lattice-Boltzmann implementation, the limit on the Verlet list skin (<0.5 agrid) has been lifted.
 
+* A new observable "CosPersistenceAngles" has been added for the bond angles of a polymer (needed, *e.g.*, for determining the persistence length)
+
 Feature configuration at compile time
 -------------------------------------
 * The number of features which need to be defined at compile time in myconfig.hpp has been reduced. These are
