@@ -171,3 +171,5 @@ Under the hood changes
 * The kernels for short-ranged and bonded interactions have been simplified
 
 * The CMake build system has been refactored and dependencies between different parts of the code have been made clear
+
+* Python code formatting: the autopep8 version now matches the one in Ubuntu18 (autopep8 v1.3.4 with pycodestyle v2.3.1)
