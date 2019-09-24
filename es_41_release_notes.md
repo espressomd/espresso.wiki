@@ -59,7 +59,7 @@ Added functionality and documentation
 
 Feature configuration at compile time
 -------------------------------------
-* The number of features which need to be defined at compile time in myconfig.hpp has been reduced. Features without performance impact are now alwasy present. These are
+* The number of features which need to be defined at compile time in myconfig.hpp has been reduced. Features without performance impact are now always present. These are
   
   * ``PARTIAL_PERIODIC``
   * ``LB``
