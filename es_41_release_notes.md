@@ -1,5 +1,4 @@
 These are the draft release notes for Espresso 4.1
-Work in progress as of Aug 3rd.
 
 
 Espresso 4.1
@@ -34,6 +33,8 @@ Added functionality and documentation
 
 * The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the ``DPDStess`` observable.
 
+* The stress of a lattice-Botzmann fluid can now be obtained via the ``LBFluidStress`` observable.
+
 * A torus shape has been added.
 
 * Two new accumulators for observables have been added: ``MeanVarianceCalculator`` and ``TimeSeries``.
@@ -58,7 +59,7 @@ Added functionality and documentation
 
 Feature configuration at compile time
 -------------------------------------
-* The number of features which need to be defined at compile time in myconfig.hpp has been reduced. These are
+* The number of features which need to be defined at compile time in myconfig.hpp has been reduced. Features without performance impact are now alwasy present. These are
   
   * PARTIAL_PERIODIC
   * LB
@@ -68,7 +69,10 @@ Feature configuration at compile time
 
 * For most compilers, it is checked that only known features are declared in myconfig.hpp.
 
-* The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default feature configuration.
+* The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default feature configuration. For production simulations, it is still recommended to use a custom myconfig.hpp containing only necessary features. This is true in particular, if particle rotation is not needed.
+
+* Features that do not have automated tests now require EXPERIMENTAL_FEATURES to be defined in myconfig.hpp.
+
 
 Interface changes
 -----------------
@@ -144,7 +148,7 @@ Bug fixes
 * Remove undocumented behaviour in the case of using a cylindrical sampling area in the reaction ensemble/constant pH ensemble/ Wang-Landau ensemble/ Widom-Insertion method. (#3174)
 
 * The ELC tuning error calculation has been rearranged to produce correct results for higher accuracies. (#3123)
-___
+
 New tutorials
 -------------
 Tutorials for simulating ferrofluids and for using the constant-pH method have been added.
