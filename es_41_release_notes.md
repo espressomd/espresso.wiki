@@ -61,17 +61,17 @@ Feature configuration at compile time
 -------------------------------------
 * The number of features which need to be defined at compile time in myconfig.hpp has been reduced. Features without performance impact are now alwasy present. These are
   
-  * PARTIAL_PERIODIC
-  * LB
-  * LB_GPU (for builds with CUDA)
-  * IMMERSED_BOUNDARY
-  * BOND_AGNLE
+  * ``PARTIAL_PERIODIC``
+  * ``LB``
+  * ``LB_GPU`` (for builds with CUDA)
+  * ``IMMERSED_BOUNDARY``
+  * ``BOND_ANGLE``
 
 * For most compilers, it is checked that only known features are declared in myconfig.hpp.
 
 * The default feature configuration applied when no myconfig.hpp is present has been extended significantly. In particular, all tutorials can now be run with the default feature configuration. For production simulations, it is still recommended to use a custom myconfig.hpp containing only necessary features. This is true in particular, if particle rotation is not needed.
 
-* Features that do not have automated tests now require EXPERIMENTAL_FEATURES to be defined in myconfig.hpp.
+* Features that do not have automated tests now require ``EXPERIMENTAL_FEATURES`` to be defined in myconfig.hpp.
 
 
 Interface changes
