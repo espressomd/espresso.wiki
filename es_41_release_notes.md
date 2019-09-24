@@ -112,7 +112,7 @@ Changed and removed functionality
 
 * Limitations on the exclusion radius have been relaxed in the reaction ensemble method.
 
-* An observable for calculating polymer persistance lengths (CosPersistanceAngles) has been added.
+* An observable for calculating polymer persistance lengths (``CosPersistanceAngles``) has been added.
 
 * ELC has been disabled for non-neutral systems with constant potential.
 
