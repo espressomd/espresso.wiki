@@ -116,6 +116,9 @@ Changed and removed functionality
 
 * ELC has been disabled for non-neutral systems with constant potential.
 
+* The calculation of the linear particle momentum included the forces of the last time step. The function
+  ```system.analysis.linear_momentum``` now returns the sum of the product of mass and velocity of all 
+  particles, if no lattice Boltzmann fluid is coupled.
 
 Performance enhancements
 ------------------------
