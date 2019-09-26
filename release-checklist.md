@@ -96,10 +96,13 @@
 ## No changes after this
 * Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
-   + Build and deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}/` (note the trailing slash)
+   + Deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}`
      ```bash
-     rsync -avz --delete -e "ssh -i ${HOME}/.ssh/espresso_rsa" doc/sphinx/html/ \
-         espresso@elk.icp.uni-stuttgart.de:/home/espresso/public_html/html/doc${release}/
+     ssh -i ${HOME}/.ssh/espresso_rsa espresso@elk.icp.uni-stuttgart.de
+     cd /home/espresso/public_html/html
+     cp -r doc doc4.1
+     # hide todo notes (using the default sh terminal, in bash use echo -e)
+     echo '\ndiv.admonition-todo {\n    display: none;\n}' >> doc4.1/_static/basic.css
      ```
    + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights for other users (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
    + Nothing to do for Jupyter and LaTeX tutorials, they are deployed automatically ([#3024](https://github.com/espressomd/espresso/pull/3024))
