@@ -31,7 +31,7 @@ Added functionality and documentation
 
 * A tutorial on magnetic fluids has been added.
 
-* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the ``DPDStess`` observable.
+* The stress created by the dissipative particle dynamics interaction (DPD) can now be obtained via the ``DPDStress`` observable.
 
 * The stress of a lattice-Botzmann fluid can now be obtained via the ``LBFluidStress`` observable.
 
