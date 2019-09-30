@@ -4,8 +4,7 @@
 * Create the release candidate
    * Create a new branch in a __fork__ of the espressomd/espresso repository
    * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
-   * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`, to help visualize the diff (for major and minor releases, that PR will not be merged, but instead moved to its own branch)
-   * The last commit should change the version number in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) from `X.Y-dev` to `X.Y`
+   * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`, to help visualize the diff (major/minor releases: the PR will be merged in the python branch AND moved to its own branch, bugfix release: the PR will be merged in the minor release branch)
 
 ## May change repository
 
@@ -36,21 +35,32 @@
    + Containers: `intel:18`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
    + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
 * Push the release candidate
+   + Update version number from `X.Y-dev` to `X.Y` in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) and [`version.hpp.in`](https://github.com/espressomd/espresso/blob/python/src/config/version.hpp.in)
    + Major release: push to new branch "X.0"
      ```bash
      git checkout 4.0rc
+     # vi CMakeLists.txt
+     # vi src/config/version.hpp.in
+     git commit -S -m 'Update version number'
      git push upstream 4.0rc:4.0
      ```
    + Minor release: push to new branch "X.Y"
      ```bash
      git checkout 4.1rc
+     # vi CMakeLists.txt
+     # vi src/config/version.hpp.in
+     git commit -S -m 'Update version number'
      git push upstream 4.1rc:4.1
      ```
    + Bugfix release: push to old branch "X.Y"
      ```bash
+     git checkout 4.1.2rc
+     # vi CMakeLists.txt
+     # vi src/config/version.hpp.in
+     git commit -S -m 'Update version number'
      git fetch upstream 4.1
      git checkout 4.1
-     git merge 4.1.2rc
+     git merge -S 4.1.2rc
      git push upstream
      ```
    + Relevant thread: [#2585](https://github.com/espressomd/espresso/pull/2585#issuecomment-487079922)
@@ -117,4 +127,4 @@
       - Add release news post
       - Remove release posts of older versions
 * Post release notes to the users mailing list (`espressomd-users@nongnu.org`)
-* For major and minor releases: once the PR is moved to its own branch, add or cherry-pick the commits up until the version number change to the python branch, and change the version number in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) from `X.Y-dev` to `X.Z-dev`
+* For major and minor releases: in the PR with the diff, add a commit to update the version number from `X.Y-dev` to `X.Z-dev` in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) and [`version.hpp.in`](https://github.com/espressomd/espresso/blob/python/src/config/version.hpp.in), then merge into the python branch
