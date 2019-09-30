@@ -5,6 +5,7 @@
    * Create a new branch in a __fork__ of the espressomd/espresso repository
    * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
    * Open a PR against the espressomd/espresso branch of the last release, using `WIP` in the title, e.g. `WIP: 4.0.2rc`, to help visualize the diff (for major and minor releases, that PR will not be merged, but instead moved to its own branch)
+   * The last commit should change the version number in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) from `X.Y-dev` to `X.Y`
 
 ## May change repository
 
@@ -16,7 +17,7 @@
 * Check Python modules version in [`/requirements.txt`](https://github.com/espressomd/espresso/blob/python/requirements.txt)
 * Check CMake version in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
 * Check contributors in [`/AUTHORS`](https://github.com/espressomd/espresso/blob/python/AUTHORS)
-   + Relevant script: [`/maintainer/find_potentially_missing_authors`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors)
+   + Relevant script: [`/maintainer/find_potentially_missing_authors.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors.sh)
    + The result has to be checked manually, since some people commit using different names/addresses
    + Update names of core developers if applicable
    
@@ -29,7 +30,7 @@
      [`/maintainer/update_header.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/update_header.sh).
      Edit the current year in the sed-expression
    + Header template for new headers: [`/maintainer/header_template.txt`](https://github.com/espressomd/espresso/blob/python/maintainer/header_template.txt)
-   + Add headers to files that don't have one: [`/maintainer/add_missing_headers`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers)
+   + Add headers to files that don't have one: [`/maintainer/add_missing_headers.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers.sh)
    + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
 * Run CI jobs that are set to manual
    + Containers: `intel:18`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
@@ -116,3 +117,4 @@
       - Add release news post
       - Remove release posts of older versions
 * Post release notes to the users mailing list (`espressomd-users@nongnu.org`)
+* For major and minor releases: once the PR is moved to its own branch, add or cherry-pick the commits up until the version number change to the python branch, and change the version number in [`CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) from `X.Y-dev` to `X.Z-dev`
