@@ -12,7 +12,7 @@ The scheduled date for the next meeting is September 3rd.
 
 ## Agenda for next meeting
 
-* Debriefing for the Espresso 4.1 release cycle.
+* Debriefing for the Espresso 4.1 release cycle (fw).
 
 
 
