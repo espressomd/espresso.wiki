@@ -8,12 +8,20 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is September 3rd.
+The scheduled date for the next meeting is October 15th.
 
 ## Agenda for next meeting
 
-* Debriefing for the Espresso 4.1 release cycle (fw).
-* Roadmap for next releases. (fw) 
+* Espresso release cycle
+   * Debriefing for the Espresso 4.1 release cycle
+   * Roadmap for next releases
+      * 4.1.1: bugfix release: LB thermostat checkpointing silently broke in 4.1.0 ([#3203](https://github.com/espressomd/espresso/pull/3203)), constant pH tutorial ([#3184](https://github.com/espressomd/espresso/pull/3184)), removal of the old RE tutorial ([#3211](https://github.com/espressomd/espresso/issues/3211)), fixing any issue discovered during the summer school, versioning of core libraries ([#3226](https://github.com/espressomd/espresso/pull/3226))
+      * 4.2: waLBerla, Lees-Edwards, ideas from summer school developers meeting
+      * 5.0: Cython interface refactor
+* Python linting
+   * new autopep8 version introduced in 4.1
+   * pylint ([#3194](https://github.com/espressomd/espresso/issues/3194))
+   * automatic sorting of import statements
 
 
 
