@@ -15,13 +15,14 @@ The scheduled date for the next meeting is October 15th.
 * Espresso release cycle
    * Debriefing for the Espresso 4.1 release cycle
    * Roadmap for next releases
-      * 4.1.1: bugfix release: LB thermostat checkpointing silently broke in 4.1.0 ([#3203](https://github.com/espressomd/espresso/pull/3203)), constant pH tutorial ([#3184](https://github.com/espressomd/espresso/pull/3184)), removal of the old RE tutorial ([#3211](https://github.com/espressomd/espresso/issues/3211)), fixing any issue discovered during the summer school, versioning of core libraries ([#3226](https://github.com/espressomd/espresso/pull/3226))
+      * 4.1.1: bugfix release: thermostats and integrators checkpointing silently broke in 4.1.0 ([#3245](https://github.com/espressomd/espresso/pull/3245)), constant pH tutorial ([#3184](https://github.com/espressomd/espresso/pull/3184)), removal of the old RE tutorial ([#3211](https://github.com/espressomd/espresso/issues/3211)), fixing any issue discovered during the summer school, fix broken build system ([#3228](https://github.com/espressomd/espresso/pull/3228))
       * 4.2: waLBerla, Lees-Edwards, ideas from summer school developers meeting
       * 5.0: Cython interface refactor
-* Python linting
+* code linting
    * new autopep8 version introduced in 4.1
-   * pylint ([#3194](https://github.com/espressomd/espresso/issues/3194))
    * automatic sorting of import statements
+   * pylint ([#3194](https://github.com/espressomd/espresso/issues/3194))
+   * shellcheck ([#3242](https://github.com/espressomd/espresso/issues/3242))
 
 
 
