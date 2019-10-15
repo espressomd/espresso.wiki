@@ -8,4 +8,5 @@
 * Releases
    * [4.0.1 release notes](es-401-release-notes)
    * [4.0.2 release notes](es-402-release-notes)
-   * [4.1 release notes](es_41_release_notes)
+   * [4.1.0 release notes](es_41_release_notes)
+   * [4.1.1 release notes](es-411-release-notes)
