@@ -325,6 +325,8 @@ set_tests_properties(sample_load_checkpoint PROPERTIES FIXTURES_REQUIRED saved_c
 
 Test the installation of ESPResSo and its Python bindings.
 
+There are two mechanisms: the CMake tests in [testsuite/cmake/](https://github.com/espressomd/espresso/tree/python/testsuite/cmake) which are rather simple (more details in the following subsections), and the CI job `installation` that compiles ESPResSo with all dependencies and install it in a new folder, then run the python/tutorial/sample tests. This CI job is rather slow and set to manual mode; it is recommended to activate it whenever a PR creates a new submodule or changes the installation logic in the CMake build system.
+
 ## Running tests
 
 To run the tests:
