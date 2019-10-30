@@ -15,7 +15,9 @@ General corrections and improvements:
 
 * Increase the minimum MPI version to 3.0; OpenMPI versions 1.6.5 and lower are no longer supported (#3236)
 
-* Fix `set_isotropic_npt()`: remove the silent conversion of the incorrect input parameter `direction=[0,0,0]` to `[1,1,1]` in the core; the function now throws an exception for fixed-volume boxes; this change is unlikely to break pypresso scripts since not providing a value to `direction` or providing `[1,1,1]` were the two standard ways to set up a box with all directions allowed to rescale (#3253)
+* Fix `Integrator.set_isotropic_npt()`: remove the silent conversion of the incorrect input parameter `direction=[0,0,0]` to `[1,1,1]` in the core; the function now throws an exception for fixed-volume boxes; this change is unlikely to break pypresso scripts since not providing a value to `direction` or providing `[1,1,1]` were the two standard ways to set up a box with all directions allowed to rescale (#3253)
+
+* Fix `Integrator.set_vv()`: this function failed to set the velocity Verlet integrator if the NPT integrator was active; this is now resolved (#3274)
 
 Documentation and tutorials corrections and improvements:
 
@@ -24,6 +26,8 @@ Documentation and tutorials corrections and improvements:
 * Add links to Dockerfiles providing installation instructions for ESPResSo and its Python dependencies on CentOS 7, Fedora 30, Debian 10 and OpenSUSE Leap 15.1 (#3244)
 
 * Add instructions to read PDB files with `MDAnalysis`, which is one of the recommended tools to read/write molecular dynamics topologies and trajectories in ESPResSo; the PdbParser feature will be removed in the upcoming 4.2 release (#3257)
+
+* Add a new tutorial on the constant pH method which essentially replaces the reaction ensemble tutorial; the reaction ensemble tutorial will be removed in the upcoming 4.2 release (#3184)
 
 Build system and platform-related corrections and improvements:
 
