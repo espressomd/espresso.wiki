@@ -12,7 +12,7 @@ The scheduled date for the next meeting is November 5th.
 
 ## Agenda for next meeting
 
-
+* Planning of major refactors
 
 # Proceedings of the Espresso meeting
 - [2019-10-16](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-10-16)
