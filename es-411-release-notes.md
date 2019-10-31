@@ -19,6 +19,10 @@ General corrections and improvements:
 
 * Fix `Integrator.set_vv()`: this function failed to set the velocity Verlet integrator if the NPT integrator was active; this is now resolved (#3274)
 
+* Fix the random segmentation fault triggered by the removal of a particle with a bond or a virtual site relationship to another particle (#3288)
+
+* Fix `system.part.writevtk()`: the function now writes down all particles when using `types="all"` (#3290)
+
 Documentation and tutorials corrections and improvements:
 
 * Add more detailed installation instructions for ESPResSo and its Python dependencies on MacOS X (#3236)
@@ -27,7 +31,7 @@ Documentation and tutorials corrections and improvements:
 
 * Add instructions to read PDB files with `MDAnalysis`, which is one of the recommended tools to read/write molecular dynamics topologies and trajectories in ESPResSo; the PdbParser feature will be removed in the upcoming 4.2 release (#3257)
 
-* Add a new tutorial on the constant pH method which essentially replaces the reaction ensemble tutorial; the reaction ensemble tutorial will be removed in the upcoming 4.2 release (#3184)
+* Add a new tutorial on the constant pH method; the reaction ensemble tutorial will be removed in the upcoming 4.2 release (#3184)
 
 Build system and platform-related corrections and improvements:
 
