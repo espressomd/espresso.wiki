@@ -23,6 +23,8 @@ General corrections and improvements:
 
 * Fix `system.part.writevtk()`: the function now writes down all particles when using `types="all"` (#3290)
 
+* Disable the undocumented and broken ENGINE shear torque calculation feature; the feature will be completely removed from the core in the upcoming 4.2 release (#3277)
+
 Documentation and tutorials corrections and improvements:
 
 * Add more detailed installation instructions for ESPResSo and its Python dependencies on MacOS X (#3236)
@@ -41,8 +43,12 @@ Build system and platform-related corrections and improvements:
 
 * Fix an issue in mpiio that triggered an assertion in systems with no bonds when ESPResSo is built with stdlibc++ range checking enabled (#3234)
 
+* Fix the pypresso script to correctly parse filepaths containing whitespaces passed after a pypresso flag, such as `--gdb`, and make conditional statements cross-platform (#3292)
+
 Improved testing:
 
 * Test checkpointing of integrators and thermostats (#3245)
 
 * Fix and improve `check_cmake_install` test (#3228, #3258) and add a new CI job to test an installed version of ESPResSo (#3228)
+
+* Test engine LB (#3277)
