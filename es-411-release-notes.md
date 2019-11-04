@@ -25,6 +25,8 @@ General corrections and improvements:
 
 * Disable the undocumented and broken ENGINE shear torque calculation feature; the feature will be completely removed from the core in the upcoming 4.2 release (#3277)
 
+* Fix unit conversion for the LB fluid viscosity (#3287)
+
 Documentation and tutorials corrections and improvements:
 
 * Add more detailed installation instructions for ESPResSo and its Python dependencies on MacOS X (#3236)
@@ -52,3 +54,5 @@ Improved testing:
 * Fix and improve `check_cmake_install` test (#3228, #3258) and add a new CI job to test an installed version of ESPResSo (#3228)
 
 * Test engine LB (#3277)
+
+* Add more LB tests (#2748)
