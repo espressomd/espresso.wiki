@@ -136,6 +136,7 @@
      ```
    + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights for other users (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
    + Nothing to do for Jupyter and LaTeX tutorials, they are deployed automatically ([#3024](https://github.com/espressomd/espresso/pull/3024))
+* Close the corresponding milestone ([milestones](https://github.com/espressomd/espresso/milestones))
 * Update website using the CMS
    + in http://espressomd.org/wordpress/documentation
       - Update the latest release documentation
