@@ -100,13 +100,13 @@ condor_drain -c ${node}
 
 # Ccache
 When developing on ESPResSo build times can be
-reduced by using [ccache](https://ccache.samba.org/). Starting from cmake 3.4,
-this can be easily configured as a cmake compiler
-launcher by running
+reduced by using [ccache](https://ccache.samba.org/). This
+can be enabled by the cmake option `WITH_CCACHE`, e.g.
 ```bash
-cmake -DCMAKE_CXX_COMPILER_LAUNCHER=ccache .
+cmake -DWITH_CCACHE=ON .
 ```
-in the build dir.
+in the build dir. This requires the ccache binary to be
+available.
 
 # Applying formatting locally
 
