@@ -13,6 +13,7 @@ The scheduled date for the next meeting is November 26th.
 ## Agenda for next meeting
 - Minimal required dependency versions for 4.2 ([#3093](https://github.com/espressomd/espresso/issues/3093))
 - ELC and MMM2d
+- release cycle and CI on Copr ([#3312](https://github.com/espressomd/espresso/issues/3312))
 
 # Proceedings of the Espresso meeting
 - [2019-11-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-11-05)
