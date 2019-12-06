@@ -11,11 +11,27 @@ ticket numbers on https://github.com/espressomd/espresso
 
 General corrections and improvements:
 
+* Remove correlation between the rotational noise and translational noise in the Langevin thermostat (#3355)
+
+* Fix a bug that may cause the wrong temperature to be set by the Langevin thermostat for parts of a trajectory (#3341)
+
+* Fix a bug that caused the DPD thermostat to be inactive when used together with the Langevin thermostat (#3352)
+
+* Fix a bug in MMM2D and ELC with potential boundary conditions, where one of the correction factors was over-counted resulting in wrong energies (#3310)
+
+* Fix a bug that caused the wrong bonds to be deleted when removing particles from the system (#3356)
+
+* Refactor the random number generator code (#3349)
+
 * Fix `espressomd.has_features()` for the corner case where the list of all compiled-in features is passed as argument, returning ``False`` instead of ``True`` (#3318)
+
+* Minor fixes (#3351, #3336)
 
 Documentation and tutorials corrections and improvements:
 
 * Improved documentation of Monte Carlo methods (#3254, #3330)
+
+* Minor fixes (#3342, #3334)
 
 Build system and platform-related corrections and improvements:
 
@@ -23,14 +39,18 @@ Build system and platform-related corrections and improvements:
 
 * Add `MPIEXEC_PREFLAGS` and `MPIEXEC_POSTFLAGS` to the command lines of parallel tests (#3221)
 
-* Add the `-oversubscribe` flag to the command lines of parallel tests running with OpenMPI v2.X to avoid exiting early from a Python test configured without `MAX_NUM_PROC` on a machine with a hyperthreaded CPU where OpenMPI v2.X is configured such that the number of threads cannot exceed the number of cores (#3335)
+* Add the `-oversubscribe` flag to the command lines of parallel tests running with OpenMPI v2.X to avoid exiting early from a Python test configured without `MAX_NUM_PROC` on a machine with a hyperthreaded CPU where OpenMPI is configured such that the number of threads cannot exceed the number of cores (#3335)
+
+* Refactor the CI, maintainer, Doxygen and pypresso shell scripts to make them more portable and support filepaths containing whitespaces (#3326)
 
 * Fix a nvcc compiler warning on the empty config (#3329)
 
 Improved testing:
 
+* Add a test for ELC and MMM2D using analytic expressions of the force and energy (#3331)
+
 * Sped-up seven Python tests (#3319)
 
 * Fix a test that broke on s390x architectures with Fedora 31 (#3312)
 
-* Fix a test that broke on i586 architectures with OpenSUSE Tumbleweed (#3327)
+* Fix tests that broke on i586 architectures with OpenSUSE Tumbleweed (#3327, #3358)
