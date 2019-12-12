@@ -13,7 +13,7 @@ General corrections and improvements:
 
 * Remove correlation between the rotational noise and translational noise in the Langevin thermostat (#3355)
 
-* Fix a bug that may cause the wrong temperature to be set by the Langevin thermostat for parts of a trajectory (#3341)
+* Fix a bug that may cause the wrong temperature to be set by the Langevin thermostat in the first time step after the system was altered from the Python level, e.g., by changin particles or interactions (#3341)
 
 * Fix a bug that caused the DPD thermostat to be inactive when used together with the Langevin thermostat (#3352)
 
