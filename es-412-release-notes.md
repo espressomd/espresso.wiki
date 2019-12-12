@@ -21,15 +21,19 @@ General corrections and improvements:
 
 * Fix a bug that caused the wrong bonds to be deleted when removing particles from the system (#3356)
 
+* Fix an ambiguity in `ParticleSlice`: the values in the square brackets refer to particle ids, not array indices (#3367). This means the ill-defined syntax `system.part[0:-1]` is no longer valid. See the User Guide section on Setting up particles for more information.
+
 * Refactor the random number generator code (#3349)
 
 * Fix `espressomd.has_features()` for the corner case where the list of all compiled-in features is passed as argument, returning ``False`` instead of ``True`` (#3318)
+
+* Fix a rounding error that caused debug builds of ESPResSo running with multiple MPI threads to crash when a particle was placed exactly on the boundary between two cells (#3377)
 
 * Minor fixes (#3351, #3336)
 
 Documentation and tutorials corrections and improvements:
 
-* Improved documentation of Monte Carlo methods (#3254, #3330)
+* Improve documentation of Monte Carlo methods (#3254, #3330)
 
 * Minor fixes (#3342, #3334)
 
