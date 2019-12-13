@@ -8,11 +8,12 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is December 17th.
+The scheduled date for the next meeting is January 7th.
 
 ## Agenda for next meeting
 
 # Proceedings of the Espresso meeting
+- [2019-12-13](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-12-13)
 - [2019-11-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-11-26)
 - [2019-11-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-11-05)
 - [2019-10-16](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-10-16)
