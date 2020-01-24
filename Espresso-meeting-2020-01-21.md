@@ -1,7 +1,7 @@
 # Fixing the random P3M tuning failures in CI
 
 * Drude sample test fails CI ([#3104](https://github.com/espressomd/espresso/issues/3104)), probably caused by an incorrect tuning of the `r_cut` parameter
-   * prevent `r_cut` values inferior to LJ `sigma` with a user-supplied `r_cut_min` in the tuning function (@fweik)
+   * prevent `r_cut` values inferior to LJ `sigma` with a user-supplied `r_cut_min` in the tuning function (@fweik, [#3437](https://github.com/espressomd/espresso/issues/3437))
 * P3M benchmark fails CI ([#2924](https://github.com/espressomd/espresso/issues/2924)), the test was removed, cause is unclear
 
 # Planning tasks discussed in the summer school dev meeting
