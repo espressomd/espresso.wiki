@@ -35,6 +35,10 @@ Changed and removed functionality
 
 * The `minimize_energy` member of the `System` class was removed (#3390). The steepest descent algorithm can still be set up with the `integrator.set_steepest_descent()` method, which is now the preferred method. To facilitate the porting of old scripts, a function `espressomd.minimize_energy.steepest_descent()` is provided that takes an espresso system as first argument, followed by the steepest descent parameters. The future of that function is unclear.
 
+* The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3370).
+
+* The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3450).
+
 
 Performance enhancements
 ------------------------
