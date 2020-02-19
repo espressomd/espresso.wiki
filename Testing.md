@@ -16,7 +16,7 @@ Testing individual C++ functions and classes.
 
 To build and run the tests:
 
-```bash
+```sh
 make -j$(nproc) check_unit_tests
 ```
 
@@ -89,7 +89,7 @@ Testing Python bindings and numerical results of core features.
 
 To build and run the tests:
 
-```bash
+```sh
 make -j$(nproc) check_python               # run all tests
 make -j$(nproc) check_python_gpu           # run only GPU tests
 make -j$(nproc) check_python_skip_long     # run only quick tests
@@ -168,7 +168,7 @@ contains benchmarks used to check performance improvements of pull requests.
 
 To build and run the tests in parallel:
 
-```bash
+```sh
 make -j$(nproc) check_tutorials ARGS=-j$(nproc)
 make -j$(nproc) check_samples ARGS=-j$(nproc)
 make -j$(nproc) check_benchmarks ARGS=-j$(nproc)
@@ -190,10 +190,10 @@ the scripts. This last issue is solved by copying the complete
 Since importing a Python script causes its execution, the simulation will
 run upon import, at which point all global variables become accessible to
 the unittest classes, including the `system` object.
-However, some scripts can be slow to import and require specific command line
+However, some scripts can be slow to import or require mandatory command line
 arguments. To solve both issues, the scripts are edited first and saved to
-a new file with suffix `_processed.py`, which is the one being actually
-imported by the testing script. During editing, global variables controlling
+a new file with suffix `_processed.py`, which is the one actually imported
+by the testing script. During editing, global variables controlling
 the running time (number of integration steps, number of particles, target
 accuracy, etc.) are substituted with new values defined in the testing script,
 and `sys.argv` is modified to contain the command line arguments. Several GUI
@@ -254,15 +254,17 @@ visualizer.run()
 ```
 ````
 
-Given the stochastic nature of the scripts (NumPy and ESPResSo RNG seeds are
-assigned randomly), it is necessary to run new tests multiple times to ensure
-reproducibility of the numerical results being tested. Here is one method:
+Given the stochastic nature of the scripts (NumPy seeds are re-assigned randomly,
+unless specified otherwise), it is necessary to run new tests multiple times to ensure
+reproducibility of the numerical results being tested. Here is one method in bash:
 
 ```bash
-cd testsuite/scripts/samples/
-test_name="p3m"
+test_type="samples"  # or test_type="tutorials"
+test_name="dpd"      # or test_name="01-lennard_jones"
+make local_${test_type}
+cd testsuite/scripts/${test_type}/
 for i in {1..100}; do
-  rm -f local_samples/${test_name}_processed.py
+  rm -f local_${test_type}/${test_type/tutorials/${test_name}/}${test_name}_processed.py
   ../../../pypresso test_${test_name}.py
   if [ $? != "0" ]; then
     echo "failure after ${i} trials"
@@ -331,7 +333,7 @@ There are two mechanisms: the CMake tests in [testsuite/cmake/](https://github.c
 
 To run the tests:
 
-```bash
+```sh
 make check_cmake_install
 ```
 
