@@ -1,23 +1,20 @@
 # Tutorials
 
-The tutorials showcase ESPResSo's features and explore a variety of scientific topics using interactive browser-based simulations. We use Jupyter notebooks to create interactive sessions. There are still LaTeX-based tutorials, but these will eventually be converted to the Jupyter format.
+The tutorials showcase ESPResSo's features and explore a variety of scientific topics using interactive browser-based simulations. We use Jupyter notebooks to create interactive sessions.
 
 When opening a PR to create a new Jupyter notebook, please make sure to clear the output of the notebook before committing your changes. To this effect, click on the drop-down menu "Cell", go to "All Output" and click "Clear". This will reset all code cell labels to "In [ ]:" and remove any standard output, plot images or video that may have been generated when running the code, which would otherwise make the diff unreadable. After the PR is merged, the tutorial will be automatically run and deployed to http://espressomd.org/wordpress/documentation/ within a week.
 
-When creating a new Jupyter-based tutorial, please write adequate integration tests using the explanations in [Testing Tutorials](https://github.com/espressomd/espresso/wiki/Testing#tutorials-samples-benchmarks). You will not only need to check the numerical results, but also tweak simulation variables to make the tutorials run within a minute or so. Once ready with these tests, you can re-use the same variable substitution logic to configure the `CMakeLists.txt` of the new tutorial. For example in the lattice-Boltzmann tutorial, you will find the following lines:
+When creating a new tutorial, please write adequate integration tests using the explanations in [Testing Tutorials](https://github.com/espressomd/espresso/wiki/Testing#tutorials-samples-benchmarks). You will not only need to check the numerical results, but also tweak simulation variables to make the tutorials run within a minute or so. Once ready with these tests, you can re-use the same variable substitution logic to configure the `CMakeLists.txt` of the new tutorial. For example in the electrokinetics tutorial, you will find the following lines:
 
 ```cmake
-nb_export(TUTORIAL tutorials_04_1 FILE "04-lattice_boltzmann_part1.ipynb" HTML_RUN)
-nb_export(TUTORIAL tutorials_04_2 FILE "04-lattice_boltzmann_part2.ipynb" HTML_RUN VAR_SUBST "loops=400")
-nb_export(TUTORIAL tutorials_04_3 FILE "04-lattice_boltzmann_part3.ipynb" HTML_RUN)
-nb_export(TUTORIAL tutorials_04_4 FILE "04-lattice_boltzmann_part4.ipynb" HTML_RUN ADD_SCRIPTS "scripts/part4_plot.py")
+nb_export(TARGET tutorial_07 SUFFIX "" FILE "07-electrokinetics.ipynb" HTML_RUN
+          VAR_SUBST "integration_length=600;dt=0.5"
+          ADD_SCRIPTS "scripts/eof_analytical.py;scripts/plot.py")
 ```
 
-where the optional argument `HTML_RUN` will cause the Jupyter notebook to run before being converted to HTML, `VAR_SUBST` will perform variable substitutions like in the tutorial tests (here, provide a semicolon-separated list of key/value pairs) and `ADD_SCRIPTS` will include bonus scripts as new cells at the end of the notebook. Please note the variable substitutions do not need to be the same as in the tutorial tests: when exporting a notebook to HTML, the simulation should be long enough to produce clean plots. Most of the tutorials take 2-3 min to simulate during the export stage.
+where the optional argument `HTML_RUN` will run the Jupyter notebook before converting it to HTML, `VAR_SUBST` will perform variable substitutions like in the tutorial tests (here, provide a semicolon-separated list of key/value pairs) and `ADD_SCRIPTS` will include bonus scripts as new cells at the end of the notebook. Please note the variable substitutions do not need to be exactly the same as in the tutorial tests: when exporting a notebook to HTML, the simulation should be long enough to produce clean plots. Most of the tutorials take 2-3 min to simulate during the export stage.
 
-Note: the `nb_export()` function will create extra targets to export the Jupyter notebooks as plain Python code, without any substitution or script inclusion. This side-effect is required for the tutorial tests to work.
-
-Once ready with the new tutorial, edit [`/doc/tutorials/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/doc/tutorials/CMakeLists.txt) to include the tutorial subdirectory and register its html and python targets (in the targets `tutorials`, `tutorials_html` and `tutorials_python_only`), then write a short description of the tutorial in [`/doc/tutorials/Readme.rst`](https://github.com/espressomd/espresso/blob/python/doc/tutorials/Readme.rst#overview) and [`/doc/sphinx/introduction.rst`](https://github.com/espressomd/espresso/blob/python/doc/sphinx/introduction.rst#tutorials). For an example, you can look at [`72da9ac...658c004`](https://github.com/espressomd/espresso/compare/72da9ac...658c004) that shows the complete creation of tutorial 12.
+Once ready with the new tutorial, edit [`/doc/tutorials/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/doc/tutorials/CMakeLists.txt) to include the tutorial subdirectory, then write a short description of the tutorial in [`/doc/tutorials/Readme.rst`](https://github.com/espressomd/espresso/blob/python/doc/tutorials/Readme.rst#overview) and [`/doc/sphinx/introduction.rst`](https://github.com/espressomd/espresso/blob/python/doc/sphinx/introduction.rst#tutorials). For an example, you can look at [`72da9ac...658c004`](https://github.com/espressomd/espresso/compare/72da9ac...658c004) that shows the complete creation of tutorial 12, although the CMake code is a little bit outdated.
 
 # Sphinx
 
