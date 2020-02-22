@@ -8,7 +8,7 @@ This is a feature release, i.e., new functionality is added to ESPResSo.
 Changed requirements
 --------------------
 
-* LaTeX is no longer a requirement (#3256)
+* LaTeX is no longer a requirement (#3256, #3395)
 
 
 Added functionality and documentation
@@ -29,17 +29,21 @@ Interface changes
 
 * The NPT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444)
 
+* The ESPResSo System global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
+
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
 
 
 Changed and removed functionality
 ---------------------------------
 
+* The active matter tutorial was converted into a Jupyter notebook (#3395)
+
+* The reaction ensemble tutorial deprecated in 4.1.1 was removed (#3256)
+
 * The `PdbParser` feature deprecated in 4.1.1 was removed (#3257)
 
 * The `ENGINE` shear torque calculation feature deprecated in 4.1.1 was removed (#3277)
-
-* The reaction ensemble tutorial deprecated in 4.1.1  was removed (#3256)
 
 * The `MEMBRANE_COLLISION` and `OifOutDirection` features were removed (#3418)
 
@@ -47,6 +51,9 @@ Changed and removed functionality
 
 * The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3450).
 
+* The MMM2D electrostatics feature was removed (#3340). Electrostatics in slab geometries can still be achieved by ELC, with significantly better performance.
+
+* The layered cell system was removed (#3512)
 
 Performance enhancements
 ------------------------
@@ -72,3 +79,7 @@ Under the hood changes
 * Refactored ghost communication (#3216, #3399)
 
 * Thermostats are now fully object-oriented in the core to reduce code duplication (#3438, #3444, #3461)
+
+* The Python tests now use specialized assertions to generate more helpful error messages (#3419)
+
+* The CMake logic for tutorials has been simplified (#3486)
