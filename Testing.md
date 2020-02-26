@@ -260,11 +260,11 @@ reproducibility of the numerical results being tested. Here is one method in bas
 
 ```bash
 test_type="samples"  # or test_type="tutorials"
-test_name="dpd"      # or test_name="01-lennard_jones"
+test_name="dpd"      # or test_name="02-charged_system-1"
 make local_${test_type}
 cd testsuite/scripts/${test_type}/
 for i in {1..100}; do
-  rm -f local_${test_type}/${test_type/tutorials/${test_name}/}${test_name}_processed.py
+  rm -f local_${test_type/tutorials/${test_type}/${test_name%-[0-9]}}/${test_name}_processed.py
   ../../../pypresso test_${test_name}.py
   if [ $? != "0" ]; then
     echo "failure after ${i} trials"
