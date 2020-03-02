@@ -8,7 +8,7 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is March 3.
+The scheduled date for the next meeting is March 24.
 
 ## Agenda for next meeting
 
