@@ -25,13 +25,15 @@ Feature configuration at compile time
 Interface changes
 -----------------
 
-* The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3370).
-
-* The NPT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444)
+* The NPT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
 * The ESPResSo System global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
+
+* It is no longer necessary to manually reshape the output of Observable objects. The Observable classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560).
+
+* The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3370).
 
 
 Changed and removed functionality
@@ -46,6 +48,8 @@ Changed and removed functionality
 * The `ENGINE` shear torque calculation feature deprecated in 4.1.1 was removed (#3277)
 
 * The `MEMBRANE_COLLISION` and `OifOutDirection` features were removed (#3418)
+
+* The unused and untested MD Metadynamics feature was removed (#3563)
 
 * The `minimize_energy` member of the `System` class was removed (#3390). The steepest descent algorithm can still be set up with the `integrator.set_steepest_descent()` method, which is now the preferred method. To facilitate the porting of old scripts, a function `espressomd.minimize_energy.steepest_descent()` is provided that takes an espresso system as first argument, followed by the steepest descent parameters. The future of that function is unclear.
 
@@ -83,3 +87,5 @@ Under the hood changes
 * The Python tests now use specialized assertions to generate more helpful error messages (#3419)
 
 * The CMake logic for tutorials has been simplified (#3486)
+
+* The Cython interface was thoroughly cleaned up from unused imports (#3496, #3510)
