@@ -1,4 +1,4 @@
-These are the draft release notes for ESPResSo 4.1.3.
+These are the draft release notes for ESPResSo 4.1.3. The candidate branch is currently in [jngrad/espresso:4.1.3rc](https://github.com/jngrad/espresso/tree/4.1.3rc).
 
 We are pleased to announce the release of ESPResSo 4.1.3. 
 This release provides a number of corrections for ESPResSo 4.1.
@@ -21,6 +21,8 @@ Feature configuration at compile time
 General corrections and improvements:
 
 * Many bonded interactions were not considered in the bond cutoff calculation: umbrella, OIF local, OIF global, IBM tribend, IBM volcons, angle harmonic, angle cosine, angle cossquare, tabulated angle, bonded Coulomb, subtracted bonded Coulomb, subtracted LJ, quartic, harmonic dumbbell. This can lead to sub-optimal skin values when such bonds are used with an inter-particle distance that is longer than other bonded (FENE, harmonic bond, rigid bond, thermalized distance, tabulated bond, tabulated dihedral, dihedral, IBM triel), non-bonded (LJ, Morse, Buckingham, etc.) and long-range (electrostatics, magnetostatics) interactions used in the same system. All bonded interactions are now considered in the cutoff calculation (#3443).
+
+* Fix a bug in a rotation function that resulted in improper treatment of any rotation axis with norm different from unity (#3559); all observable classes inheriting from `CylindricalProfile` are affected
 
 * Add support for the newly released ROCm 3.0 platform (#3386)
 
@@ -56,12 +58,20 @@ Documentation and tutorials corrections and improvements:
 
 * The `p3m.py` sample showcased an incorrect usage of the ELC actor (the gap region was missing). The actor was removed and a new, stand-alone sample `visualization_elc.py` was created (#3468)
 
+* Correct errors in the documentation of the constructor parameters for shape classes `Cylinder`, `SpheroCylinder`, `Rhomboid` (#3567) and for class `System` (#3542)
+
 Build system and platform-related corrections and improvements:
 
 * The benchmarks can now be run with any MPI library supported by ESPResSo (#3412)
+
+* Fix a deprecation warning from the `collections.abc` that will become an error in the upcoming Python 3.9 interpreter (#3568)
 
 Improved testing:
 
 * Fix a tolerance value that was incorrectly divided by 100, causing unit tests to fail on i586 architectures (#3427)
 
+* Add a test for the ``Utils::get_n_triangle`` function used in OIF (#3391)
+
 * Add a test for sample `visualization_constraints.py` (#3533)
+
+* The LB checkpointing argument `binary` now takes a boolean value (#3541); integers are implicitly cast to boolean values
