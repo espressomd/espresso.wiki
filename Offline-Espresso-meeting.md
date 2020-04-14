@@ -8,13 +8,12 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is April 14. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
+The scheduled date for the next meeting is May 5. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
 
 ## Agenda for next meeting
 
-- State of WalBerLa integration
-
 # Proceedings of the Espresso meeting
+- [2020-04-14](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-04-14)
 - [2020-03-24](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-03-24)
 - [2020-01-21](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-01-21)
 - [2019-12-13](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2019-12-13)
