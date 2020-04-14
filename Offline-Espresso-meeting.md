@@ -12,6 +12,8 @@ The scheduled date for the next meeting is April 14. It'll take place on Matterm
 
 ## Agenda for next meeting
 
+- State of WalBerLa integration
+
 # Proceedings of the Espresso meeting
 - [2020-03-24](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-03-24)
 - [2020-01-21](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-01-21)
