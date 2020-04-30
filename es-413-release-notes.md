@@ -22,17 +22,17 @@ General corrections and improvements:
 
 * Many bonded interactions were not considered in the bond cutoff calculation: umbrella, OIF local, OIF global, IBM tribend, IBM volcons, angle harmonic, angle cosine, angle cossquare, tabulated angle, bonded Coulomb, subtracted bonded Coulomb, subtracted LJ, quartic, harmonic dumbbell. This can lead to sub-optimal skin values when such bonds are used with an inter-particle distance that is longer than other bonded (FENE, harmonic bond, rigid bond, thermalized distance, tabulated bond, tabulated dihedral, dihedral, IBM triel), non-bonded (LJ, Morse, Buckingham, etc.) and long-range (electrostatics, magnetostatics) interactions used in the same system. All bonded interactions are now considered in the cutoff calculation (#3443).
 
-* Fix a bug in a rotation function that resulted in improper treatment of any rotation axis with norm different from unity (#3559); all observable classes inheriting from `CylindricalProfile` are affected
+* Fix a bug in a rotation function that resulted in improper treatment of rotation vectors with norm different from unity (#3559); all observable classes inheriting from `CylindricalProfile` are affected
 
-* Add support for the newly released ROCm 3.0 platform (#3386)
+* Fix a bug in the LB GPU implementation that lead to incorrect velocity interpolation near LB boundaries (#3593)
 
-* Add missing `LENNARD_JONES` feature guards in Python tests (#3403)
+* Fix a bug in the LB CPU implementation that lead to incorrect grid sizes (#3678)
 
-* Fix a compatibility issue with `pint` 0.10.1 in tutorial 12 - constant pH (#3423)
+* Object-in-fluid bugfixes have been backported from the OIF development branch; in particular, the bending force between two triangles is now torque-free (#3385)
 
 * Rewrite the linear polymer position generator, which was inefficient and frequently rejected valid positions (#3402, #3484, #3491)
 
-* Object-in-fluid bugfixes have been backported from the OIF development branch; in particular, the bending force between two triangles is now torque-free (#3385)
+* Fix an error in the distance calculation of the `SpheroCylinder` shape (#3629)
 
 * Fix an `IndexError` when running `espressomd.system.System.number_of_particles()` without a value for the argument `type` (#3496, #3494) and fix the range check (#3536)
 
@@ -44,7 +44,15 @@ General corrections and improvements:
 
 * Fix a memory leak in the OpenGL visualizer when drawing shapes containing cylindrical elements (`Cylinder`, `SpheroCylinder`, `SimplePore`, `Slitpore`) and when drawing bonds between particles (#3533)
 
-* Fix a few non-functional Python tests (#3419)
+* Correctly check the P3M parameter `mesh` (#3676)
+
+* Add support for ROCm versions 3.0 (#3386), 3.1 (#3574) and 3.3 (#3623)
+
+* Fix a compatibility issue with `pint` 0.10.1 in tutorial 12 - constant pH (#3423)
+
+* Fix compiler errors when compiling ESPResSo with HDF5 > v1.10.2 (#3604)
+
+* The LB checkpointing argument `binary` now takes a boolean value (#3541); integers values 0 and 1 are still accepted (integers are implicitly cast to boolean values)
 
 Documentation and tutorials corrections and improvements:
 
@@ -52,19 +60,25 @@ Documentation and tutorials corrections and improvements:
 
 * The Sphinx documentation generation doesn't run in parallel any longer due to plugin `sphinxcontrib.bibtex` throwing a warning when executed with more than one thread in Sphinx v2.3.1 (#3393). The slowdown is not significant (less than a second).
 
-* Fix a compatibility issue with Sphinx 2.4.0 (#3480)
+* Fix compatibility issues with Sphinx 2.4.0 (#3480) and 3.0.1 (#3642, #3659)
 
 * Clarify the quaternion formalism used in ESPResSo (#3392)
 
 * The `p3m.py` sample showcased an incorrect usage of the ELC actor (the gap region was missing). The actor was removed and a new, stand-alone sample `visualization_elc.py` was created (#3468)
 
-* Correct errors in the documentation of the constructor parameters for shape classes `Cylinder`, `SpheroCylinder`, `Rhomboid` (#3567) and for class `System` (#3542)
+* Correct errors in the documentation of the constructor parameters for shape classes `Cylinder`, `SpheroCylinder`, `Rhomboid` (#3567), for class `System` (#3542) and for cylindrical observables (#3569)
+
+* Correct an error in the formula of the electrostatic prefactor in the electrostatics documentation, give the full expression of the electrostatic prefactor in tutorials and samples (#3673)
+
+* Improve installation instructions (#3673)
 
 Build system and platform-related corrections and improvements:
 
 * The benchmarks can now be run with any MPI library supported by ESPResSo (#3412)
 
 * Fix a deprecation warning from the `collections.abc` that will become an error in the upcoming Python 3.9 interpreter (#3568)
+
+* The CMake logic was simplified (#3574, parts of #3582). The minimal required Cython version is now checked. CMake now generates an error message if `WITH_CLANG_TIDY` is `ON` but no Clang-Tidy can be found with a version matching the Clang version. The CUDA library installed via the Ubuntu package `nvidia-cuda-toolkit` is now correctly detected.
 
 Improved testing:
 
@@ -74,4 +88,14 @@ Improved testing:
 
 * Add a test for sample `visualization_constraints.py` (#3533)
 
-* The LB checkpointing argument `binary` now takes a boolean value (#3541); integers are implicitly cast to boolean values
+* Add missing `LENNARD_JONES` and `GPU` feature guards in Python tests (#3403, #3676)
+
+* Fix a few non-functional Python tests (#3419)
+
+* Fix an issue in a core test (#3677)
+
+Under the hood changes:
+
+* Remove unused code (#3556)
+
+* Update espresso-ci bot (#3613)
