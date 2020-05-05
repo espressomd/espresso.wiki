@@ -12,6 +12,8 @@ The scheduled date for the next meeting is May 26. It'll take place on Mattermos
 
 ## Agenda for next meeting
 
+- User survey?
+
 # Proceedings of the Espresso meeting
 - [2020-05-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-05)
 - [2020-04-14](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-04-14)
