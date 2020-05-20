@@ -14,6 +14,11 @@ The scheduled date for the next meeting is May 26. It'll take place on Mattermos
 
 - User survey?
 - CMake optional features: opt-in vs. opt-out vs. `ON/OFF/IF_AVAILABLE`
+- Summer school
+- Bugfix release
+- GPU support
+
+
 
 # Proceedings of the Espresso meeting
 - [2020-05-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-05)
