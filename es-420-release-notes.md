@@ -8,8 +8,9 @@ This is a feature release, i.e., new functionality is added to ESPResSo.
 Changed requirements
 --------------------
 
-* LaTeX is no longer a requirement (#3256, #3395)
+* LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
+* The minimal versions of all dependencies was increased (#3375, #3687): Python 3.5, Cython 0.26, CMake 3.10, Boost 1.65, CUDA 9, and Python packages based on versions available in Ubuntu 18.04.
 
 Added functionality and documentation
 -------------------------------------
@@ -21,6 +22,7 @@ Added functionality and documentation
 Feature configuration at compile time
 -------------------------------------
 
+* GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang or HIP.
 
 Interface changes
 -----------------
@@ -31,10 +33,11 @@ Interface changes
 
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
 
-* It is no longer necessary to manually reshape the output of Observable objects. The Observable classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560).
+* It is no longer necessary to manually reshape the output of Observable objects. The Observable classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560). The same applies to Accumulators and TimeSeries (#3578)
 
-* The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3370).
+* The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3471).
 
+* The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the TimeSeries accumulator. 
 
 Changed and removed functionality
 ---------------------------------
@@ -49,15 +52,21 @@ Changed and removed functionality
 
 * The `MEMBRANE_COLLISION` and `OifOutDirection` features were removed (#3418)
 
+* The `AFFINITY` feature was removed (#3225)
+
 * The unused and untested MD Metadynamics feature was removed (#3563)
 
 * The `minimize_energy` member of the `System` class was removed (#3390). The steepest descent algorithm can still be set up with the `integrator.set_steepest_descent()` method, which is now the preferred method. To facilitate the porting of old scripts, a function `espressomd.minimize_energy.steepest_descent()` is provided that takes an espresso system as first argument, followed by the steepest descent parameters. The future of that function is unclear.
 
-* The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3450).
+* The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3470).
 
 * The MMM2D electrostatics feature was removed (#3340). Electrostatics in slab geometries can still be achieved by ELC, with significantly better performance.
 
 * The layered cell system was removed (#3512)
+
+* Profile observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+
+* Shapes can be merged into meta-shapes (#3493, #3538)
 
 Performance enhancements
 ------------------------
@@ -75,6 +84,8 @@ Under the hood changes
 ----------------------
 
 * The Python code is now checked with Pylint to prevent the introduction of unused code and dangerous anti-patterns (#3293, #3203)
+
+* The CMakeLists.txt files are now formatted automatically with `cmake-format` (#3622)
 
 * The `Particle` struct was moved to a dedicated header file `Particle.hpp` to break dependencies in the core (#3251, #3164).
 
