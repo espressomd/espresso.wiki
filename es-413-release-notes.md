@@ -54,6 +54,8 @@ General corrections and improvements:
 
 * The LB checkpointing argument `binary` now takes a boolean value (#3541); integers values 0 and 1 are still accepted (integers are implicitly cast to boolean values)
 
+* Reinitialize the P3M and dipolar P3M solvers when the box size or skin changes
+
 Documentation and tutorials corrections and improvements:
 
 * Fix paragraph formatting in Jupyter notebooks and update Sphinx bibliography (#3395).
@@ -70,7 +72,7 @@ Documentation and tutorials corrections and improvements:
 
 * Correct an error in the formula of the electrostatic prefactor in the electrostatics documentation, give the full expression of the electrostatic prefactor in tutorials and samples (#3673)
 
-* Improve installation instructions (#3673)
+* Improve installation instructions (#3673, #3699)
 
 Build system and platform-related corrections and improvements:
 
@@ -84,6 +86,8 @@ Improved testing:
 
 * Fix a tolerance value that was incorrectly divided by 100, causing unit tests to fail on i586 architectures (#3427)
 
+* Compile CUDA code in the Travis-CI image to detect more compiler errors (#3699). GPU tests are skipped on Travis-CI.
+
 * Add a test for the ``Utils::get_n_triangle`` function used in OIF (#3391)
 
 * Add a test for sample `visualization_constraints.py` (#3533)
@@ -93,6 +97,8 @@ Improved testing:
 * Fix a few non-functional Python tests (#3419)
 
 * Fix an issue in a core test (#3677)
+
+* Add cleanup function in the checkpointing tests (#3699)
 
 Under the hood changes:
 
