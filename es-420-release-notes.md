@@ -17,6 +17,14 @@ Added functionality and documentation
 
 * Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
 
+* Profile observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+
+* Shapes can be merged into meta-shapes (#3493, #3538)
+
+* A parametric weight function was added to the DPD interaction (#3570)
+
+* Tutorials 01, 04 and 05 have been updated (#3408)
+
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
 
 Feature configuration at compile time
@@ -64,9 +72,11 @@ Changed and removed functionality
 
 * The layered cell system was removed (#3512)
 
-* Profile observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+* The Analysis module `min_dist2()` function was removed and the `dist_to()` function was merged into `system.distance_vec()` (#3586)
 
-* Shapes can be merged into meta-shapes (#3493, #3538)
+* The Analysis module `energy()` function now returns the lower triangle of the non-bonded interaction matrix, to be consistent with `pressure()` and `stress_tensor()` (#3712)
+
+* The number of cells for the link cell algorithm can no longer be constrained to a range of values (#3701)
 
 Performance enhancements
 ------------------------
@@ -89,14 +99,20 @@ Under the hood changes
 
 * The `Particle` struct was moved to a dedicated header file `Particle.hpp` to break dependencies in the core (#3251, #3164).
 
-* The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to Actors and Interactions (#3390). This layout better reflects the structure of integrators in the core and will   make it easier to include new integrators in the future. This change doesn't break the API.
+* The `Observable_stat` structs were moved to a dedicated header file `Observable_stat.hpp` and decoupled from the pressure/energy/coulomb/dipolar frameworks (#3712)
 
-* Refactored ghost communication (#3216, #3399)
+* The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to Actors and Interactions (#3390). This layout better reflects the structure of integrators in the core and will make it easier to include new integrators in the future. This change doesn't break the API.
+
+* The ghost communication infrastructure was simplified (#3216, #3399)
 
 * Thermostats are now fully object-oriented in the core to reduce code duplication (#3438, #3444, #3461)
 
+* The `local_particles` global variable is no longer accessible directly (#3501)
+
 * The Python tests now use specialized assertions to generate more helpful error messages (#3419)
 
-* The CMake logic for tutorials has been simplified (#3486)
+* The tutorial tests were simplified using AST to parse Jupyter notebooks (#3408)
+
+* The CMake logic for tutorials has been simplified (#3408, #3486)
 
 * The Cython interface was thoroughly cleaned up from unused imports (#3496, #3510)
