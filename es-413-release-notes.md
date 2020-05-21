@@ -54,7 +54,7 @@ General corrections and improvements:
 
 * The LB checkpointing argument `binary` now takes a boolean value (#3541); integers values 0 and 1 are still accepted (integers are implicitly cast to boolean values)
 
-* Reinitialize the P3M and dipolar P3M solvers when the box size or skin changes
+* Reinitialize the P3M and dipolar P3M solvers when the box size or skin changes (#3717)
 
 Documentation and tutorials corrections and improvements:
 
