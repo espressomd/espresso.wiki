@@ -8,19 +8,14 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is May 26. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
+The scheduled date for the next meeting is June 16. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
 
 ## Agenda for next meeting
 
-- User survey?
-- CMake optional features: opt-in vs. opt-out vs. `ON/OFF/IF_AVAILABLE`
 - Summer school
-- Bugfix release
-- GPU support
-
-
 
 # Proceedings of the Espresso meeting
+- [2020-05-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-26)
 - [2020-05-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-05)
 - [2020-04-14](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-04-14)
 - [2020-03-24](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-03-24)
