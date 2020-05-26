@@ -20,8 +20,8 @@
 
 * mailing list is not optimal for surveys: too few people are subscribed, and not everyone might be reading it
 * reach out to users based on recent publications citing es (@jngrad + HiWi) and to former participants of the espresso school
-* get more people on the mailing list, e.g. by inviting people to subscribe with a message on the es dowload page and on the github page (@jngrad)
-* get feedback from people who do not use es anymore
+* get more people on the mailing list, e.g. by inviting people to subscribe with a message on the espresso download page and on the GitHub page (@jngrad)
+* get feedback from people who do not use espresso anymore
 
 # Summer school
 
