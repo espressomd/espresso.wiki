@@ -34,6 +34,8 @@ General corrections and improvements:
 
 * Fix an error in the distance calculation of the `SpheroCylinder` shape (#3629)
 
+* Fix a sign flip in the surface normal calculation of the `Torus` shape (#3728)
+
 * Fix an `IndexError` when running `espressomd.system.System.number_of_particles()` without a value for the argument `type` (#3496, #3494) and fix the range check (#3536)
 
 * Fix a `NameError` when running `system.analysis.rdf()` without a value for the argument `r_max` (#3496, #3494)
@@ -44,13 +46,19 @@ General corrections and improvements:
 
 * Fix a memory leak in the OpenGL visualizer when drawing shapes containing cylindrical elements (`Cylinder`, `SpheroCylinder`, `SimplePore`, `Slitpore`) and when drawing bonds between particles (#3533)
 
+* Fix an issue in the OpenGL visualizer that always placed the channel of the `Slitpore` shape at the center of the box, instead of using the `dividing_plane` attribute (#3728)
+
+* Fix a bug in the ELC algorithm that ignored the Coulomb prefactor (#3731). The same bug is also present in MMM2D but could not be fixed; MMM2D is now disabled for Coulomb prefactors different from 1.
+
 * Correctly check the P3M parameter `mesh` (#3676)
 
 * Add support for ROCm versions 3.0 (#3386), 3.1 (#3574) and 3.3 (#3623)
 
 * Fix a compatibility issue with `pint` 0.10.1 in tutorial 12 - constant pH (#3423)
 
-* Fix compiler errors when compiling ESPResSo with HDF5 > v1.10.2 (#3604)
+* Fix compiler errors with HDF5 > 1.10.2 (#3604)
+
+* Fix compiler errors with Boost 1.73 (#3725)
 
 * The LB checkpointing argument `binary` now takes a boolean value (#3541); integers values 0 and 1 are still accepted (integers are implicitly cast to boolean values)
 
@@ -68,11 +76,15 @@ Documentation and tutorials corrections and improvements:
 
 * The `p3m.py` sample showcased an incorrect usage of the ELC actor (the gap region was missing). The actor was removed and a new, stand-alone sample `visualization_elc.py` was created (#3468)
 
+* The `visualization_constraints.py` sample showcased an incorrect usage of the `Slitpore` and `Wall` shapes that lead to a discontinuous potential; this is now fixed (#3728)
+
 * Correct errors in the documentation of the constructor parameters for shape classes `Cylinder`, `SpheroCylinder`, `Rhomboid` (#3567), for class `System` (#3542) and for cylindrical observables (#3569)
 
 * Correct an error in the formula of the electrostatic prefactor in the electrostatics documentation, give the full expression of the electrostatic prefactor in tutorials and samples (#3673)
 
-* Improve installation instructions (#3673, #3699)
+* Improve documentation of the `Slitpore` shape and document the `Torus` shape (#3728)
+
+* Improve installation instructions (#3673, #3699, #3732)
 
 Build system and platform-related corrections and improvements:
 
@@ -96,12 +108,18 @@ Improved testing:
 
 * Fix a few non-functional Python tests (#3419)
 
+* Improve testing of ELC (#3731)
+
+* Improve testing of the `Slitpore` shape (#3728)
+
 * Fix an issue in a core test (#3677)
 
 * Add cleanup function in the checkpointing tests (#3699)
 
 Under the hood changes:
 
-* Remove unused code (#3556)
+* Remove unused code (#3556, #3738)
+
+* Remove a CMake module (#3736)
 
 * Update espresso-ci bot (#3613)
