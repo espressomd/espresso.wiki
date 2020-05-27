@@ -32,6 +32,8 @@ Feature configuration at compile time
 
 * GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang or HIP.
 
+* Optional features HDF5, GSL and ScaFaCoS will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
+
 Interface changes
 -----------------
 
@@ -45,7 +47,9 @@ Interface changes
 
 * The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3471).
 
-* The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the TimeSeries accumulator. 
+* The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the TimeSeries accumulator.
+
+* All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
 
 Changed and removed functionality
 ---------------------------------
@@ -63,6 +67,8 @@ Changed and removed functionality
 * The `AFFINITY` feature was removed (#3225)
 
 * The unused and untested MD Metadynamics feature was removed (#3563)
+
+* The unused and untested `Stomatocyte` shape was removed (#3730)
 
 * The `minimize_energy` member of the `System` class was removed (#3390). The steepest descent algorithm can still be set up with the `integrator.set_steepest_descent()` method, which is now the preferred method. To facilitate the porting of old scripts, a function `espressomd.minimize_energy.steepest_descent()` is provided that takes an espresso system as first argument, followed by the steepest descent parameters. The future of that function is unclear.
 
@@ -99,7 +105,7 @@ Under the hood changes
 
 * The `Particle` struct was moved to a dedicated header file `Particle.hpp` to break dependencies in the core (#3251, #3164).
 
-* The `Observable_stat` structs were moved to a dedicated header file `Observable_stat.hpp` and decoupled from the pressure/energy/coulomb/dipolar frameworks (#3712)
+* The `Observable_stat` structs were moved to a dedicated header file `Observable_stat.hpp` and decoupled from the pressure/energy/coulomb/dipolar frameworks (#3712) and made stateless (#3723)
 
 * The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to Actors and Interactions (#3390). This layout better reflects the structure of integrators in the core and will make it easier to include new integrators in the future. This change doesn't break the API.
 
