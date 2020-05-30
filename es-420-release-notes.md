@@ -66,6 +66,8 @@ Changed and removed functionality
 
 * The `AFFINITY` feature was removed (#3225)
 
+* The unused and untested `VIRTUAL_SITES_COM` feature was removed (#3250)
+
 * The unused and untested MD Metadynamics feature was removed (#3563)
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
@@ -106,6 +108,8 @@ Under the hood changes
 * The `Particle` struct was moved to a dedicated header file `Particle.hpp` to break dependencies in the core (#3251, #3164).
 
 * The `Observable_stat` structs were moved to a dedicated header file `Observable_stat.hpp` and decoupled from the pressure/energy/coulomb/dipolar frameworks (#3712) and made stateless (#3723)
+
+* Observables based on particle ids have been rewritten using particle traits to decouple the `Particle` struct from `Observable` classes (#3667)
 
 * The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to Actors and Interactions (#3390). This layout better reflects the structure of integrators in the core and will make it easier to include new integrators in the future. This change doesn't break the API.
 
