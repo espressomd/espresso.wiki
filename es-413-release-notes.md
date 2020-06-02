@@ -48,7 +48,7 @@ General corrections and improvements:
 
 * Fix an issue in the OpenGL visualizer that always placed the channel of the `Slitpore` shape at the center of the box, instead of using the `dividing_plane` attribute (#3728)
 
-* Fix a bug in the ELC algorithm that ignored the Coulomb prefactor (#3731). The same bug is also present in MMM2D but could not be fixed; MMM2D is now disabled for Coulomb prefactors different from 1.
+* Fix a bug in the ELC algorithm that ignored the Coulomb prefactor (#3731). The same bug is also present in MMM2D but could not be fixed.
 
 * Correctly check the P3M parameter `mesh` (#3676)
 
@@ -70,7 +70,7 @@ Documentation and tutorials corrections and improvements:
 
 * The Sphinx documentation generation doesn't run in parallel any longer due to plugin `sphinxcontrib.bibtex` throwing a warning when executed with more than one thread in Sphinx v2.3.1 (#3393). The slowdown is not significant (less than a second).
 
-* Fix compatibility issues with Sphinx 2.4.0 (#3480) and 3.0.1 (#3642, #3659)
+* Fix compatibility issues with Sphinx 2.4.0 (#3480), 3.0.1 (#3642, #3659) and 1.6.7 (#3743)
 
 * Clarify the quaternion formalism used in ESPResSo (#3392)
 
@@ -85,6 +85,8 @@ Documentation and tutorials corrections and improvements:
 * Improve documentation of the `Slitpore` shape and document the `Torus` shape (#3728)
 
 * Improve installation instructions (#3673, #3699, #3732)
+
+* General improvements (#3740, #3743)
 
 Build system and platform-related corrections and improvements:
 
