@@ -72,7 +72,7 @@ Documentation and tutorials corrections and improvements:
 
 * Fix compatibility issues with Sphinx 2.4.0 (#3480), 3.0.1 (#3642, #3659) and 1.6.7 (#3743)
 
-* Clarify the quaternion formalism used in ESPResSo (#3392)
+* Clarify the quaternion formalism used in ESPResSo (#3392, #3748)
 
 * The `p3m.py` sample showcased an incorrect usage of the ELC actor (the gap region was missing). The actor was removed and a new, stand-alone sample `visualization_elc.py` was created (#3468)
 
@@ -85,6 +85,12 @@ Documentation and tutorials corrections and improvements:
 * Improve documentation of the `Slitpore` shape and document the `Torus` shape (#3728)
 
 * Improve installation instructions (#3673, #3699, #3732)
+
+* Document `BoxGeometry`-related functions (#3747)
+
+* Explain release workflow and how to obtain released versions of ESPResSo (#3745)
+
+* Improve citation instructions with examples (#3745)
 
 * General improvements (#3740, #3743)
 
@@ -117,6 +123,8 @@ Improved testing:
 * Fix an issue in a core test (#3677)
 
 * Add cleanup function in the checkpointing tests (#3699)
+
+* Add a test for `fold_position()` (#3747)
 
 Under the hood changes:
 
