@@ -8,10 +8,12 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is June 16. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
+The scheduled date for the next meeting is June 18. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
 
 ## Agenda for next meeting
 
+- ScaFaCoS MMM2D issue (Rudolf)
+- Stokesian status update (JN)
 - Summer school
 
 # Proceedings of the Espresso meeting
