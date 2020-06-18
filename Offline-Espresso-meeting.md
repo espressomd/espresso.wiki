@@ -8,15 +8,13 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is June 18. It'll take place on Mattermost (click the Shared Notes button to get the live notes).
+The scheduled date for the next meeting is July 7. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
 
-- ScaFaCoS MMM2D issue (Rudolf)
-- Stokesian status update (JN)
-- Summer school
 
 # Proceedings of the Espresso meeting
+- [2020-06-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-06-18)
 - [2020-05-26](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-26)
 - [2020-05-05](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-05-05)
 - [2020-04-14](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-04-14)
