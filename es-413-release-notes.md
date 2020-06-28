@@ -64,6 +64,10 @@ General corrections and improvements:
 
 * Reinitialize the P3M and dipolar P3M solvers when the box size or skin changes (#3717)
 
+* Clarify error messages in the Steepest Descent integrator (#3763)
+
+* Fix an incorrect formula in the `tensor_product` mode of the `Correlator` class that always returned an array of 0's since 4.1.0 (#3781)
+
 Documentation and tutorials corrections and improvements:
 
 * Fix paragraph formatting in Jupyter notebooks and update Sphinx bibliography (#3395).
@@ -125,6 +129,10 @@ Improved testing:
 * Add cleanup function in the checkpointing tests (#3699)
 
 * Add a test for `fold_position()` (#3747)
+
+* Improve testing of correlators (#3781)
+
+* Improve testing of script interface getters/setters for observables, correlators and accumulators (#3781)
 
 Under the hood changes:
 
