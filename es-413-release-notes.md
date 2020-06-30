@@ -68,6 +68,8 @@ General corrections and improvements:
 
 * Fix an incorrect formula in the `tensor_product` mode of the `Correlator` class that always returned an array of 0's since 4.1.0 (#3781)
 
+* Fix a runtime error when calling the `get_params()` method of a ScaFaCos-based actor (#3784)
+
 Documentation and tutorials corrections and improvements:
 
 * Fix paragraph formatting in Jupyter notebooks and update Sphinx bibliography (#3395).
@@ -130,9 +132,7 @@ Improved testing:
 
 * Add a test for `fold_position()` (#3747)
 
-* Improve testing of correlators (#3781)
-
-* Improve testing of script interface getters/setters for observables, correlators and accumulators (#3781)
+* Improve testing of observables, correlators and accumulators (#3781, #3783, #3784)
 
 Under the hood changes:
 
