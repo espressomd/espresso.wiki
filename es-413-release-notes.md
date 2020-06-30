@@ -52,14 +52,6 @@ General corrections and improvements:
 
 * Correctly check the P3M parameter `mesh` (#3676)
 
-* Add support for ROCm versions 3.0 (#3386), 3.1 (#3574) and 3.3 (#3623)
-
-* Fix a compatibility issue with `pint` 0.10.1 in tutorial 12 - constant pH (#3423)
-
-* Fix compiler errors with HDF5 > 1.10.2 (#3604)
-
-* Fix compiler errors with Boost 1.73 (#3725)
-
 * The LB checkpointing argument `binary` now takes a boolean value (#3541); integers values 0 and 1 are still accepted (integers are implicitly cast to boolean values)
 
 * Reinitialize the P3M and dipolar P3M solvers when the box size or skin changes (#3717)
@@ -104,9 +96,17 @@ Build system and platform-related corrections and improvements:
 
 * The benchmarks can now be run with any MPI library supported by ESPResSo (#3412)
 
+* The CMake logic was simplified (#3574, parts of #3582). The minimal required Cython version is now checked. CMake now generates an error message if `WITH_CLANG_TIDY` is `ON` but no Clang-Tidy can be found with a version matching the Clang version. The CUDA library installed via the Ubuntu package `nvidia-cuda-toolkit` is now correctly detected.
+
+* Add support for ROCm versions 3.0 (#3386), 3.1 (#3574) and 3.3 (#3623)
+
+* Fix compiler errors with HDF5 > 1.10.2 (#3604)
+
+* Fix compiler errors with Boost 1.73 (#3725)
+
 * Fix a deprecation warning from the `collections.abc` that will become an error in the upcoming Python 3.9 interpreter (#3568)
 
-* The CMake logic was simplified (#3574, parts of #3582). The minimal required Cython version is now checked. CMake now generates an error message if `WITH_CLANG_TIDY` is `ON` but no Clang-Tidy can be found with a version matching the Clang version. The CUDA library installed via the Ubuntu package `nvidia-cuda-toolkit` is now correctly detected.
+* Fix a compatibility issue with `pint` 0.10.1 in tutorial 12 - constant pH (#3423)
 
 Improved testing:
 
