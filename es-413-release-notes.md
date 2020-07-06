@@ -120,7 +120,7 @@ Improved testing:
 
 * Add missing `LENNARD_JONES` and `GPU` feature guards in Python tests (#3403, #3676)
 
-* Fix a few non-functional Python tests (#3419)
+* Fix a few non-functional Python tests (#3419) and sample tests (#3791)
 
 * Improve testing of ELC (#3731)
 
@@ -138,6 +138,6 @@ Under the hood changes:
 
 * Remove unused code (#3556, #3738)
 
-* Remove a CMake module (#3736)
+* Remove the unused `FindPythonModule` CMake module (#3736)
 
 * Update espresso-ci bot (#3613)
