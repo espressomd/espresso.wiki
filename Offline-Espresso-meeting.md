@@ -12,6 +12,7 @@ The scheduled date for the next meeting is July 7. It'll be streamed live on DFN
 
 ## Agenda for next meeting
 
+* summer school organization
 
 # Proceedings of the Espresso meeting
 - [2020-06-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-06-18)
