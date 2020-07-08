@@ -4,7 +4,7 @@
 * Create the release candidate
    * Create a new branch in a __fork__ of the espressomd/espresso repository
    * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
-   * Open a draft PR of the release candidate against the espressomd/espresso branch of the last release, e.g. `4.0.2rc`, to help visualize the diff (major/minor releases: the PR will be merged into the python branch AND moved to its own branch, bugfix release: the PR will be merged into the minor release branch)
+   * Open a draft PR of the release candidate against the espressomd/espresso branch of the last release to help visualize the diff (major/minor releases: the PR will be merged into the python branch AND moved to its own branch, bugfix release: the PR will be fast-forwarded into the corresponding minor release branch)
 
 ## May change repository
 
@@ -18,6 +18,7 @@
 * Check contributors in [`/AUTHORS`](https://github.com/espressomd/espresso/blob/python/AUTHORS)
    + Relevant script: [`/maintainer/find_potentially_missing_authors.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/find_potentially_missing_authors.sh)
    + The result has to be checked manually, since some people commit using different names/addresses
+   + With a mailmap, you can simply do `git shortlog -se 4.1.2..4.1.3rc`
    + Update names of core developers if applicable
    
 ### For all releases
@@ -31,7 +32,8 @@
    + Add headers to files that don't have one: [`/maintainer/add_missing_headers.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers.sh)
    + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
 * Run CI jobs that are set to manual
-   + Containers: `intel:18`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
+   + Containers for 4.2: `intel:19`, `installation`
+   + Containers for 4.1: `intel:18`, `installation`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
    + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
 * Push the release
    + Fetch the release candidate
@@ -73,7 +75,7 @@
 * Make tarball
    + Create tarball
      ```bash
-     release="4.0.2"
+     release="4.1.2"
      tarball="espresso-${release}.tar.gz"
      # fetch the bash script
      cd /work/jgrad/git
@@ -117,13 +119,14 @@
    + Deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}`
      ```bash
      ssh -i ${HOME}/.ssh/espresso_rsa espresso@elk.icp.uni-stuttgart.de
+     release="4.1.2"
      tmpdir=$(mktemp -d)
      cd ${tmpdir}
-     curl -L https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/-/jobs/191971/artifacts/download -o doc.zip
+     curl -L -o doc.zip https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/-/jobs/191971/artifacts/download
      unzip doc.zip
      # hide todo notes (using the default sh terminal, in bash use echo -e)
      echo '\ndiv.admonition-todo {\n    display: none;\n}' >> build/doc/sphinx/html/_static/basic.css
-     cp -r build/doc/sphinx/html /home/espresso/public_html/html/doc4.1.2
+     cp -r build/doc/sphinx/html /home/espresso/public_html/html/doc${release}
      cd
      rm -rf ${tmpdir}
      ```
