@@ -8,7 +8,7 @@ If you want to discuss an issue feel free to add it to the List in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is August 4. It'll be streamed live on DFNconf.
+The scheduled date for the next meeting is July 28. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
 
