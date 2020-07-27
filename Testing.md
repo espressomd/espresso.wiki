@@ -254,9 +254,10 @@ visualizer.run()
 ```
 ````
 
-Given the stochastic nature of the scripts (NumPy seeds are re-assigned randomly,
-unless specified otherwise), it is necessary to run new tests multiple times to ensure
-reproducibility of the numerical results being tested. Here is one method in bash:
+Given the stochastic nature of some scripts (e.g. when P3M tuning
+parameters are not hardcoded and the numpy seed not fixed), it is
+necessary to run new tests multiple times to ensure reproducibility
+of the numerical results being tested. Here is one method in bash:
 
 ```bash
 test_type="samples"  # or test_type="tutorials"
