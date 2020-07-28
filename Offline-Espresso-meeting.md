@@ -12,6 +12,9 @@ The scheduled date for the next meeting is July 28. It'll be streamed live on DF
 
 ## Agenda for next meeting
 
+- Progress of summer school preparation
+- Feature control of stokesian dynamics
+
 # Proceedings of the Espresso meeting
 - [2020-07-07](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-07-07)
 - [2020-06-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-06-18)
