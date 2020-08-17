@@ -12,6 +12,8 @@ The scheduled date for the next meeting is August 18. It'll be streamed live on 
 
 ## Agenda for next meeting
 - details for summer school talk recordings (slide style, etc. @jngrad and @pkreissl have looked into this)
+- details of the tutoring sessions (tutors availability)
+- coding day for tutorial notebooks
 - CPU LB thermalization bug (test case, bug fix release, communicate to users?)
 
 # Proceedings of the Espresso meeting
