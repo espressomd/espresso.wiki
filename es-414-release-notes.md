@@ -1,4 +1,4 @@
-These are the draft release notes for ESPResSo 4.1.4. The candidate branch is currently in [jngrad/espresso:4.1.4rc](https://github.com/jngrad/espresso/tree/4.1.4rc).
+These are the draft release notes for ESPResSo 4.1.4. The candidate branch is currently in [#3866](https://github.com/espressomd/espresso/pull/3866).
 
 We are pleased to announce the release of ESPResSo 4.1.4. 
 This release provides a number of corrections for ESPResSo 4.1.
@@ -23,7 +23,7 @@ Documentation and tutorials corrections and improvements:
 
 Build system and platform-related corrections and improvements:
 
-* Fix CMake warnings raised by CMake 3.17 and above (#3830, #3845, #3859)
+* Fix CMake warnings raised by CMake 3.17 and above (#3830, #3859)
 
 Improved testing:
 
