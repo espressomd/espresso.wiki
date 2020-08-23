@@ -150,7 +150,7 @@ python_test(FILE <mytest.py>
 ```
 
 where `MAX_NUM_PROC` instructs CTest to run the script through MPI
-with at most `N` threads. The actual number of threads used during
+with at most `N` ranks. The actual number of ranks used during
 the test is determined by CMake. Use `LABELS gpu` to mark tests that
 require a GPU, so as to avoid locking the GPU when tests run in
 parallel. Files listed in `DEPENDENCIES` are passed to `configure_file()`.
@@ -166,12 +166,12 @@ contains benchmarks used to check performance improvements of pull requests.
 
 ## Running tests
 
-To build and run the tests in parallel:
+To build and run the tests:
 
 ```sh
-make -j$(nproc) check_tutorials ARGS=-j$(nproc)
-make -j$(nproc) check_samples ARGS=-j$(nproc)
-make -j$(nproc) check_benchmarks ARGS=-j$(nproc)
+make -j$(nproc) check_tutorials
+make -j$(nproc) check_samples
+make -j$(nproc) check_benchmarks
 ```
 
 ## Writing tests
@@ -197,7 +197,9 @@ by the testing script. During editing, global variables controlling
 the running time (number of integration steps, number of particles, target
 accuracy, etc.) are substituted with new values defined in the testing script,
 and `sys.argv` is modified to contain the command line arguments. Several GUI
-classes are also disabled during this step.
+classes are also disabled during this step. For tutorials, hidden solutions
+will be revealed and if a hidden markdown cell contains only Python code,
+it will be converted to a code cell and executed.
 
 Here is a test template to load `sample.py`, while altering the values of two
 global variables (`warm_steps`, `n_iterations=20`), setting up command line
