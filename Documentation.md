@@ -1,6 +1,15 @@
 # Tutorials
 
-The tutorials showcase ESPResSo's features and explore a variety of scientific topics using interactive browser-based simulations. We use Jupyter notebooks to create interactive sessions.
+The tutorials showcase ESPResSo's features and explore a variety of scientific topics using interactive browser-based simulations. We use Jupyter notebooks to create interactive sessions. Some solutions are hidden using the ``exercise2`` plugin. Please install all dependencies with the following commands:
+
+```bash
+pip3 install --user jupyter_contrib_nbextensions
+jupyter contrib nbextension install --user
+jupyter nbextension enable rubberband/main
+jupyter nbextension enable exercise2/main
+```
+
+To create a hidden solution, select a code cell, convert it to markdown and fence the code with  ```` ```python```` before the first line and ```` ``` ```` after the last line to pygmentize the code. Then use Shift+left-click to drag a red box around the markdown cell containing the question and the markdown cell containing the code solution to highlight them both (only works if you have the ``rubberband`` extension active, otherwise use keyboard shortcuts), then click on the ``exercise2`` button to hide the solution. You can have multiple solutions to the same question if you select more that two cells. You may insert an empty code cell below the hidden solution. In CI, empty cells below solutions are deleted, hidden solutions are made visible, and if a solution markdown cell contains only code, it will be converted to a code cell and executed.
 
 When opening a PR to create a new Jupyter notebook, please make sure to clear the output of the notebook before committing your changes. To this effect, click on the drop-down menu "Cell", go to "All Output" and click "Clear". This will reset all code cell labels to "In [ ]:" and remove any standard output, plot images or video that may have been generated when running the code, which would otherwise make the diff unreadable. After the PR is merged, the tutorial will be automatically run and deployed to http://espressomd.org/wordpress/documentation/ within a week.
 
