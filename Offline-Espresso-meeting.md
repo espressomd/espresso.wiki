@@ -4,15 +4,16 @@ There is an offline Espresso meeting held at the ICP every 3 weeks. There issues
 came up in the development are discussed as well as plans and experiences are exchanged.
 Everybody who wants to attend in person or via video conferencing is welcome to do so.
 Please contact one of the maintainers for further information.
-If you want to discuss an issue feel free to add it to the List in the next section.
+If you want to discuss an issue feel free to add it to the list in the next section.
 
 ## Date
 
-The scheduled date for the next meeting is September 15. It'll be streamed live on DFNconf.
+The scheduled date for the next meeting is September 29. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
 
 # Proceedings of the Espresso meeting
+- [2020-09-15](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-15)
 - [2020-08-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-08-18)
 - [2020-07-28](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-07-28)
 - [2020-07-07](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-07-07)
