@@ -15,11 +15,13 @@ General corrections and improvements:
 
 * Fix a bug in the LB CPU implementation that lead to incorrect LB shear stress tensors in thermalized fluids since 4.1.0 (#3847)
 
+* Fix a bug in the LB CPU and GPU implementations that lead to `gamma_bulk` being used in place of `gamma_shear` in the second order term for forces in all previous ESPResSo versions (#3885)
+
 * Fix a bug that always set the epsilon value to zero in `P3M` and `P3MGPU` actors since 4.0.0 (#3869)
 
-* Fix the exception mechanism in the `P3M`, `P3MGPU` and `DipolarP3M` code to forward errors to the Python interface instead of silencing them or running infinite loops (#3869)
-
 * Fix an issue in the Python script interface that rejected integer epsilon values in the `P3M` and `P3MGPU` actors, and the `'metallic'` epsilon value in the `P3M` actor (#3869)
+
+* Fix the exception mechanism in the `P3M`, `P3MGPU` and `DipolarP3M` code to forward errors to the Python interface instead of silencing them or running infinite loops (#3869)
 
 * Fix range checks in the OIF code that failed to raise `TypeError` exceptions (#3846)
 
