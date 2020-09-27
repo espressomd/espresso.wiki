@@ -10,12 +10,14 @@ Changed requirements
 
 * LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
-* The minimal versions of all dependencies was increased (#3375, #3687): Python 3.5, Cython 0.26, CMake 3.10, Boost 1.65, CUDA 9, and Python packages based on versions available in Ubuntu 18.04.
+* The minimal versions of all dependencies was increased (#3375, #3687, #3878): Python 3.6, Cython 0.26, CMake 3.11, Boost 1.65, and Python packages based on versions available in Ubuntu 18.04.
 
 Added functionality and documentation
 -------------------------------------
 
 * Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
+
+* Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790)
 
 * Profile observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
 
@@ -23,7 +25,11 @@ Added functionality and documentation
 
 * A parametric weight function was added to the DPD interaction (#3570)
 
-* Tutorials 01, 04 and 05 have been updated (#3408)
+* H5MD output files now support a unit system (#3751)
+
+* Tutorials 01, 04 and 05 have been improved (#3408)
+
+* Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
 
@@ -32,12 +38,14 @@ Feature configuration at compile time
 
 * GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang or HIP.
 
+* GPU support now includes CUDA 11 (#3870), ROCm 3.5 and 3.7 (#3746)
+
 * Optional features HDF5, GSL and ScaFaCoS will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
 
 Interface changes
 -----------------
 
-* The NPT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
+* The NpT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
 * The ESPResSo System global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
@@ -72,7 +80,7 @@ Changed and removed functionality
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
 
-* The `minimize_energy` member of the `System` class was removed (#3390). The steepest descent algorithm can still be set up with the `integrator.set_steepest_descent()` method, which is now the preferred method. To facilitate the porting of old scripts, a function `espressomd.minimize_energy.steepest_descent()` is provided that takes an espresso system as first argument, followed by the steepest descent parameters. The future of that function is unclear.
+* The `minimize_energy` member of the `System` class was removed (#3390, #3891). The steepest descent algorithm is now a regular integrator that is set up via the `integrator.set_steepest_descent()` method.
 
 * The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3470).
 
@@ -126,3 +134,7 @@ Under the hood changes
 * The CMake logic for tutorials has been simplified (#3408, #3486)
 
 * The Cython interface was thoroughly cleaned up from unused imports (#3496, #3510)
+
+* The ScriptInterface backend was rewritten (#3794)
+
+* The duplicated functions between P3M and DipolarP3M were factored out (#3879)
