@@ -33,8 +33,12 @@ Documentation and tutorials corrections and improvements:
 
 Build system and platform-related corrections and improvements:
 
-* Fix CMake warnings raised by CMake 3.17 and above (#3830, #3859)
+* Fix several CMake warnings raised by CMake 3.17 and above (#3830, #3859)
 
 Improved testing:
 
+* Add a test to check the off-diagonal elements of the LB stress tensor in long simulations of thermalized fluids (#3847)
+
 Under the hood changes:
+
+* Remove unnecessary memory allocation on GPU from MPI worker nodes (#3911)
