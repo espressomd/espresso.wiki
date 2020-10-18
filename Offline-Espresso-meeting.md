@@ -11,6 +11,8 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 The scheduled date for the next meeting is October 20. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
+* Fixing tutorial issues discovered during the school
+
 
 # Proceedings of the Espresso meeting
 - [2020-09-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-29)
