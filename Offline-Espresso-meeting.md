@@ -11,7 +11,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 The scheduled date for the next meeting is October 20. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
+* Discuss aim/purpose of tutorials
+* Removal of AMD GPU and Intel compiler support
 * Fixing tutorial issues discovered during the school
+* Discuss aim/purpose of tutorials
+* Removal of AMD GPU and Intel compiler support
+
 
 
 # Proceedings of the Espresso meeting
