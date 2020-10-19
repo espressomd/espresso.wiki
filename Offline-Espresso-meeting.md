@@ -12,9 +12,7 @@ The scheduled date for the next meeting is October 20. It'll be streamed live on
 
 ## Agenda for next meeting
 * Discuss aim/purpose of tutorials
-* Removal of AMD GPU and Intel compiler support
 * Fixing tutorial issues discovered during the school
-* Discuss aim/purpose of tutorials
 * Removal of AMD GPU and Intel compiler support
 
 
