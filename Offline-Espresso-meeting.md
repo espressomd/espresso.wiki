@@ -8,16 +8,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is October 20. It'll be streamed live on DFNconf.
+The scheduled date for the next meeting is November 10. It'll be streamed live on DFNconf.
 
 ## Agenda for next meeting
-* Discuss aim/purpose of tutorials
-* Fixing tutorial issues discovered during the school
-* Removal of AMD GPU and Intel compiler support
-
 
 
 # Proceedings of the Espresso meeting
+- [2020-10-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-10-20)
 - [2020-09-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-29)
 - [2020-09-15](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-15)
 - [2020-08-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-08-18)
