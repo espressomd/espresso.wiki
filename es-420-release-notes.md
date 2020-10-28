@@ -19,7 +19,11 @@ Added functionality and documentation
 
 * Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790)
 
-* Profile observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+* Incompatible thermostat/integrator combinations will now throw an error (#3880)
+
+* `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+
+* `Accumulator` and `Correlator` classes now return the data in suitably shaped multi-dimensional numpy arrays; dependent properties such as lag times and sample sizes need to be obtained separately by calling methods (#3848)
 
 * Shapes can be merged into meta-shapes (#3493, #3538)
 
@@ -27,7 +31,9 @@ Added functionality and documentation
 
 * H5MD output files now support a unit system (#3751)
 
-* Tutorials 01, 04 and 05 have been improved (#3408)
+* MDAnalysis integration now provides bond information (#3801)
+
+* Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
@@ -36,9 +42,11 @@ Added functionality and documentation
 Feature configuration at compile time
 -------------------------------------
 
-* GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang or HIP.
+* GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
 
-* GPU support now includes CUDA 11 (#3870), ROCm 3.5 and 3.7 (#3746)
+* GPU support now includes CUDA 11 (#3870)
+
+* AMD GPU support via ROCm (HCC and HIP-Clang) was removed (#3966)
 
 * Optional features HDF5, GSL and ScaFaCoS will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
 
@@ -80,9 +88,13 @@ Changed and removed functionality
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
 
-* The `minimize_energy` member of the `System` class was removed (#3390, #3891). The steepest descent algorithm is now a regular integrator that is set up via the `integrator.set_steepest_descent()` method.
+* The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974)
 
-* The broken analysis function `cylindrical_average` was removed in favor of the tested observable `CylindricalDensityProfile` (#3470).
+* The `Current` observable was removed in favor of the `FluxDensityProfile` observable (#3973)
+
+* The incorrectly implemented analysis function `cylindrical_average` was removed in favor of the `CylindricalDensityProfile` observable (#3470)
+
+* The `minimize_energy` member of the `System` class was removed (#3390, #3891). The steepest descent algorithm is now a regular integrator that is set up via the `integrator.set_steepest_descent()` method.
 
 * The MMM2D electrostatics feature was removed (#3340). Electrostatics in slab geometries can still be achieved by ELC, with significantly better performance.
 
@@ -100,6 +112,8 @@ Performance enhancements
 
 Bug fixes
 ---------
+
+* The memory leaks in the `TabulatedBond` interactions were resolved (#3961)
 
 
 New tutorials
