@@ -8,10 +8,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is December 1. It'll be streamed live on DFNconf.
+The scheduled date for the next meeting is December 1. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
+- proposed changes (particle force split, integrator per particle)
+- coding day
 
 # Proceedings of the Espresso meeting
 - [2020-10-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-10-20)
