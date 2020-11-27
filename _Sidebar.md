@@ -1,3 +1,4 @@
+* [Installation FAQ](Installation-FAQ)
 * Developer's guide
    * [Development](Development)
    * [Documentation](Documentation)
