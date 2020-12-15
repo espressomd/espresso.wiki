@@ -10,14 +10,14 @@ Changed requirements
 
 * LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
-* The minimal versions of all dependencies was increased (#3375, #3687, #3878): Python 3.6, Cython 0.26, CMake 3.11, Boost 1.65, and Python packages based on versions available in Ubuntu 18.04.
+* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994): Python 3.6, Cython 0.29, CMake 3.16, Boost 1.66, and Python packages based on versions available in Ubuntu 18.04.
 
 Added functionality and documentation
 -------------------------------------
 
 * Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
 
-* Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790)
+* Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790, #3987)
 
 * Incompatible thermostat/integrator combinations will now throw an error (#3880)
 
@@ -37,6 +37,8 @@ Added functionality and documentation
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
+* Tutorials have been re-organized by difficulty level (#3993)
+
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
 
 Feature configuration at compile time
@@ -44,9 +46,11 @@ Feature configuration at compile time
 
 * GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
 
-* GPU support now includes CUDA 11 (#3870)
+* CUDA 11 support was added (#3870)
 
-* AMD GPU support via ROCm (HCC and HIP-Clang) was removed (#3966)
+* CUDA 8 and CUDA 9 support was removed (#3984)
+
+* AMD GPU support via ROCm (HCC and HIP-Clang compilers) was removed (#3966)
 
 * Optional features HDF5, GSL and ScaFaCoS will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
 
@@ -66,6 +70,8 @@ Interface changes
 * The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the TimeSeries accumulator.
 
 * All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
+
+* The `MeanVarianceCalculator` interface was changed (#3996)
 
 Changed and removed functionality
 ---------------------------------
@@ -106,6 +112,8 @@ Changed and removed functionality
 
 * The number of cells for the link cell algorithm can no longer be constrained to a range of values (#3701)
 
+* The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
+
 Performance enhancements
 ------------------------
 
@@ -114,6 +122,16 @@ Bug fixes
 ---------
 
 * The memory leaks in the `TabulatedBond` interactions were resolved (#3961)
+
+* The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
+
+* Setting the NpT or steepest descent integrators with incorrect parameters no longer leaves the system in an undefined state (#4026).
+
+* The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
+
+* Illegal LB node access is now properly caught by exceptions (#3978)
+
+* The Boost 1.74 bug was patched (#3978)
 
 
 New tutorials
@@ -124,6 +142,8 @@ Under the hood changes
 ----------------------
 
 * The Python code is now checked with Pylint to prevent the introduction of unused code and dangerous anti-patterns (#3293, #3203)
+
+* The Python code and C++ code are now checked with LGTM to detect coding errors and anti-patterns (#3851, #3856)
 
 * The CMakeLists.txt files are now formatted automatically with `cmake-format` (#3622)
 
@@ -152,3 +172,5 @@ Under the hood changes
 * The ScriptInterface backend was rewritten (#3794)
 
 * The duplicated functions between P3M and DipolarP3M were factored out (#3879)
+
+* Statistical tests are no longer executed in coverage and sanitizers builds (#3999)
