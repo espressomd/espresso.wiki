@@ -112,7 +112,15 @@ Changed and removed functionality
 
 * The number of cells for the link cell algorithm can no longer be constrained to a range of values (#3701)
 
+* The `system.cell_system.get_pairs_()` method was renamed and now supports filtering particle pairs by type (#4035)
+
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
+
+* The ScaFaCoS integration code now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
+
+* The particle director can now be set from the python interface (#4053)
+
+* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
 
 Performance enhancements
 ------------------------
@@ -130,6 +138,12 @@ Bug fixes
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
+
+* The ELC and MDLC actors now throw an error when a particle enters the gap region (#4051)
+
+* The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
+
+* It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
 * The Boost 1.74 bug was patched (#3978)
 
