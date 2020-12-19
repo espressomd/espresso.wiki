@@ -12,6 +12,12 @@ Changed requirements
 
 * The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994): Python 3.6, Cython 0.29, CMake 3.16, Boost 1.66, and Python packages based on versions available in Ubuntu 18.04.
 
+* CUDA 11 support was added (#3870)
+
+* CUDA 8 and CUDA 9 support was removed (#3984)
+
+* AMD GPU support via ROCm (HCC and HIP-Clang compilers) was removed (#3966)
+
 Added functionality and documentation
 -------------------------------------
 
@@ -46,20 +52,14 @@ Feature configuration at compile time
 
 * GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
 
-* CUDA 11 support was added (#3870)
-
-* CUDA 8 and CUDA 9 support was removed (#3984)
-
-* AMD GPU support via ROCm (HCC and HIP-Clang compilers) was removed (#3966)
-
-* Optional features HDF5, GSL and ScaFaCoS will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
+* Optional features HDF5, GSL, ScaFaCoS and Stokesian Dynamics will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
 
 Interface changes
 -----------------
 
 * The NpT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
-* The ESPResSo System global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
+* The global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
 
@@ -67,7 +67,7 @@ Interface changes
 
 * The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3471).
 
-* The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the TimeSeries accumulator.
+* The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the `TimeSeries` accumulator.
 
 * All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
 
@@ -100,7 +100,7 @@ Changed and removed functionality
 
 * The incorrectly implemented analysis function `cylindrical_average` was removed in favor of the `CylindricalDensityProfile` observable (#3470)
 
-* The `minimize_energy` member of the `System` class was removed (#3390, #3891). The steepest descent algorithm is now a regular integrator that is set up via the `integrator.set_steepest_descent()` method.
+* The `minimize_energy` member of the `System` class was removed (#3390, #3891). The steepest descent algorithm is now a regular integrator that is set up via the `system.integrator.set_steepest_descent()` method.
 
 * The MMM2D electrostatics feature was removed (#3340). Electrostatics in slab geometries can still be achieved by ELC, with significantly better performance.
 
@@ -147,13 +147,13 @@ Under the hood changes
 
 * The CMakeLists.txt files are now formatted automatically with `cmake-format` (#3622)
 
-* The `Particle` struct was moved to a dedicated header file `Particle.hpp` to break dependencies in the core (#3251, #3164).
+* The `Particle` struct was moved to a dedicated header file `Particle.hpp` to improve separation of concerns in the core (#3251, #3164).
 
 * The `Observable_stat` structs were moved to a dedicated header file `Observable_stat.hpp` and decoupled from the pressure/energy/coulomb/dipolar frameworks (#3712) and made stateless (#3723)
 
 * Observables based on particle ids have been rewritten using particle traits to decouple the `Particle` struct from `Observable` classes (#3667)
 
-* The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to Actors and Interactions (#3390). This layout better reflects the structure of integrators in the core and will make it easier to include new integrators in the future. This change doesn't break the API.
+* The Python `Integrator` class was split in multiple classes, one for each integrator, with a structure similar to actor and interaction classes (#3390). This layout better reflects the structure of integrators in the core and will make it easier to include new integrators in the future. This change doesn't break the API.
 
 * The ghost communication infrastructure was simplified (#3216, #3399)
 
@@ -169,7 +169,7 @@ Under the hood changes
 
 * The Cython interface was thoroughly cleaned up from unused imports (#3496, #3510)
 
-* The ScriptInterface backend was rewritten (#3794)
+* The `ScriptInterface` backend was rewritten (#3794)
 
 * The duplicated functions between P3M and DipolarP3M were factored out (#3879)
 
