@@ -8,10 +8,11 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is December 22. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is December 12. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
+* P3M and MMM1D on GPU
 
 # Proceedings of the Espresso meeting
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
