@@ -71,3 +71,14 @@ export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}${HOME}/bin/python-modules"
 ```
 
 Tested on Bash, Dash, C shell, Z shell.
+
+## CMake cannot find ScaFaCoS
+
+Follow the installation instructions in [`build-and-install-scafacos.sh`](https://github.com/espressomd/docker/blob/c0c36382aed8889d6db62ad1331e4d8c9dcfaeaf/docker/build-and-install-scafacos.sh). The `--enable-portable-binary` flag disables several architecture-specific optimizations.
+
+This will install ScaFaCoS system-wide. To install it in a custom directory, add `--prefix=${HOME}/bin/scafacos` to the `./configure` command, remove the `ldconfig` command, and add the following to your `.bashrc` file after the installation:
+
+```sh
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}${HOME}/bin/scafacos/lib"
+export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${HOME}/bin/scafacos/lib/pkgconfig"
+```
