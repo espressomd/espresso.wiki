@@ -39,6 +39,10 @@ Added functionality and documentation
 
 * MDAnalysis integration now provides bond information (#3801)
 
+* ScaFaCoS integration now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
+
+* MMM1D now throws an error for incorrect periodicity or cell system instead of causing a segfault (#4064)
+
 * Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
@@ -46,6 +50,12 @@ Added functionality and documentation
 * Tutorials have been re-organized by difficulty level (#3993)
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
+
+* The particle director can now be set from the python interface (#4053)
+
+* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
+
+* Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
 
 Feature configuration at compile time
 -------------------------------------
@@ -115,12 +125,6 @@ Changed and removed functionality
 * The `system.cell_system.get_pairs_()` method was renamed and now supports filtering particle pairs by type (#4035)
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
-
-* The ScaFaCoS integration code now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
-
-* The particle director can now be set from the python interface (#4053)
-
-* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
 
 Performance enhancements
 ------------------------
