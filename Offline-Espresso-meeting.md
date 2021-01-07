@@ -12,7 +12,8 @@ The scheduled date for the next meeting is January 12. It'll be streamed live on
 
 ## Agenda for next meeting
 
-* P3M and MMM1D on GPU
+* Which GPU features should we keep in the waLBerla release? P3M, MMM1D, DDS, Barnes-Hut
+* Coding day summary
 
 # Proceedings of the Espresso meeting
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
