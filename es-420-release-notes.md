@@ -43,6 +43,8 @@ Added functionality and documentation
 
 * MMM1D now throws an error for incorrect periodicity or cell system instead of causing a segfault (#4064)
 
+* The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
+
 * Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
@@ -135,6 +137,8 @@ Bug fixes
 
 * The memory leaks in the `TabulatedBond` interactions were resolved (#3961)
 
+* The memory leaks in the electrostatics and magnetostatics tuning functions were resolved (#4069)
+
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
 * Setting the NpT or steepest descent integrators with incorrect parameters no longer leaves the system in an undefined state (#4026).
@@ -147,7 +151,15 @@ Bug fixes
 
 * The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
 
+* The DipolarP3M checkpointing mechanism was fixed (#3879)
+
+* A buffer overflow in the DipolarP3M tuning function lead to random failures during tuning, this is now fixed (#3879)
+
+* A buffer overflow in the LB code could lead to incorrect results in grids of size 9x9x9 or larger with open boundaries, this is now fixed (#4078)
+
 * It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
+
+* Providing incorrect parameters to the ScaFaCoS actors no longer cause ESPResSo to crash (#4068)
 
 * The Boost 1.74 bug was patched (#3978)
 
