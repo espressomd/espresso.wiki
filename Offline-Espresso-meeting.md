@@ -14,7 +14,7 @@ The scheduled date for the next meeting is February 2. It'll be streamed live on
 
 
 # Proceedings of the Espresso meeting
-- [2020-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-01-12)
+- [2021-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-01-12)
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
 - [2020-10-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-10-20)
 - [2020-09-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-29)
