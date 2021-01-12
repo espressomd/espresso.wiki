@@ -8,14 +8,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is January 12. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is February 2. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* Which GPU features should we keep in the waLBerla release? P3M, MMM1D, DDS, Barnes-Hut
-* Coding day summary
 
 # Proceedings of the Espresso meeting
+- [2020-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-01-12)
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
 - [2020-10-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-10-20)
 - [2020-09-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-09-29)
