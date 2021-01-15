@@ -66,6 +66,8 @@ Feature configuration at compile time
 
 * Optional features HDF5, GSL, ScaFaCoS and Stokesian Dynamics will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
 
+* The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
+
 Interface changes
 -----------------
 
@@ -100,13 +102,17 @@ Changed and removed functionality
 
 * The `AFFINITY` feature was removed (#3225)
 
+* The unused and untested `UMBRELLA` feature was removed (#4032, #4079)
+
 * The unused and untested `VIRTUAL_SITES_COM` feature was removed (#3250)
 
 * The unused and untested MD Metadynamics feature was removed (#3563)
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
 
-* The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974)
+* The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974, )
+
+* The per-particle temperature feature was removed (#4057)
 
 * The `Current` observable was removed in favor of the `FluxDensityProfile` observable (#3973)
 
@@ -134,6 +140,8 @@ Performance enhancements
 
 Bug fixes
 ---------
+
+* The `transform_vector_cartesian_to_cylinder()` now calculates the correct phi angle (#4094). The bug was present since ESPResSo 4.0.0 and affected observables `CylindricalVelocityProfile`, `CylindricalFluxDensityProfile`, `CylindricalLBVelocityProfile`, `CylindricalLBVelocityProfileAtParticlePositions`, `CylindricalLBFluxDensityProfileAtParticlePositions`.
 
 * The memory leaks in the `TabulatedBond` interactions were resolved (#3961)
 
@@ -204,3 +212,7 @@ Under the hood changes
 * The duplicated functions between P3M and DipolarP3M were factored out (#3879)
 
 * Statistical tests are no longer executed in coverage and sanitizers builds (#3999)
+
+* The `Utils::Mpi::gather_buffer()` function was fixed (#4075). The bug didn't affect ESPResSo.
+
+* Clang 10 warnings were addressed (#4084)
