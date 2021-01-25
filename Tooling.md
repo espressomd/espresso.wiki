@@ -69,7 +69,7 @@ images are available on GitHub and DockerHub. The image SHAs and environment var
 found in  [`.gitlab-ci.yml`](https://github.com/espressomd/espresso/blob/python/.gitlab-ci.yml).
 Here is how to pull an image locally and run the `maxset` CI job on Ubuntu 20.04:
 ```bash
-docker run --user espresso docker.pkg.github.com/espressomd/docker/ubuntu-20.04:1c6cfb03f7cedf008cf0d288fe460303627fc217
+docker run --user espresso docker.pkg.github.com/espressomd/docker/ubuntu-20.04:1c6cfb03f7cedf008cf0d288fe460303627fc217 bash
 git clone --depth=1 --recursive -b python https://github.com/espressomd/espresso.git
 cd espresso
 export with_ccache=true build_procs=$(nproc) check_procs=$(nproc)
