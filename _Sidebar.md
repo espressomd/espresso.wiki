@@ -1,5 +1,6 @@
 * [Installation FAQ](Installation-FAQ)
 * Developer's guide
+   * [Tooling](Tooling)
    * [Development](Development)
    * [Documentation](Documentation)
    * [Testing](Testing)
