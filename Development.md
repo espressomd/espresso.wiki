@@ -41,6 +41,13 @@ The most common reasons for editing these files are:
 
 To add new files to ESPResSo (like C++ source files or header files) you need to look at the `CMakeLists.txt` in the directory where the file is located. Please note that .hpp header files usually do not have to be added to `CMakeLists.txt`. When contributing significant changes, please add integration tests as detailed in [Testing](https://github.com/espressomd/espresso/wiki/Testing).
 
+# Applying formatting locally
+
+To apply the formatting enforced in the CI on your local tree, you can run
+```bash
+pre-commit
+```
+
 # Debugging
 The `pypresso` script has options to use common debugging tools with
 ESPResSo. Currently supported are `gdb`, `lldb`, `valgrind`, `cuda-gdb`,
@@ -96,11 +103,4 @@ condor_drain ${node}
 sleep 30 # delay: the drain request takes time
 bash suite.sh
 condor_drain -c ${node}
-```
-
-# Applying formatting locally
-
-To apply the formatting enforced in the CI on your local tree, you can run
-```bash
-maintainer/CI/fix_style.sh
 ```
