@@ -98,34 +98,9 @@ bash suite.sh
 condor_drain -c ${node}
 ```
 
-# Ccache
-When developing on ESPResSo build times can be
-reduced by using [ccache](https://ccache.samba.org/). This
-can be enabled by the cmake option `WITH_CCACHE`, e.g.
-```bash
-cmake -DWITH_CCACHE=ON .
-```
-in the build dir. This requires the ccache binary to be
-available.
-
 # Applying formatting locally
 
 To apply the formatting enforced in the CI on your local tree, you can run
 ```bash
 maintainer/CI/fix_style.sh
 ```
-from the ESPResSo source tree. This requires Clang 6.0 and autopep8 0.9.1.
-If your distro has a different version of autopep8, you can use virtualenv as follows to create an environment with the correct version.
-```bash
-virtualenv es-ci
-. es-ci/bin/activate.sh
-pip install autopep8==0.9.1
-```
-This will create a directory es-ci. You can use a different name.
-To activate it for the current shell:
-```bash
-. es-ci/bin/activate
-```
-Tested on Ubuntu 18.04.
-
-
