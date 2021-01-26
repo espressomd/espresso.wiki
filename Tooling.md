@@ -22,15 +22,15 @@ in the build directory. This requires the ccache binary to be available.
 
 The build system integrates well with Clang tools:
 
-* `clang-tidy`:
+* [clang-tidy](https://clang.llvm.org/extra/clang-tidy/)
   ```sh
   cmake .. -DWITH_CLANG_TIDY=ON
   ```
-* `iwyu`:
+* [include-what-you-use](https://include-what-you-use.org/)
   ```sh
   cmake .. -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
   ```
-* `scan-build`:
+* [scan-build](https://clang-analyzer.llvm.org/scan-build.html)
   ```sh
   scan-build cmake .. -DCMAKE_BUILD_TYPE=Debug -DWITH_CUDA=OFF -DWITH_PYTHON=OFF
   scan-build -k -o static-analysis/ make -j$(nproc)
