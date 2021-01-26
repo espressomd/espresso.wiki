@@ -205,12 +205,14 @@ directly, but instead rely on a submodule such that the external library is a pr
 of the submodule, and the submodule is a private dependency of <tt>EspressoCore</tt>.
 The submodule should use a C++ design pattern to hide the details of the external library.
 
-Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]], one could declare an
-abstract base class in <tt>feature.hpp</tt> and write a concrete derived class in
-<tt>feature_impl.hpp</tt>.
+Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]],
+one could declare an abstract base class in <tt>feature.hpp</tt> and write a concrete derived class in
+<tt>feature_impl.hpp</tt>. An instance of the class would be stored in `EspressoCore`, however consumers
+of the feature (e.g. <tt>analysis.cpp</tt>) would not have access to the implementation details of the
+library feature.
 
 ```c++
-/* ExternalFeature.hpp (external library) */
+/* /usr/include/external_library/ExternalFeature.hpp */
 class ExternalFeature {
 public:
   ExternalFeature(int argument): m_argument(argument) {}
@@ -219,15 +221,15 @@ private:
   int m_argument;
 };
 
-/* feature.hpp */
+/* src/library/include/library/feature.hpp */
 class FeatureBase {
 public:
   virtual double get_energy(int position) const = 0;
 };
 FeatureBase *new_feature(int argument);
 
-/* feature_impl.hpp */
-#include "feature.hpp"
+/* src/library/src/feature_impl.hpp */
+#include <library/feature.hpp>
 #include <ExternalFeature.hpp>
 
 class Feature: public FeatureBase {
@@ -238,8 +240,9 @@ private:
   ExternalFeature m_feature;
 };
 
-/* feature_impl.cpp */
-#include "feature.hpp"
+/* src/library/src/feature_impl.cpp */
+#include <library/feature.hpp>
+#include "feature_impl.hpp"
 
 FeatureBase *new_feature(int argument) {
   FeatureBase *instance = new Feature(argument);
@@ -250,14 +253,14 @@ double Feature::get_energy(int position) const {
   return m_feature.energy(position);
 }
 
-/* src/core/analysis.hpp */
+/* src/core/feature_instance.hpp */
 #include <library/feature.hpp>
 
 FeatureBase *feature();
 
-/* src/core/analysis.cpp */
-#include "analysis.hpp"
+/* src/core/feature_instance.cpp */
 #include "communication.hpp"
+#include "feature_instance.hpp"
 #include <library/feature.hpp>
 #include <stdexcept>
 
@@ -280,6 +283,13 @@ REGISTER_CALLBACK(init_feature_local)
 void init_feature(int argument) {
   Communication::mpiCallbacks().call_all(init_feature_local, argument);
 }
+
+/* src/core/analysis.hpp */
+double feature_energy(int position);
+
+/* src/core/analysis.cpp */
+#include "analysis.hpp"
+#include "feature_instance.hpp"
 
 double feature_energy(int position) {
   return feature()->get_energy(position);
