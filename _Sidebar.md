@@ -4,6 +4,7 @@
    * [Development](Development)
    * [Documentation](Documentation)
    * [Testing](Testing)
+   * [[Software design]]
    * [Naming conventions](Naming-conventions-and-folder-structure)
    * [Release checklist](release-checklist)
 * [Offline Espresso meeting](Offline-Espresso-meeting)
