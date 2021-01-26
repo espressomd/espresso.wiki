@@ -205,7 +205,7 @@ directly, but instead rely on a submodule such that the external library is a pr
 of the submodule, and the submodule is a private dependency of <tt>EspressoCore</tt>.
 The submodule should use a C++ design pattern to hide the details of the external library.
 
-Using the Pitchfork layout outlined in section "Internal libraries", one could declare an
+Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]], one could declare an
 abstract base class in <tt>feature.hpp</tt> and write a concrete derived class in
 <tt>feature_impl.hpp</tt>.
 
