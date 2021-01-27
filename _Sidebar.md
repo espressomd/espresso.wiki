@@ -6,6 +6,7 @@
    * [Testing](Testing)
    * [[Software design]]
    * [Naming conventions](Naming-conventions-and-folder-structure)
+   * [[Code review]]
    * [Release checklist](release-checklist)
 * [Offline Espresso meeting](Offline-Espresso-meeting)
 * Planned releases
