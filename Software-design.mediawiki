@@ -91,9 +91,9 @@ void set_sd_viscosity(double eta) {
 
 Functions called by MPI callbacks cannot throw exceptions. Instead they should use
 the runtime errors logging mechanism to store a string containing the error message.
-All Python functions that indirectly call such a callback must add a <tt>handle_errors()</tt>
-to halt the flow of the program and display the error messages, if the logger is not
-empty.
+All Python functions that indirectly call such a callback must add a call to
+<tt>handle_errors()</tt>, which will halt the flow of the program if the logger
+contains error messages by wrapping them in a Python exception.
 
 ```c++
 /* p3m.hpp */
@@ -158,7 +158,7 @@ src/
              \--- feature_test.cpp
 ```
 
-With this layout, you can pass the compiler flag <tt>-Isrc/library/include</tt> to make the
+With this layout, passing the compiler flag <tt>-Isrc/library/include</tt> will make the
 public header file <tt>library/feature.hpp</tt> visible to consumers of that library while
 the implementation details in <tt>src/library/src</tt> remain private.
 
@@ -168,7 +168,7 @@ the implementation details in <tt>src/library/src</tt> remain private.
 
 CMake-based projects that provide functionality to ESPResSo are included using the
 [https://cmake.org/cmake/help/latest/module/FetchContent.html FetchContent] method.
-This approach enables pinning the library version and patching the source code:
+This approach enables pinning the library version and patching the source code.
 
 ```cmake
 if(WITH_WALBERLA)
@@ -188,8 +188,8 @@ if(WITH_WALBERLA)
 endif(WITH_WALBERLA)
 ```
 
-Another method consists in loading the library from the system via <tt>$PKG_CONFIG_PATH</tt>
-and <tt>$LD_LIBRARY_PATH</tt>:
+Another method consists in loading the library from the system via environment variables,
+such as <tt>$PKG_CONFIG_PATH</tt> or <tt>$LD_LIBRARY_PATH</tt>.
 
 ```cmake
 find_package(NumPy REQUIRED)
@@ -201,15 +201,15 @@ pkg_check_modules(SCAFACOS scafacos)
 
 For better [https://en.wikipedia.org/wiki/Separation_of_concerns separation of concerns],
 the external library should not expose its public interface to the <tt>EspressoCore</tt>
-directly, but instead rely on a submodule such that the external library is a private dependency
-of the submodule, and the submodule is a private dependency of <tt>EspressoCore</tt>.
-The submodule should use a C++ design pattern to hide the details of the external library.
+directly, but instead rely on a private submodule. With this approach, the external library
+is a private dependency of a submodule, and that submodule is a private dependency of
+<tt>EspressoCore</tt>. The submodule should use a C++ design pattern to hide the details
+of the external library.
 
 Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]],
-one could declare an abstract base class in <tt>feature.hpp</tt> and write a concrete derived class in
-<tt>feature_impl.hpp</tt>. An instance of the class would be stored in `EspressoCore`, however consumers
-of the feature (e.g. <tt>analysis.cpp</tt>) would not have access to the implementation details of the
-library feature.
+one could declare an abstract base class in <tt>feature.hpp</tt> and derive a concrete class
+in <tt>feature_impl.hpp</tt>. An instance of the class would be stored in <tt>EspressoCore</tt>,
+however <tt>EspressoCore</tt> wouldn't have access to the header files of the external library.
 
 ```c++
 /* /usr/include/external_library/ExternalFeature.hpp */
@@ -330,18 +330,20 @@ between the core implementation and the script interface. This is required when
 the Python interface needs to access the original core object through a pointer
 instead of working on a local copy of the core object. This is achieved by the "glue"
 classes in <tt>src/script_interface</tt>, which derive from <tt>AutoParameters</tt>.
-The class derived from <tt>AutoParameters</tt> stores a shared pointer to the core
-object and sets up getters and optionally setters to members of the core object.
+Corresponding Python classes derived from <tt>ScriptInterfaceHelper</tt> can then be written.
+They name the <tt>AutoParameters</tt> class to instantiate (field <tt>_so_name</tt>),
+which will in turn instantiate the core object and store a shared pointer to it.
+The Python class must also explicitly list the subset of getters and setters (field
+<tt>_so_bind_methods</tt>) that are visible to the user. Values are automatically converted
+from the python types (<tt>int</tt>, <tt>float</tt>, <tt>string</tt>, etc.) to the
+corresponding C++ types (<tt>int</tt>, <tt>double</tt>, <tt>std::string</tt>, etc.)
+and passed between the Python interface and core via a <tt>boost::variant</tt>.
 
-A corresponding Cython class needs to be written and derived from the
-<tt>ScriptInterfaceHelper</tt> class. The Cython class needs to name the shared object
-symbol and explicitly list the subset of <tt>AutoParameters</tt> getters and setters
-that are visible to the user. Values are automatically converted from the python types
-(<tt>int</tt>, <tt>float</tt>, <tt>string</tt>, etc.) to the corresponding C++ types
-(<tt>int</tt>, <tt>double</tt>, <tt>std::string</tt>) and passed between the python
-interface and core via a <tt>boost::variant</tt>. The type in the variant must be
-explicitly given in the setters and getters from the <tt>AutoParameters</tt> in
-<tt>src/script_interface</tt>.
+A class derived from <tt>AutoParameters</tt> stores a shared pointer to a core
+object and sets up getters and optionally setters to members of the core object.
+The <tt>AutoParameters</tt> constructor takes a vector of <tt>AutoParameter</tt>
+objects. The <tt>AutoParameter</tt> is simply a wrapper for getters and setters
+constructed as lambdas that deal with the <tt>boost::variant</tt>.
 
 Below is an example with observable classes. The <tt>Observable</tt> parent class
 has a <tt>shape()</tt> method that can be called directly from an instance of the
@@ -352,6 +354,9 @@ the result of a function needs to be post-processed, in this case to reshape
 the flat array into an N-dimensional array.
 
 ```py
+# observables.py
+from .script_interface import ScriptInterfaceHelper, script_interface_register
+
 @script_interface_register
 class Observable(ScriptInterfaceHelper):
     """
@@ -372,6 +377,75 @@ class Observable(ScriptInterfaceHelper):
 class ComVelocity(Observable):
     """Calculates the center of mass velocity for particles with given ids."""
     _so_name = "Observables::ComVelocity"
+```
+
+```c++
+/* src/script_interface/observables/initialize.cpp */
+#include <script_interface/ObjectHandle.hpp>
+#include <utils/Factory.hpp>
+
+namespace ScriptInterface {
+namespace Observables {
+void initialize(Utils::Factory<ObjectHandle> *om);
+} /* namespace Observables */
+} /* namespace ScriptInterface */
+
+/* src/script_interface/observables/initialize.cpp */
+#include "script_interface/ScriptInterface.hpp"
+#include "core/observables/Observable.hpp"
+#include "core/observables/ComVelocity.hpp"
+#include <utils/Factory.hpp>
+#include <memory>
+
+namespace ScriptInterface {
+namespace Observables {
+
+/** Base class for script interfaces to core Observables classes. */
+class Observable : public ObjectHandle {
+public:
+  virtual std::shared_ptr<::Observables::Observable> observable() const = 0;
+  Variant do_call_method(std::string const &method,
+                         VariantMap const &parameters) override {
+    if (method == "calculate")
+      return observable()->operator()();
+    if (method == "shape")
+      return observable()->shape();
+    return {};
+  }
+};
+
+/** Base class for script interfaces to particle-based observables.
+ *  @tparam CorePidObs Any particle-based observable core class.
+ */
+template <typename CorePidObs>
+class PidObservable : public AutoParameters<PidObservable<CorePidObs>, Observable> {
+public:
+  PidObservable() {
+    this->add_parameters({
+      /* AutoParameter object for CorePidObs::ids (name, setter, getter) */
+      {"ids",
+       [this](Variant const &v) { m_obs->ids() = get_value<std::vector<int>>(v); },
+       [this]() { return m_obs->ids(); }
+      }
+    });
+  }
+  void do_construct(VariantMap const &params) override {
+    m_obs = make_shared_from_args<CorePidObs, std::vector<int>>(params, "ids");
+  }
+  std::shared_ptr<::Observables::Observable> observable() const override {
+    return m_obs;
+  }
+private:
+  std::shared_ptr<CorePidObs> m_obs;
+};
+
+/** Register script interface bridge to core observable. */
+void initialize(Utils::Factory<ObjectHandle> *om) {
+  om->register_new<PidObservable<::Observables::ComVelocity>>("Observables::ComVelocity");
+}
+
+} /* namespace Observables */
+} /* namespace ScriptInterface */
 ```
 
 == Checkpointing ==
