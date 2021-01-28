@@ -140,10 +140,13 @@ def tune():
 == Internal libraries ==
 
 Functionality that doesn't depend on the state of the system can be extracted from the
-<tt>EspressoCore</tt> target and store in a submodule of <tt>src/</tt>. This is used for
+<tt>EspressoCore</tt> target and stored in a submodule of <tt>src/</tt>. This is used for
 example by the <tt>EspressoUtils</tt> module, which is a dependency of <tt>EspressoCore</tt>.
-Such submodules typically adopt the [https://github.com/vector-of-bool/pitchfork Pitchfork]
-layout, i.e.
+
+Such submodules can adopt the [https://github.com/vector-of-bool/pitchfork Pitchfork] layout
+sketched below. With this layout, passing the compiler flag <tt>-Isrc/library/include</tt>
+makes the public header file <tt>library/feature.hpp</tt> visible to consumers of that library
+while the implementation details in <tt>src/library/src/feature_impl.hpp</tt> remain hidden.
 
 ```
 src/
@@ -157,10 +160,6 @@ src/
        \--- tests/
              \--- feature_test.cpp
 ```
-
-With this layout, passing the compiler flag <tt>-Isrc/library/include</tt> will make the
-public header file <tt>library/feature.hpp</tt> visible to consumers of that library while
-the implementation details in <tt>src/library/src</tt> remain private.
 
 == External libraries ==
 
@@ -206,9 +205,9 @@ is a private dependency of a submodule, and that submodule is a private dependen
 <tt>EspressoCore</tt>. The submodule should use a C++ design pattern to hide the details
 of the external library.
 
-Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]],
-one could declare an abstract base class in <tt>feature.hpp</tt> and derive a concrete class
-in <tt>feature_impl.hpp</tt>. An instance of the class would be stored in <tt>EspressoCore</tt>,
+Using the Pitchfork layout outlined in section [[Software design#Internal libraries|Internal libraries]]
+as an example, one could declare an abstract base class in <tt>feature.hpp</tt> and derive a concrete
+class in <tt>feature_impl.hpp</tt>. An instance of the class would be stored in <tt>EspressoCore</tt>,
 however <tt>EspressoCore</tt> wouldn't have access to the header files of the external library.
 
 ```c++
