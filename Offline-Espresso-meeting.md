@@ -12,6 +12,7 @@ The scheduled date for the next meeting is February 2. It'll be streamed live on
 
 ## Agenda for next meeting
 
+* introducing MD reduced units in tutorials ([#4107](https://github.com/espressomd/espresso/issues/4107))
 
 # Proceedings of the Espresso meeting
 - [2021-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-01-12)
