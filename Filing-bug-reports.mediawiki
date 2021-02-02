@@ -1,0 +1,39 @@
+If you discover a bug in ESPResSo, please let the developers know, so that they can fix
+it in the next release. The following sections explain how to file a bug report.
+
+== Before reporting a bug ==
+
+Sometimes, bugs are already fixed in more recent version of ESPResSo, or in the development
+branch. You can save a lot of time by checking if the bug was already reported:
+
+* check the [https://github.com/espressomd/espresso/blob/python/NEWS release notes] to see if the behavior has been fixed in a more recent versions of ESPResSo; you can get the version of ESPResSo with the shell command <tt>./pypresso -c "import espressomd.version as v; print(v.friendly())"</tt>
+* check the release notes of upcoming releases in the [https://github.com/espressomd/espresso/wiki GitHub wiki], which are listed under "Planned releases" in the navigation bar
+* query the bug in the [https://github.com/espressomd/espresso/issues?q= ESPResSo issue tracker] to check whether the bug has already been reported
+* check the [https://espressomd.org/wordpress/community-and-support/mailing-lists/ ESPResSo user's mailing list] ([https://lists.nongnu.org/archive/html/espressomd-users/ Archives])
+
+== Reporting a bug ==
+
+To help us finding the bug in the code, please open a ticket or send an e-mail to the mailing list.
+
+Make sure to provide us with the following information:
+
+* In what component of ESPResSo did you find the bug?
+* In what version did you find the bug?
+** For an ESPResSo release, provide us with the exact release using <tt>./pypresso -c "import espressomd.version as v; print(v.friendly())"</tt>
+** For the development branch, provide us with the commit SHA using <tt>git log --pretty=oneline -1</tt>
+* Please give all possible information that you can provide, but at least the following:
+** The script that failed
+*** If the script comes from ESPResSo, give us its filepath
+*** For custom scripts, please remove as much of the code that is not relevant to reproduce the bug, and attach that minimal working example to the GitHub issue or email
+** All relevant error messages
+*** The CMake output: it contains valuable information about your libraries
+*** The <tt>pypresso</tt> error message or backtrace; please compile ESPResSo in debug mode to help us track the source of the error
+**** You can usually get a backtrace by updating the build directory with <tt>cmake . -DCMAKE_BUILD_TYPE="Debug"</tt> and rebuilding ESPResSo
+**** In case of a fatal exception that shows no backtrace, try running the script with GDB to show where the exception is thrown:<br><tt>$> ./pypresso --gdb script.py</tt><br><tt>(gdb) catch throw</tt><br><tt>(gdb) run</tt><br><tt>(gdb) bt</tt>
+*** Here is a workflow to generate the required information in two files (<tt>cmake.log</tt> and <tt>trace.log</tt>) that can be attached to the GitHub issue or email:<br><tt>cmake --version | tee cmake.log</tt><br><tt>cmake .. -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee -a cmake.log</tt><br><tt>make -j$(nproc)</tt><br><tt>./pypresso script.py 2>&1 | c++filt | tee trace.log</tt>
+** All relevant information about your build environment
+*** Your operating system name and version, for example Ubuntu 20.04
+*** The file <tt>myconfig.hpp</tt> that you used, or "default myconfig" if you didn't use one
+
+If your bug report doesn't contain enough information to be actionable, a core developer will ask you
+to provide more detail.
