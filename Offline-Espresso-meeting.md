@@ -8,13 +8,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is February 2. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is February 23. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* introducing MD reduced units in tutorials ([#4107](https://github.com/espressomd/espresso/issues/4107))
 
 # Proceedings of the Espresso meeting
+- [2021-02-02](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-02)
 - [2021-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-01-12)
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
 - [2020-10-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-10-20)
