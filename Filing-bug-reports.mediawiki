@@ -11,6 +11,12 @@ branch. You can save a lot of time by checking if the bug was already reported:
 * query the bug in the [https://github.com/espressomd/espresso/issues?q= ESPResSo issue tracker] to check whether the bug has already been reported
 * check the [https://espressomd.org/wordpress/community-and-support/mailing-lists/ ESPResSo user's mailing list] ([https://lists.nongnu.org/archive/html/espressomd-users/ Archives])
 
+You may also consider activating C++ assertions by updating the build directory with
+<tt>cmake . -DCMAKE_BUILD_TYPE=RelWithAssert</tt> and rebuilding ESPResSo.
+The resulting binaries will run slightly slower, but will produce an error
+message if a runtime exception was found, for example a division by zero
+or an access out of bounds.
+
 == Reporting a bug ==
 
 To help us finding the bug in the code, please open a ticket or send an e-mail to the mailing list.
@@ -28,9 +34,9 @@ Make sure to provide us with the following information:
 ** All relevant error messages
 *** The CMake output: it contains valuable information about your libraries
 *** The <tt>pypresso</tt> error message or backtrace; please compile ESPResSo in debug mode to help us track the source of the error
-**** You can usually get a backtrace by updating the build directory with <tt>cmake . -DCMAKE_BUILD_TYPE="Debug"</tt> and rebuilding ESPResSo
+**** You can usually get a backtrace by updating the build directory with <tt>cmake . -DCMAKE_BUILD_TYPE=Debug</tt> and rebuilding ESPResSo
 **** In case of a fatal exception that shows no backtrace, try running the script with GDB to show where the exception is thrown:<br><tt>$> ./pypresso --gdb script.py</tt><br><tt>(gdb) catch throw</tt><br><tt>(gdb) run</tt><br><tt>(gdb) bt</tt>
-*** Here is a workflow to generate the required information in two files (<tt>cmake.log</tt> and <tt>trace.log</tt>) that can be attached to the GitHub issue or email:<br><tt>cmake --version | tee cmake.log</tt><br><tt>cmake .. -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee -a cmake.log</tt><br><tt>make -j$(nproc)</tt><br><tt>./pypresso script.py 2>&1 | c++filt | tee trace.log</tt>
+*** Here is a workflow to generate the required information in two files (<tt>cmake.log</tt> and <tt>trace.log</tt>) that can be attached to the GitHub issue or email, together with the minimal working example <tt>mwe.py</tt>:<br><tt>cmake --version | tee cmake.log</tt><br><tt>cmake .. -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee -a cmake.log</tt><br><tt>make -j$(nproc)</tt><br><tt>./pypresso mwe.py 2>&1 | c++filt | tee trace.log</tt>
 ** All relevant information about your build environment
 *** Your operating system name and version, for example Ubuntu 20.04
 *** The file <tt>myconfig.hpp</tt> that you used, or "default myconfig" if you didn't use one
