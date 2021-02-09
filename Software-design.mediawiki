@@ -63,6 +63,8 @@ for more details.
 
 == Exception mechanism ==
 
+=== Non-parallel functions ===
+
 Functions called exclusively on the head node should throw an exception. The
 corresponding import in the Python interface should decorate the symbol with
 <tt>except +</tt>, so that the C++ exception gets transformed into a Python
@@ -89,11 +91,13 @@ void set_sd_viscosity(double eta) {
 }
 ```
 
+=== Parallel functions ===
+
 Functions called by MPI callbacks cannot throw exceptions. Instead they should use
-the runtime errors logging mechanism to store a string containing the error message.
+the runtime errors logging mechanism to log the error message.
 All Python functions that indirectly call such a callback must add a call to
 <tt>handle_errors()</tt>, which will halt the flow of the program if the logger
-contains error messages by wrapping them in a Python exception.
+contains error messages (by wrapping them in a Python exception).
 
 ```c++
 /* p3m.hpp */
@@ -134,6 +138,54 @@ def tune():
     # convert the logged error messages into a Python exception
     handle_errors("P3M tuning failed")
 ```
+
+=== CUDA functions ===
+
+CUDA functions return an error code upon failure. This code can be converted to a
+runtime error using <tt>throw cuda_runtime_error_cuda(error_code)</tt>,
+or alternatively via the convenience macro <tt>CUDA_CHECK()</tt>.
+
+```c++
+/* cuda_init.cu */
+#include "cuda_utils.cuh"
+#include <cuda.h>
+
+int cuda_get_n_gpus() {
+  int deviceCount;
+  CUDA_CHECK(cudaGetDeviceCount(&deviceCount))
+  return deviceCount;
+}
+```
+
+In an MPI environment, the error can be caught via its parent class
+<tt>cuda_runtime_error</tt>.
+
+```c++
+/* gpu_callbacks.cpp */
+#include "cuda_init.hpp"
+#include "cuda_utils.hpp"
+
+int n_devices_local_node() {
+  int n_devices;
+  try {
+    n_devices = cuda_get_n_gpus();
+  } catch (cuda_runtime_error const &err) {
+    n_devices = 0;
+  }
+  return n_devices;
+}
+```
+
+=== Cython interface ===
+
+Whenever possible, Cython should only check variable types and the core should check
+the variable values. This avoids unnecessary code duplication between the core and
+interface for range checking.
+
+Exceptions need to be checked in the testsuite using <tt>with self.assertRaises(RuntimeError)</tt>.
+The test case should also check the system isn't left in an undefined state, i.e. the exceptions
+are raised before values in the core are changed. See for example commit
+[https://github.com/espressomd/espresso/commit/8977e50c597486 <tt>8977e50</tt>].
 
 = Submodules =
 
