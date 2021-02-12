@@ -18,6 +18,8 @@ Changed requirements
 
 * AMD GPU support via ROCm (HCC and HIP-Clang compilers) was removed (#3966)
 
+* library `libcuda` is no longer a dependency in CUDA builds (#4095)
+
 Added functionality and documentation
 -------------------------------------
 
@@ -59,12 +61,14 @@ Added functionality and documentation
 
 * Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
 
+* CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
+
 Feature configuration at compile time
 -------------------------------------
 
 * GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
 
-* Optional features HDF5, GSL, ScaFaCoS and Stokesian Dynamics will now throw an error if they are explicitly requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found (#3735). In the original build system, CMake would silently ignore these features if the dependencies were not found, creating confusion as to what was exactly compiled. Note: this change doesn't affect standard builds where CMake is called without these feature flags, which is the most common use case.
+* Optional features HDF5, ScaFaCoS and Stokesian Dynamics are now opt-in (#3735, #4112). If they are requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found, CMake will raise an error. In the original build system, CMake would silently ignore these features if the dependencies were not found, causing confusion as to what was exactly compiled.
 
 * The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
 
@@ -86,6 +90,8 @@ Interface changes
 * All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
 
 * The `MeanVarianceCalculator` interface was changed (#3996)
+
+* The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
 Changed and removed functionality
 ---------------------------------
@@ -143,9 +149,9 @@ Bug fixes
 
 * The `transform_vector_cartesian_to_cylinder()` now calculates the correct phi angle (#4094). The bug was present since ESPResSo 4.0.0 and affected observables `CylindricalVelocityProfile`, `CylindricalFluxDensityProfile`, `CylindricalLBVelocityProfile`, `CylindricalLBVelocityProfileAtParticlePositions`, `CylindricalLBFluxDensityProfileAtParticlePositions`.
 
-* The memory leaks in the `TabulatedBond` interactions were resolved (#3961)
-
-* The memory leaks in the electrostatics and magnetostatics tuning functions were resolved (#4069)
+* Several memory leaks were fixed in the `TabulatedBond` interactions (#3961),
+  electrostatics and magnetostatics tuning functions (#4069), and LB
+  feature (#4108)
 
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
@@ -154,6 +160,8 @@ Bug fixes
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
+
+* Accessing the flux property of EK species no longer throws an error (#4106)
 
 * The ELC and MDLC actors now throw an error when a particle enters the gap region (#4051)
 
@@ -164,6 +172,8 @@ Bug fixes
 * A buffer overflow in the DipolarP3M tuning function lead to random failures during tuning, this is now fixed (#3879)
 
 * A buffer overflow in the LB code could lead to incorrect results in grids of size 9x9x9 or larger with open boundaries, this is now fixed (#4078)
+
+* The EK feature now generates VTK files compliant with the VTK 2.0 standard (#4106)
 
 * It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
