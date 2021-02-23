@@ -8,15 +8,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is February 23. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is March 16. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-- waLBerla moving boundaries
-- propagator refactoring
-- coding day
-
 # Proceedings of the Espresso meeting
+- [2021-02-23](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-23)
 - [2021-02-02](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-02)
 - [2021-01-12](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-01-12)
 - [2020-12-01](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2020-12-01)
