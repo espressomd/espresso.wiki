@@ -10,7 +10,7 @@ Changed requirements
 
 * LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
-* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994): Python 3.6, Cython 0.29, CMake 3.16, Boost 1.66, and Python packages based on versions available in Ubuntu 18.04.
+* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115): Python 3.6, Cython 0.29, CMake 3.16, Boost 1.66, and Python packages based on versions available in Ubuntu 20.04.
 
 * CUDA 11 support was added (#3870)
 
@@ -93,6 +93,8 @@ Interface changes
 
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
+* Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
+
 Changed and removed functionality
 ---------------------------------
 
@@ -155,6 +157,8 @@ Bug fixes
 
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
+* Adding a LB thermostat when any other thermostat was already active would silently fail since 4.0.0. This is now fixed (#4116).
+
 * Setting the NpT or steepest descent integrators with incorrect parameters no longer leaves the system in an undefined state (#4026).
 
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
@@ -169,6 +173,8 @@ Bug fixes
 
 * The DipolarP3M checkpointing mechanism was fixed (#3879)
 
+* P3M-based actors now sanitize the user-provided `alpha` and `accuracy` parameters and no longer allow constraining the `alpha` parameter during tuning (`alpha` was always derived from the other parameters at the end of tuning) (#4118)
+
 * A buffer overflow in the DipolarP3M tuning function lead to random failures during tuning, this is now fixed (#3879)
 
 * A buffer overflow in the LB code could lead to incorrect results in grids of size 9x9x9 or larger with open boundaries, this is now fixed (#4078)
@@ -181,6 +187,7 @@ Bug fixes
 
 * The Boost 1.74 bug was patched (#3978)
 
+* Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
 
 New tutorials
 -------------
