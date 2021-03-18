@@ -63,6 +63,8 @@ Added functionality and documentation
 
 * CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
 
+* Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
+
 Feature configuration at compile time
 -------------------------------------
 
@@ -94,6 +96,10 @@ Interface changes
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
 * Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
+
+* Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
+
+* The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can be removed from the list of actors.
 
 Changed and removed functionality
 ---------------------------------
@@ -188,6 +194,8 @@ Bug fixes
 * The Boost 1.74 bug was patched (#3978)
 
 * Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
+
+* The observable `CylindricalLBFluxDensityProfileAtParticlePositions` now measures the correct quantity (#4152)
 
 New tutorials
 -------------
