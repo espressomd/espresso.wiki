@@ -62,6 +62,75 @@ This shell command adds `~/.local/bin:` in front of the `$PATH` variable.
 If the variable was an empty string, it will set it to `~/.local/bin`. The
 colon symbol acts as a separator between paths.
 
+# Git
+
+## Profile setup
+
+Set up your GitHub profile with a verified email address, and with an authentication method to be able
+to push your changes from the command line, for example via SSH (see [Connecting to GitHub with SSH](
+https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh)).
+
+Set up your git profile with the information from your GitHub profile:
+
+```sh
+# set username/email globally (remove --global to set locally in the .git folder)
+git config --global user.email "john.doe@icp.uni-stuttgart.de"
+git config --global user.name "John Doe"
+git config --global push.default simple
+```
+
+Use the same user name and email address as the ones in your GitHub account if you want
+your commits to be attached to your GitHub account (they will appear in your statistics
+and be decorated with your profile picture). If the information doesn't match, a default
+grey icon will appear next to your commits instead of your profile picture.
+
+## Repository setup
+
+Create a fork of the ESPResSo project on GitHub with the Fork button, then download
+the fork on your workstation and set the upstream branch with the following commands
+(assuming your GitHub login is `username`):
+
+```sh
+git clone --recursive git@github.com:username/espresso.git
+cd espresso
+git remote add upstream git@github.com:espressomd/espresso.git
+```
+
+At this stage, `git remote -v` should display the following:
+
+```
+origin	git@github.com:username/espresso.git (fetch)
+origin	git@github.com:username/espresso.git (push)
+upstream	git@github.com:espressomd/espresso.git (fetch)
+upstream	git@github.com:espressomd/espresso.git (push)
+```
+
+The remote `origin` refers to your fork, while `upstream` refers to the main ESPResSo
+repository.
+
+## Publishing your work
+
+Here is a typical workflow to commit changes locally and push them to the fork:
+
+```sh
+# fetch the latest commit upstream
+git fetch upstream python
+# create a new branch to fix ticket #443
+git checkout -b fix-443 upstream/python
+# do the changes
+sed -i '/cmake_policy(SET CMP0025 NEW)/d' CMakeLists.txt
+# commit the changes
+git add CMakeLists.txt
+git commit -m 'CMake: Remove policy CMP0025'
+# push the branch to the fork
+git push -u origin fix-443
+```
+
+You can now open a PR on the main ESPResSo repository.
+
+For more details, please refer to [Collaborating with issues and pull requests](
+https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests).
+
 # Docker
 
 You can reproduce the build environment used in our CI pipeline using Docker. The Docker
