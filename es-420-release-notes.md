@@ -120,11 +120,13 @@ Changed and removed functionality
 
 * The unused and untested `VIRTUAL_SITES_COM` feature was removed (#3250)
 
+* The unused and untested `EK_DOUBLE_PREC` feature was removed (#4192)
+
 * The unused and untested MD Metadynamics feature was removed (#3563)
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
 
-* The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974, )
+* The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974, #4079)
 
 * The per-particle temperature feature was removed (#4057)
 
@@ -169,9 +171,13 @@ Bug fixes
 
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
 
+* It is no longer possible to accidentally set a non-cubic NpT integrator with P3M (#4165)
+
 * Illegal LB node access is now properly caught by exceptions (#3978)
 
 * Accessing the flux property of EK species no longer throws an error (#4106)
+
+* The LB grid in the GPU implementation is now automatically resized when the simulation box size changes (#4191)
 
 * The ELC and MDLC actors now throw an error when a particle enters the gap region (#4051)
 
@@ -191,11 +197,11 @@ Bug fixes
 
 * Providing incorrect parameters to the ScaFaCoS actors no longer cause ESPResSo to crash (#4068)
 
-* The Boost 1.74 bug was patched (#3978)
-
 * Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
 
 * The observable `CylindricalLBFluxDensityProfileAtParticlePositions` now measures the correct quantity (#4152)
+
+* The Boost 1.74 bug was patched (#3978)
 
 New tutorials
 -------------
@@ -221,6 +227,8 @@ Under the hood changes
 * The ghost communication infrastructure was simplified (#3216, #3399)
 
 * Thermostats are now fully object-oriented in the core to reduce code duplication (#3438, #3444, #3461)
+
+* Bonded interactions are now fully object-oriented in the core to facilitate the development of new interactions (#4161)
 
 * The `local_particles` global variable is no longer accessible directly (#3501)
 
