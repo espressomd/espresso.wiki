@@ -12,6 +12,9 @@ The scheduled date for the next meeting is April 6. It'll be streamed live on Zo
 
 ## Agenda for next meeting
 
+* Summer school: when do we decide on online vs. presence announcement
+* Introducing the new ESPResSo developer's guide
+
 # Proceedings of the Espresso meeting
 - [2021-02-23](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-23)
 - [2021-02-02](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-02)
