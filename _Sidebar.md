@@ -1,9 +1,9 @@
 * [Installation FAQ](Installation-FAQ)
 * Developer's guide
-   * [Tooling](Tooling)
+   * [[Tooling]]
    * [Development](Development)
    * [Documentation](Documentation)
-   * [Testing](Testing)
+   * [[Testing]]
    * [[Software design]]
    * [Naming conventions](Naming-conventions-and-folder-structure)
    * [[Code review]]
