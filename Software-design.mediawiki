@@ -215,6 +215,8 @@ src/
 
 == External libraries ==
 
+External libraries can be added to the project after approval from the core team.
+
 === CMake ===
 
 CMake-based projects that provide functionality to ESPResSo are included using the
