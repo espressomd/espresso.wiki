@@ -1,18 +1,14 @@
 New or significantly changed features will only be accepted if they have a test case. This is to make sure the feature is not broken by future changes to ESPResSo, and so other users can get an impression of what behavior is guaranteed to work. There are multiple kinds of tests: C++ unit tests, Python integration tests, tutorial tests, sample tests and installation tests. Tests are configured in CMake and run by CTest.
 
-To execute the unit and integration tests, simply run `make check` in the top build directory. The other tests (tutorials, samples, installation) are described in the following sections. All tests are executed on our GitLab-CI infrastructure.
+To execute the unit and integration tests, simply run <tt>make check</tt> in the top build directory. The other tests (tutorials, samples, installation) are described in the following sections. All tests are executed on our GitLab-CI infrastructure.
 
-Table of Contents
-+ [C++ unit tests](#c-unit-tests)
-+ [Python integration tests](#python-integration-tests)
-+ [Tutorials, samples, benchmarks](#tutorials-samples-benchmarks)
-+ [Installation tests](#installation-tests)
+__TOC__
 
-# C++ unit tests
+= C++ unit tests =
 
 Testing individual C++ functions and classes.
 
-## Running tests
+== Running tests ==
 
 To build and run the tests:
 
@@ -20,11 +16,11 @@ To build and run the tests:
 make -j$(nproc) check_unit_tests
 ```
 
-## Writing tests
+== Writing tests ==
 
-Framework: [Boost.Test](https://www.boost.org/doc/libs/release/libs/test/)
+Framework: [https://www.boost.org/doc/libs/release/libs/test/ Boost.Test]
 
-Store new unit tests in [src/core/unit_tests/](https://github.com/espressomd/espresso/tree/python/src/core/unit_tests) (for core features) or in any other other C++ submodule of [src/](https://github.com/espressomd/espresso/tree/python/src). Tests usually follow this structure:
+Store new unit tests in [https://github.com/espressomd/espresso/tree/python/src/core/unit_tests src/core/unit_tests/] (for core features) or in any other other C++ submodule of [https://github.com/espressomd/espresso/tree/python/src src/]. Tests usually follow this structure:
 
 ```c++
 /// @file /src/core/unit_tests/Particle_test.cpp
@@ -47,7 +43,7 @@ BOOST_AUTO_TEST_CASE(comparison) {
 }
 ```
 
-Mocked classes should be enclosed in a namespace and stored in [src/core/unit_tests/mock/](https://github.com/espressomd/espresso/tree/python/src/core/unit_tests/mock). Here is an example of a mocked Cell class:
+Mocked classes should be enclosed in a namespace and stored in [https://github.com/espressomd/espresso/tree/python/src/core/unit_tests/mock src/core/unit_tests/mock/]. Here is an example of a mocked Cell class:
 
 ```c++
 /// @file /src/core/unit_tests/mock/Cell.hpp
@@ -68,24 +64,24 @@ which is then used as:
 using Cell = Testing::Cell<Particle>;
 ```
 
-## CMakeLists.txt
+== CMakeLists.txt ==
 
-Configure tests in [src/core/unit_tests/CMakeLists.txt](https://github.com/espressomd/espresso/tree/python/src/core/unit_tests/CMakeLists.txt) using the syntax
+Configure tests in [https://github.com/espressomd/espresso/tree/python/src/core/unit_tests/CMakeLists.txt src/core/unit_tests/CMakeLists.txt] using the syntax
 
 ```cmake
 unit_test(NAME <mytest> SRC <mytest.cpp> [DEPENDS <target1>[, ...]] [NUM_PROC <N>])
 ```
 
-where `NUM_PROC` instructs CTest to run the binary through OpenMPI with `N`
-threads. When `NUM_PROC` is not provided, the binary is executed normally.
-The use of more than 1 source file should be avoided in favor of the
-`DEPENDS` option.
+where <tt>NUM_PROC</tt> instructs CTest to run the binary through OpenMPI with
+<tt>N</tt> threads. When <tt>NUM_PROC</tt> is not provided, the binary is
+executed normally. The use of more than 1 source file should be avoided
+in favor of the <tt>DEPENDS</tt> option.
 
-# Python integration tests
+= Python integration tests =
 
 Testing Python bindings and numerical results of core features.
 
-## Running tests
+== Running tests ==
 
 To build and run the tests:
 
@@ -96,11 +92,11 @@ make -j$(nproc) check_python_skip_long     # run only quick tests
 make -j$(nproc) check_python_parallel_odd  # run only tests with 3 or more cores
 ```
 
-## Writing tests
+== Writing tests ==
 
-Framework: [unittest](https://docs.python.org/3/library/unittest.html)
+Framework: [https://docs.python.org/3/library/unittest.html unittest]
 
-Store new unit tests in [testsuite/python/](https://github.com/espressomd/espresso/tree/python/testsuite/python). Tests usually follow this structure:
+Store new unit tests in [https://github.com/espressomd/espresso/tree/python/testsuite/python testsuite/python/]. Tests usually follow this structure:
 
 ```python
 # /testsuite/python/constraint_shape_based.py
@@ -130,17 +126,16 @@ if __name__ == "__main__":
 ```
 
 Python decorators are used to skip tests when a condition is not met. They
-start with the symbol `@` and can be stacked above a class declaration or a
+start with the symbol <tt>@</tt> and can be stacked above a class declaration or a
 method declaration to disable it. The most commonly used decorators are:
-- `@utx.skipIfMissingFeatures(<features>)` to skip a test when required
-  features are not compiled in
-- `@utx.skipIfMissingGPU()` to skip a GPU-based test when no GPU is available
-  or when feature `CUDA` is not compiled in
-- `@ut.skipIf(<condition>, <message>)` to create a custom condition
 
-## CMakeLists.txt
+* <tt>@utx.skipIfMissingFeatures(<features>)</tt> to skip a test when required features are not compiled in
+* <tt>@utx.skipIfMissingGPU()</tt> to skip a GPU-based test when no GPU is available or when feature <tt>CUDA</tt> is not compiled in
+* <tt>@ut.skipIf(<condition>, <message>)</tt> to create a custom condition
 
-Configure tests in [testsuite/python/CMakeLists.txt](https://github.com/espressomd/espresso/tree/python/testsuite/python/CMakeLists.txt) using the syntax
+== CMakeLists.txt ==
+
+Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/python/CMakeLists.txt testsuite/python/CMakeLists.txt] using the syntax
 
 ```cmake
 python_test(FILE <mytest.py>
@@ -149,22 +144,22 @@ python_test(FILE <mytest.py>
             [DEPENDENCIES <../dependency1.py>[, ...]])
 ```
 
-where `MAX_NUM_PROC` instructs CTest to run the script through MPI
-with at most `N` ranks. The actual number of ranks used during
-the test is determined by CMake. Use `LABELS gpu` to mark tests that
-require a GPU, so as to avoid locking the GPU when tests run in
-parallel. Files listed in `DEPENDENCIES` are passed to `configure_file()`.
+where <tt>MAX_NUM_PROC</tt> instructs CTest to run the script through MPI
+with at most <tt>N</tt> ranks. The actual number of ranks used during
+the test is determined by CMake. Use <tt>LABELS gpu</tt> to mark tests that
+require a GPU, so as to avoid locking the GPU when tests run in parallel.
+Files listed in <tt>DEPENDENCIES</tt> are passed to <tt>configure_file()</tt>.
 
-# Tutorials, samples, benchmarks
+= Tutorials, samples, benchmarks =
 
-[samples/](https://github.com/espressomd/espresso/tree/python/samples) contains
+[https://github.com/espressomd/espresso/tree/python/samples samples/] contains
 Python scripts showcasing typical uses of ESPResSo.
-[doc/tutorials/](https://github.com/espressomd/espresso/tree/python/doc/tutorials)
+[https://github.com/espressomd/espresso/tree/python/doc/tutorials doc/tutorials/]
 contains Jupyter notebooks and bonus Python scripts used in teaching sessions.
-[maintainer/benchmarks/](https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks)
+[https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks maintainer/benchmarks/]
 contains benchmarks used to check performance improvements of pull requests.
 
-## Running tests
+== Running tests ==
 
 To build and run the tests:
 
@@ -174,36 +169,36 @@ make -j$(nproc) check_samples
 make -j$(nproc) check_benchmarks
 ```
 
-## Writing tests
+== Writing tests ==
 
 Tutorials and samples are designed for interactive use, and cannot be
 imported like conventional Python modules. For example, Jupyter notebooks have
-to be first converted to Python scripts, then imported with the `importlib`
+to be first converted to Python scripts, then imported with the <tt>importlib</tt>
 module because of their non-standard filenames. Some scripts need to be
 imported together in the same Python session for them to work, while others
 need to access resources (i.e. .dat files) found in the same directory as
 the scripts. This last issue is solved by copying the complete
-`/samples` directory to `/build/testsuite/scripts/samples/local_samples`, the
-`/doc/tutorials` directory to `/build/testsuite/scripts/tutorials/local_tutorials` and the
-`/maintainer/benchmarks` directory to `/build/testsuite/scripts/benchmarks/local_benchmarks`.
+<tt>/samples</tt> directory to <tt>/build/testsuite/scripts/samples/local_samples</tt>, the
+<tt>/doc/tutorials</tt> directory to <tt>/build/testsuite/scripts/tutorials/local_tutorials</tt> and the
+<tt>/maintainer/benchmarks</tt> directory to <tt>/build/testsuite/scripts/benchmarks/local_benchmarks</tt>.
 
 Since importing a Python script causes its execution, the simulation will
 run upon import, at which point all global variables become accessible to
-the unittest classes, including the `system` object.
+the unittest classes, including the <tt>system</tt> object.
 However, some scripts can be slow to import or require mandatory command line
 arguments. To solve both issues, the scripts are edited first and saved to
-a new file with suffix `_processed.py`, which is the one actually imported
+a new file with suffix <tt>_processed.py</tt>, which is the one actually imported
 by the testing script. During editing, global variables controlling
 the running time (number of integration steps, number of particles, target
 accuracy, etc.) are substituted with new values defined in the testing script,
-and `sys.argv` is modified to contain the command line arguments. Several GUI
+and <tt>sys.argv</tt> is modified to contain the command line arguments. Several GUI
 classes are also disabled during this step. For tutorials, hidden solutions
 will be revealed and if a hidden markdown cell contains only Python code,
 it will be converted to a code cell and executed.
 
-Here is a test template to load `sample.py`, while altering the values of two
-global variables (`warm_steps`, `n_iterations=20`), setting up command line
-arguments (`--cpu 0.001`) and replacing an infinite loop with a finite loop:
+Here is a test template to load <tt>sample.py</tt>, while altering the values of two
+global variables (<tt>warm_steps</tt>, <tt>n_iterations=20</tt>), setting up command line
+arguments (<tt>--cpu 0.001</tt>) and replacing an infinite loop with a finite loop:
 
 ```python
 import unittest as ut
@@ -230,31 +225,32 @@ if __name__ == "__main__":
     ut.main()
 ```
 
-Contrary to the [Python integration tests](#python-integration-tests) where
-decorators `@utx.skipIfMissingFeatures(<features>)` are manually created to
+Contrary to the [https://github.com/espressomd/espresso/wiki/Testing#python-integration-tests Python integration tests] where
+decorators <tt>@utx.skipIfMissingFeatures(<features>)</tt> are manually created to
 disable tests for missing features, tutorials and samples already have
-`espressomd.assert_features()` statements from which `@skipIfMissingFeatures`
+<tt>espressomd.assert_features()</tt> statements from which <tt>@skipIfMissingFeatures</tt>
 decorators are automatically created.
 
 When importing multiple scripts in the same test (for example, some tutorials
-have bonus scripts that don't necessarily require `assert_features()`),
+have bonus scripts that don't necessarily require <tt>assert_features()</tt>),
 on the first import failure all subsequent imports will be skipped.
 
-Please note that numerical results of interest (`sample.pressure` in the
+Please note that numerical results of interest (<tt>sample.pressure</tt> in the
 previous example) need to be stored in global variables to be accessible.
 It is also important to format optional code cells in IPython/Jupyter
 notebooks as **markdown cells** to prevent them from running during import.
 Simply enclose them in triple backticks to preserve syntax highlighting:
 
-````markdown
-Alternatively, you could start the visualizer using:
-
-```python
-from espressomd import visualization
-visualizer = visualization.openGLLive(system)
-visualizer.run()
 ```
-````
+ Alternatively, you could start the visualizer using:
+
+ ```python
+ from espressomd import visualization
+ visualizer = visualization.openGLLive(system)
+ visualizer.run()
+ ```
+
+```
 
 Given the stochastic nature of some scripts (e.g. when P3M tuning
 parameters are not hardcoded and the numpy seed not fixed), it is
@@ -276,11 +272,14 @@ for i in {1..100}; do
 done
 ```
 
-Store new tests in [testsuite/scripts/samples/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples), [testsuite/scripts/tutorials/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials) and [testsuite/scripts/benchmarks/](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/benchmarks).
+Store new tests in [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples testsuite/scripts/samples/],
+[https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials testsuite/scripts/tutorials/] and
+[https://github.com/espressomd/espresso/tree/python/testsuite/scripts/benchmarks testsuite/scripts/benchmarks/].
 
-## CMakeLists.txt
+== CMakeLists.txt ==
 
-Configure tests in [testsuite/scripts/samples/CMakeLists.txt](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples/CMakeLists.txt) and [testsuite/scripts/tutorials/CMakeLists.txt](https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials/CMakeLists.txt) using the syntax
+Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples/CMakeLists.txt testsuite/scripts/samples/CMakeLists.txt]
+and [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials/CMakeLists.txt testsuite/scripts/tutorials/CMakeLists.txt] using the syntax
 
 ```cmake
 sample_test(FILE <mytest.py>
@@ -289,13 +288,13 @@ sample_test(FILE <mytest.py>
             [DEPENDENCIES <../dependency1.py>[, ...]])
 ```
 
-for samples, or `tutorial_test()` for tutorials and their bonus scripts.
+for samples, or <tt>tutorial_test()</tt> for tutorials and their bonus scripts.
 
-Use `LABELS gpu` to mark tests that require a GPU, so as to avoid locking the
+Use <tt>LABELS gpu</tt> to mark tests that require a GPU, so as to avoid locking the
 GPU when tests run in parallel (by default GPU rank 0 is used, so we can only
-run one GPU job at a time). `SUFFIX` is used to generate multiple test scripts
-from a template test script. Files listed in `DEPENDENCIES` are passed to
-`configure_file()`.
+run one GPU job at a time). <tt>SUFFIX</tt> is used to generate multiple test scripts
+from a template test script. Files listed in <tt>DEPENDENCIES</tt> are passed to
+<tt>configure_file()</tt>.
 
 This example shows how to set up an LB test to use the CPU implementation once
 and the GPU implementation once:
@@ -305,10 +304,10 @@ sample_test(FILE test_lbf.py SUFFIX cpu)
 sample_test(FILE test_lbf.py SUFFIX gpu LABELS "gpu")
 ```
 
-where `SUFFIX` is used to create a file `test_lbf_with_cpu_processed.py` and a
-file `test_lbf_with_gpu_processed.py`.
+where <tt>SUFFIX</tt> is used to create a file <tt>test_lbf_with_cpu_processed.py</tt> and a
+file <tt>test_lbf_with_gpu_processed.py</tt>.
 
-This example shows how to generate tests for various `espressomd.shapes` using
+This example shows how to generate tests for various <tt>espressomd.shapes</tt> using
 a loop:
 
 ```cmake
@@ -326,13 +325,20 @@ set_tests_properties(sample_save_checkpoint PROPERTIES FIXTURES_SETUP    saved_c
 set_tests_properties(sample_load_checkpoint PROPERTIES FIXTURES_REQUIRED saved_checkpoint)
 ```
 
-# Installation tests
+= Installation tests =
 
 Test the installation of ESPResSo and its Python bindings.
 
-There are two mechanisms: the CMake tests in [testsuite/cmake/](https://github.com/espressomd/espresso/tree/python/testsuite/cmake) which are rather simple (more details in the following subsections), and the CI job `installation` that compiles ESPResSo with all dependencies and install it in a new folder, then run the python/tutorial/sample tests. This CI job is rather slow and set to manual mode; it is recommended to activate it whenever a PR creates a new submodule or changes the installation logic in the CMake build system.
+There are two mechanisms: the CMake tests in
+[https://github.com/espressomd/espresso/tree/python/testsuite/cmake testsuite/cmake/]
+which are rather simple (more details in the following subsections), and
+the CI job <tt>installation</tt> that compiles ESPResSo with all dependencies
+and install it in a new folder, then run the python/tutorial/sample tests.
+This CI job is rather slow and set to manual mode; it is recommended to
+activate it whenever a PR creates a new submodule or changes the
+installation logic in the CMake build system.
 
-## Running tests
+== Running tests ==
 
 To run the tests:
 
@@ -340,9 +346,9 @@ To run the tests:
 make check_cmake_install
 ```
 
-## Writing tests
+== Writing tests ==
 
-Framework: custom Bash script [testsuite/cmake/BashUnitTests.sh](https://github.com/espressomd/espresso/tree/python/testsuite/cmake/BashUnitTests.sh).
+Framework: custom Bash script [https://github.com/espressomd/espresso/tree/python/testsuite/cmake/BashUnitTests.sh testsuite/cmake/BashUnitTests.sh].
 
 Here is a toy example to check if a file exists and if a Python module can be imported:
 
@@ -366,19 +372,20 @@ function test_import() {
 run_test_suite
 ```
 
-Store new tests in [testsuite/cmake/](https://github.com/espressomd/espresso/tree/python/testsuite/cmake) and add Execute permission with `chmod +x test_<name>.sh` to avoid the following CTest error message:
+Store new tests in [https://github.com/espressomd/espresso/tree/python/testsuite/cmake testsuite/cmake/]
+and add Execute permission with <tt>chmod +x test_<name>.sh</tt> to avoid the following CTest error message:
 
 ```
 The following tests FAILED:
       1 - test_python_bindings (BAD_COMMAND)
 ```
 
-## CMakeLists.txt
+== CMakeLists.txt ==
 
-Configure tests in [testsuite/cmake/CMakeLists.txt](https://github.com/espressomd/espresso/tree/python/testsuite/cmake/CMakeLists.txt) using the syntax
+Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/cmake/CMakeLists.txt testsuite/cmake/CMakeLists.txt] using the syntax
 
 ```cmake
 cmake_test(FILE <mytest.sh> [DEPENDENCIES <../dependency1.sh>[, ...]])
 ```
 
-Files listed in `DEPENDENCIES` are passed to `configure_file()`.
+Files listed in <tt>DEPENDENCIES</tt> are passed to <tt>configure_file()</tt>.
