@@ -5,7 +5,9 @@
 - contact invited speakers to confirm their presence and list them on the CECAM page
 
 # New ESPResSo developer's guide
-- available in the wiki
+- the developer's guide is now available in the [wiki](https://github.com/espressomd/espresso/wiki)
+- relevant information from the website and user guide were moved to the wiki
+- can be edited by anyone in the ESPResSo organization
 
 # Coding day
 - most PRs from the last coding day have already been merged
