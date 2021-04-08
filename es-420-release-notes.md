@@ -45,6 +45,20 @@ Added functionality and documentation
 
 * MMM1D now throws an error for incorrect periodicity or cell system instead of causing a segfault (#4064)
 
+* CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
+
+* The particle director can now be set from the python interface (#4053)
+
+* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
+
+* Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
+
+* The LB grid now supports slicing operations (#4195).
+
+* The `Electrokinetics` class now has an extra optional parameter `ext_force_density`, for consistency with other LB implementations (#4203)
+
+* Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
+
 * The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
 
 * Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
@@ -54,16 +68,6 @@ Added functionality and documentation
 * Tutorials have been re-organized by difficulty level (#3993)
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
-
-* The particle director can now be set from the python interface (#4053)
-
-* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
-
-* Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
-
-* CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
-
-* Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
 
 Feature configuration at compile time
 -------------------------------------
@@ -92,6 +96,8 @@ Interface changes
 * All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
 
 * The `MeanVarianceCalculator` interface was changed (#3996)
+
+* Observable parameters are now immutable (#4206)
 
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
@@ -150,9 +156,19 @@ Changed and removed functionality
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
 
+Improved testing
+----------------
+
+* The C++ core of ESPResSo is now 95% covered by unit tests and integration tests.
+
+* The structure factor code is now tested against simple lattices (#4205)
+
+* The MMM1D GPU code is now tested (#4064)
+
+* The Reaction Ensemble core classes are now unit tested (#4164)
+
 Performance enhancements
 ------------------------
-
 
 Bug fixes
 ---------
@@ -191,7 +207,7 @@ Bug fixes
 
 * A buffer overflow in the LB code could lead to incorrect results in grids of size 9x9x9 or larger with open boundaries, this is now fixed (#4078)
 
-* The EK feature now generates VTK files compliant with the VTK 2.0 standard (#4106)
+* The EK feature now generates VTK files that are compliant with the VTK 2.0 standard (#4106)
 
 * It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
@@ -202,6 +218,8 @@ Bug fixes
 * The observable `CylindricalLBFluxDensityProfileAtParticlePositions` now measures the correct quantity (#4152)
 
 * The Boost 1.74 bug was patched (#3978)
+
+* A bug involving an access out of bounds was fixed in the structure factor code (#4205)
 
 New tutorials
 -------------
