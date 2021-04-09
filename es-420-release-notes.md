@@ -59,6 +59,8 @@ Added functionality and documentation
 
 * Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
 
+* The Reaction Field electrostatic method is now documented (#4218)
+
 * The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
 
 * Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
@@ -97,7 +99,7 @@ Interface changes
 
 * The `MeanVarianceCalculator` interface was changed (#3996)
 
-* Observable parameters are now immutable (#4206)
+* Observable parameters are now immutable (#4206, #4211)
 
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
@@ -203,6 +205,8 @@ Bug fixes
 
 * P3M-based actors now sanitize the user-provided `alpha` and `accuracy` parameters and no longer allow constraining the `alpha` parameter during tuning (`alpha` was always derived from the other parameters at the end of tuning) (#4118)
 
+* The Debye-Hückel range check now accepts a prefactor of 0 for consistency with other electrostatic methods (#4218)
+
 * A buffer overflow in the DipolarP3M tuning function lead to random failures during tuning, this is now fixed (#3879)
 
 * A buffer overflow in the LB code could lead to incorrect results in grids of size 9x9x9 or larger with open boundaries, this is now fixed (#4078)
@@ -216,6 +220,8 @@ Bug fixes
 * Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
 
 * The observable `CylindricalLBFluxDensityProfileAtParticlePositions` now measures the correct quantity (#4152)
+
+* Providing incorrect values to the histogram ranges in profile-based observables (e.g. `min_x > max_x`) now throws an error (#4211)
 
 * The Boost 1.74 bug was patched (#3978)
 
