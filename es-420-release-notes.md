@@ -95,7 +95,7 @@ Interface changes
 
 * The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the `TimeSeries` accumulator.
 
-* All occurrences of "Stress Tensor" in the Analysis module and LB module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723)
+* All occurrences of "Stress Tensor" in the Analysis module, LB module and EK module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723, #4228)
 
 * The `MeanVarianceCalculator` interface was changed (#3996)
 
@@ -107,7 +107,7 @@ Interface changes
 
 * Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
 
-* The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can be removed from the list of actors.
+* The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
 
 Changed and removed functionality
 ---------------------------------
@@ -193,11 +193,15 @@ Bug fixes
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
 
+* EK node access now requires integer values for node indices (#4228)
+
 * Accessing the flux property of EK species no longer throws an error (#4106)
 
 * The LB grid in the GPU implementation is now automatically resized when the simulation box size changes (#4191)
 
 * The ELC and MDLC actors now throw an error when a particle enters the gap region (#4051)
+
+* The ELC actor is now updated when the box size changes in the z-direction (#4231)
 
 * The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
 
