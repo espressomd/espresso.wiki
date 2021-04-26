@@ -12,6 +12,12 @@ The scheduled date for the next meeting is April 27. It'll be streamed live on Z
 
 ## Agenda for next meeting
 
+* LBs: similarities and differences
+* Summer school: Lectures/talks asked from external speakers
+* Summer school: What tutorials do we offer (and hence have to have in good shape)
+* Moving the docs to Github pages
+* coding day
+
 # Proceedings of the Espresso meeting
 - [2021-04-06](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-06)
 - [2021-02-23](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-23)
