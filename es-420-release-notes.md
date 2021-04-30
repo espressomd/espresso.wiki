@@ -80,6 +80,10 @@ Feature configuration at compile time
 
 * The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
 
+* The magnetostatic extension `DLC` now depends on feature `DIPOLES` instead of `DP3M`, since FFTW is not a dependency of `DLC` (#4238)
+
+* The electrostatic extension `ICC` now depends on feature `ELECTROSTATICS` instead of `P3M`, since FFTW is not a dependency of `ICC` (#4238)
+
 Interface changes
 -----------------
 
@@ -104,6 +108,10 @@ Interface changes
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
 * Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
+
+* Cluster analysis class `Cluster` no longer returns `False` when a string passed `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
+
+* Cluster analysis class `ClusterStructure` no longer returns `True` when the corresponding core method doesn't return a value; instead `None` is returned (#4234)
 
 * Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
 
@@ -199,13 +207,15 @@ Bug fixes
 
 * The LB grid in the GPU implementation is now automatically resized when the simulation box size changes (#4191)
 
-* The ELC and MDLC actors now throw an error when a particle enters the gap region (#4051)
+* The `ELC` and `DLC` actors now throw an error when a particle enters the gap region (#4051)
 
-* The ELC actor is now updated when the box size changes in the z-direction (#4231)
+* The `ELC` actor is now updated when the box size changes in the z-direction (#4231)
+
+* The `DLC` actor no longer crashes the system when tuning fails, instead a Python exception is raised (#4238)
 
 * The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
 
-* The DipolarP3M checkpointing mechanism was fixed (#3879)
+* The `DipolarP3M` checkpointing mechanism was fixed (#3879)
 
 * P3M-based actors now sanitize the user-provided `alpha` and `accuracy` parameters and no longer allow constraining the `alpha` parameter during tuning (`alpha` was always derived from the other parameters at the end of tuning) (#4118)
 
