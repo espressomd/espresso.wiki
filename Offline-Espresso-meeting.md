@@ -12,6 +12,8 @@ The scheduled date for the next meeting is May 18. It'll be streamed live on Zoo
 
 ## Agenda for next meeting
 
+* Packaging (Ubuntu, Debain, etc.)
+
 # Proceedings of the Espresso meeting
 - [2021-04-27](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-27)
 - [2021-04-06](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-06)
