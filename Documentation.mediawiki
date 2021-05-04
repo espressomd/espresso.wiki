@@ -1,0 +1,87 @@
+The ESPResSo documentation is generated during nightly builds and deployed to [https://espressomd.github.io/]. The following sections will guide you through the different types of documentation available in ESPResSo and how to edit them.
+
+__TOC__
+
+= Tutorials =
+
+The tutorials showcase ESPResSo's features and explore a variety of scientific topics using interactive browser-based simulations. We use Jupyter notebooks to create interactive sessions. Some solutions are hidden using the <tt>exercise2</tt> plugin. Please install all dependencies with the following commands:
+
+```bash
+pip3 install --user jupyter_contrib_nbextensions
+jupyter contrib nbextension install --user
+jupyter nbextension enable rubberband/main
+jupyter nbextension enable exercise2/main
+```
+
+To create a hidden solution, select a code cell, convert it to markdown and fence the code with  <tt>```python</tt> before the first line and <tt>```</tt> after the last line to pygmentize the code. Then use Shift+left-click to drag a red box around the markdown cell containing the question and the markdown cell containing the code solution to highlight them both (only works if you have the <tt>rubberband</tt> extension active, otherwise use keyboard shortcuts), then click on the <tt>exercise2</tt> button to hide the solution. You can have multiple solutions to the same question if you select more that two cells. You may insert an empty code cell below the hidden solution. In CI, empty cells below solutions are deleted. Hidden solutions are made visible, and if a solution markdown cell contains only code, it will be converted to a code cell and executed.
+
+When opening a PR to create a new Jupyter notebook, please make sure to clear the output of the notebook before committing your changes. To this effect, click on the drop-down menu "Cell", go to "All Output" and click "Clear". This will reset all code cell labels to "In [ ]:" and remove any standard output, plot images or video that may have been generated when running the code, which would otherwise make the diff unreadable. After the PR is merged, the tutorial is automatically run and deployed to https://espressomd.github.io/tutorials.html within one day.
+
+When creating a new tutorial, please write adequate integration tests using the explanations in [[Testing#tutorials-samples-benchmarks|Testing Tutorials]]. You will not only need to check the numerical results, but also tweak simulation variables to make the tutorial run within a minute or so. Once ready with these tests, you can re-use the same variable substitution logic to configure the <tt>CMakeLists.txt</tt> of the new tutorial. For example in the electrokinetics tutorial, you will find the following lines:
+
+```cmake
+nb_export(TARGET tutorial_ek SUFFIX "" FILE "electrokinetics.ipynb"
+          HTML_RUN
+          VAR_SUBST "integration_length=600;dt=0.5"
+          ADD_SCRIPTS "scripts/eof_analytical.py;scripts/plot.py")
+```
+
+The optional argument <tt>HTML_RUN</tt> will run the Jupyter notebook before converting it to HTML, <tt>VAR_SUBST</tt> will perform variable substitutions like in the tutorial tests (here, provide a semicolon-separated list of key/value pairs) and <tt>ADD_SCRIPTS</tt> will include bonus scripts in new code cells at the end of the notebook. Please note the variable substitutions don't have to be exactly the same as in the tutorial tests: when exporting a notebook to HTML, the simulation should be long enough to produce clean plots. Most tutorials take 2-3 min of running time during the export stage.
+
+Once ready with the new tutorial, edit [https://github.com/espressomd/espresso/blob/python/doc/tutorials/CMakeLists.txt <tt>doc/tutorials/CMakeLists.txt</tt>] to include the tutorial subdirectory, then write a short description of the tutorial in [https://github.com/espressomd/espresso/blob/python/doc/tutorials/Readme.md#tutorials-for-espresso <tt>doc/tutorials/Readme.md</tt>], which is used to generate the HTML landing page, and write the same short description in [https://github.com/espressomd/espresso/blob/python/doc/sphinx/introduction.rst#tutorials <tt>doc/sphinx/introduction.rst</tt>], which is used to generate the user guide. For an example, you can look at [https://github.com/espressomd/espresso/compare/72da9ac...658c004 <tt>72da9ac...658c004</tt>] that shows the complete creation of the constant pH tutorial, although the CMake code is a little bit outdated. Finally, write tutor notes in a file <tt>NotesForTutor.md</tt>, which is used during the summer school to help new tutors get started with the tutorial. The file should document the learning objectives and highlight areas of difficulty for students with no prior experience with ESPResSo (e.g. MD reduced units, correlator framework, statistical tools and how to draw independent samples, etc.).
+
+== Checklist ==
+
+Files to create:
+
+* <tt>doc/tutorials/mytutorial/mytutorial.ipynb</tt>
+* <tt>doc/tutorials/mytutorial/CMakeLists.txt</tt>
+* <tt>doc/tutorials/mytutorial/NotesForTutor.md</tt>
+* <tt>testsuite/scripts/tutorials/test_mytutorial.py</tt>
+
+Files to update:
+
+* <tt>doc/tutorials/CMakeLists.txt</tt>
+* <tt>doc/tutorials/Readme.md</tt>
+* <tt>doc/sphinx/introduction.rst</tt>
+* <tt>testsuite/scripts/tutorials/CMakeLists.txt</tt>
+
+= Sphinx =
+
+This is the user guide documentation. It describes all ESPResSo features and contains the installation instructions. Sphinx reads the .rst files in <tt>doc/sphinx/</tt> and extracts the docstrings from the Python and Cython files in <tt>src/python/</tt>. We use the [https://numpydoc.readthedocs.io/en/latest/format.html NumPy documentation style] for docstrings with [https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html sphinx.ext.napoleon], and the reStructuredText syntax in .rst files, for which you can find an excellent introduction in the [https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html reStructuredText Primer] and the [http://docutils.sourceforge.net/rst.html full specifications] for a more advanced usage.
+
+After merging a pull request into the master branch, the Sphinx documentation is automatically compiled and deployed to https://espressomd.github.io/doc/index.html.
+
+Malformed Sphinx documentation will not pass CI! In the build directory, execute <tt>make -t; make sphinx; ../maintainer/CI/doc_warnings.sh</tt> using the maxset configuration to run Sphinx and the syntax checker. The syntax checker will list all links introduced by roles (e.g. <tt>:func:`integrate`</tt>) to non-existent functions/methods/classes/attributes. These links must be updated whenever the referenced object changed name or namespace, otherwise CI will fail. The syntax checker will also highlight possible typos in roles (e.g. <tt>:obj:float`</tt>, which is missing a backtick and will appear as-is in the HTML output), but these won't fail CI.
+
+= Doxygen =
+
+This documentation is mostly relevant to developers. Implementation details of core functions are written in the source code using Doxygen comments (.hpp/.cpp files for C++ code, .cuh/.cu files for CUDA code). Algorithms and Python interfaces are detailed in stand-alone Related Pages (.dox files). We use the standard Doxygen syntax, for which you can find the full specifications in the [https://www.doxygen.nl/manual/index.html manual], together with LaTeX formula, Markdown syntax for Related Pages and sometimes HTML commands when there is no equivalent Doxygen markup command. We use both the <tt>@param</tt> and <tt>\param</tt> syntax, with a preference for the former.
+
+After merging a pull request into the master branch, the Doxygen documentation is automatically compiled and deployed to https://espressomd.github.io/dox/index.html.
+
+Malformed Doxygen documentation will not pass CI! We try to keep Doxygen warnings to a minimum. In the build directory, execute <tt>make doxygen; ../maintainer/CI/dox_warnings.sh</tt> using the maxset configuration to run Doxygen and the syntax checker. The syntax checker will list all warnings that require fixing. Warnings caused by known Doxygen bugs or that don't change the HTML output are ignored. Please refer to [https://github.com/espressomd/espresso/pull/2605 #2605] for the list of warnings that can be safely ignored and for Clang compiler options used to detect common errors left unreported by Doxygen. In particular, do not write function parameter or template parameter without a description (e.g. <tt>@param arg1</tt> followed by a newline) to silence a warning about missing parameter documentation, as the <tt>@param</tt> command will in this situation take whatever text is on the following lines as the <tt>arg1</tt> description until it reaches a paragraph-level markup command (e.g. another <tt>@param</tt>).
+
+The documentation of each function should contain a <tt>@brief</tt> description, if necessary a more detailed description and a description for the return value (<tt>@return</tt>, <tt>@retval</tt>) and parameters (<tt>@param</tt>, <tt>@tparam</tt>). This documentation should preferably be located above the function prototype if there is one, otherwise above the function definition. We configured the Doxyfile to merge the documentation of a function definition into the documentation of its prototype.
+
+Look at the documentation of existing files and functions to get a feeling how it should be!
+
+Doxygen is able to understand simple LaTeX and HTML commands as well as some special command in order to give the documentation a nice structure and to make it more readable. In the following list you find a short description of the most common commands we need:
+
+* <tt>@param</tt> <tt>[</tt> ''direction'' <tt>]</tt> ''name'' ''description'' <p>Document the parameter of a function. Use the optional direction specifier when an argument is an output argument. Never leave the description field empty!</p>
+* <tt>@return</tt> ''description'' <p>Document the return value of a function.</p>
+* <tt>@retval</tt> ''value'' <p>Document a return value (numerical constant, enum value, error code...). Stack multiple <tt>@retval</tt> if the function can return multiple values.</p>
+* <tt>@anchor</tt> ''name'' ''description'' <p>Create an anchor to which you can refer using the <tt>@ref</tt> command.</p>
+* <tt>@ref</tt> ''name'' <tt>[</tt> ''"text"'' <tt>]</tt> <p>Insert a link to another object in the documentation, e.g. an anchor, a function, a class. Optionally, you can change the name of the referenced object, e.g. to strip a namespace. For overloaded function, provide the function full signature.</p>
+* <tt>[title](http://www.your_url.html)</tt> <p>Link to an external HTML source.</p>
+* <tt>@file</tt> ''name'' ''description'' <p>Special anchor for a file, typically the name is left out and the description moved to the next line.</p>
+* <tt>@image html</tt> ''image'' <p>Include a picture. The picture file should reside in the subdir <tt>doc/doxygen/figs</tt>. Do not use the HTML <tt><img></tt>-tag to include pictures, as doxygen will not copy the pictures into the documentation.</p>
+* <tt>@li List entry 1 @li List entry 2</tt> <p>Create a list in the documentation. Avoid using the HTML structure <tt><ul> <li>List entry 1</li> <li>List entry 2</li></ul></tt>, which is prone to errors.</p>
+
+You can access the full list on the Doxygen [https://www.doxygen.nl/manual/commands.html Special Commands] page.
+
+= Developer wiki =
+
+The developer's guide is stored in the GitHub wiki. It contains the coding style guide, explains ESPResSo design decisions, gives instructions for new contributors, and provides a release checklist.
+
+The wiki also provides a list of upcoming ESPResSo releases and the archives of the core developer meetings.
