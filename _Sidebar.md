@@ -2,7 +2,7 @@
 * Developer's guide
    * [[Tooling]]
    * [Development](Development)
-   * [Documentation](Documentation)
+   * [[Documentation]]
    * [[Testing]]
    * [[Software design]]
    * [Naming conventions](Naming-conventions-and-folder-structure)
