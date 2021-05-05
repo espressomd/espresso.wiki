@@ -376,35 +376,39 @@ cdef device(self):
 Likewise, struct and class declarations can be copy-pasted in .pxd files to allow
 returning a copy of a core object in a Cython function.
 
-== Using handles to core objects ==
+== Using handles to core and script interface objects ==
 
-When exposing C++ classes in Python, it is sometimes necessary to write a bridge
-between the core implementation and the script interface. This is required when
-the Python interface needs to access the original core object through a pointer
-instead of working on a local copy of the core object. This is achieved by the "glue"
-classes in <tt>src/script_interface</tt>, which derive from <tt>AutoParameters</tt>.
-Corresponding Python classes derived from <tt>ScriptInterfaceHelper</tt> can then be written.
-They name the <tt>AutoParameters</tt> class to instantiate (field <tt>_so_name</tt>),
-which will in turn instantiate the core object and store a shared pointer to it.
-The Python class must also explicitly list the subset of getters and setters (field
-<tt>_so_bind_methods</tt>) that are visible to the user. Values are automatically converted
-from the python types (<tt>int</tt>, <tt>float</tt>, <tt>string</tt>, etc.) to the
-corresponding C++ types (<tt>int</tt>, <tt>double</tt>, <tt>std::string</tt>, etc.)
-and passed between the Python interface and core via a <tt>boost::variant</tt>.
+Classes declared in the core can be instantiated in the core and managed by the script
+interface, or be directly instantiated in the script interface. This is achieved using
+"glue" classes in <tt>src/script_interface</tt>, which derive from <tt>AutoParameters</tt>.
+These classes set up getters and setters to members of the managed object (via
+<tt>add_parameters</tt> in the constructor) and provide a mechanism to forward function
+calls (via <tt>do_call_method()</tt>). Values are automatically converted from the python
+types (<tt>int</tt>, <tt>float</tt>, <tt>string</tt>, etc.) to the corresponding C++
+types (<tt>int</tt>, <tt>double</tt>, <tt>std::string</tt>, etc.) and passed between the
+Python interface and script interface via a <tt>boost::variant</tt>.
 
-A class derived from <tt>AutoParameters</tt> stores a shared pointer to a core
-object and sets up getters and optionally setters to members of the core object.
-The <tt>AutoParameters</tt> constructor takes a vector of <tt>AutoParameter</tt>
-objects. The <tt>AutoParameter</tt> is simply a wrapper for getters and setters
-constructed as lambdas that deal with the <tt>boost::variant</tt>.
+Python classes derived from <tt>ScriptInterfaceHelper</tt> provide the Python interface.
+These classes name the <tt>AutoParameters</tt> class to instantiate (field <tt>_so_name</tt>),
+which will in turn instantiate the managed object. The Python class must also explicitly list
+which methods of the managed object are visible to the user (field <tt>_so_bind_methods</tt>).
+Python classes also control on which MPI nodes the <tt>AutoParameters</tt> object is
+instantiated (field <tt>_so_creation_policy</tt>): either on all nodes (<tt>GLOBAL</tt>
+creation policy, default) or only on the head node (<tt>LOCAL</tt> creation policy).
 
 Below is an example with observable classes. The <tt>Observable</tt> parent class
 has a <tt>shape()</tt> method that can be called directly from an instance of the
 observable. The <tt>AutoParameters</tt> class has an additional <tt>calculate()</tt>
 method that is not meant to be used directly by the user, but can be called from
 within the class with <tt>call_method("calculate")</tt>. This approach is used when
-the result of a function needs to be post-processed, in this case to reshape
-the flat array into an N-dimensional array.
+the result of a function needs to be post-processed, in this case to reshape the
+flat array into an N-dimensional array. The script interface class instantiates
+the managed object and provides a method <tt>observable()</tt> that returns a
+shared pointer to it. This is used by <tt>Accumulator</tt> classes to get a
+handle to the observable they are accumulating data from, and optionally forward
+it to the core global variable <tt>auto_update_accumulators</tt>
+(a vector of shared pointers to script interface observables) when the user calls
+<tt>system.auto_update_accumulators.add(my_accumulator)</tt>.
 
 ```py
 # observables.py
@@ -440,8 +444,8 @@ class ComVelocity(Observable):
 namespace ScriptInterface {
 namespace Observables {
 void initialize(Utils::Factory<ObjectHandle> *om);
-} /* namespace Observables */
-} /* namespace ScriptInterface */
+}
+}
 
 /* src/script_interface/observables/initialize.cpp */
 #include "script_interface/ScriptInterface.hpp"
@@ -475,20 +479,22 @@ class PidObservable : public AutoParameters<PidObservable<CorePidObs>, Observabl
 public:
   PidObservable() {
     this->add_parameters({
-      /* AutoParameter object for CorePidObs::ids (name, setter, getter) */
+      // AutoParameter object for CorePidObs::ids in the form {name, setter lambda, getter lambda}
       {"ids",
-       [this](Variant const &v) { m_obs->ids() = get_value<std::vector<int>>(v); },
-       [this]() { return m_obs->ids(); }
+       AutoParameter::read_only,
+       [this]() { return m_observable->ids(); }
       }
     });
   }
   void do_construct(VariantMap const &params) override {
+    // instantiate the managed object in the script interface
     m_obs = make_shared_from_args<CorePidObs, std::vector<int>>(params, "ids");
   }
   std::shared_ptr<::Observables::Observable> observable() const override {
     return m_obs;
   }
 private:
+  // pointer to the managed object
   std::shared_ptr<CorePidObs> m_obs;
 };
 
