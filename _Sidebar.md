@@ -1,4 +1,4 @@
-* [Installation FAQ](Installation-FAQ)
+* [[Installation FAQ]]
 * Developer's guide
    * [[Tooling]]
    * [Development](Development)
