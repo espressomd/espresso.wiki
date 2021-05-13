@@ -4,9 +4,9 @@
 
 Installation instructions for Linux and macOS are available online for the following releases:
 
-* [http://espressomd.org/html/doc/installation.html devel]
-* [http://espressomd.org/html/doc4.1.4/installation.html 4.1.4]
-* [http://espressomd.org/html/doc4.0.2/installation.html 4.0.2]
+* [https://espressomd.github.io/doc/installation.html devel]
+* [https://espressomd.github.io/doc4.1.4/installation.html 4.1.4]
+* [https://espressomd.github.io/doc4.0.2/installation.html 4.0.2]
 
 == From packages ==
 
