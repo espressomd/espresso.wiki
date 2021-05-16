@@ -16,6 +16,7 @@ The scheduled date for the next meeting is May 18. It'll be streamed live on Zoo
 * Walberla progress
 * LB boundaries per node
 * Pystenilcs EK planning
+* Reaction algorithms
 * Coding Day planning
 * Other current projects
 **Error analysis tutorial
