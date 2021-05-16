@@ -14,9 +14,12 @@ The scheduled date for the next meeting is May 18. It'll be streamed live on Zoo
 
 * Packaging (Ubuntu, Debain, etc.)
 * Walberla progress
-* Pystenilcs EK planning
 * LB boundaries per node
+* Pystenilcs EK planning
 * Coding Day planning
+* Other current projects
+**Error analysis tutorial
+**Bond refactoring
 
 
 # Proceedings of the Espresso meeting
