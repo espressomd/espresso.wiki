@@ -8,22 +8,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is May 18. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is June 8. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* Packaging (Ubuntu, Debain, etc.)
-* Walberla progress
-* LB boundaries per node
-* Pystenilcs EK planning
-* Reaction algorithms
-* Coding Day planning
-* Other current projects
-**Error analysis tutorial
-**Bond refactoring
-
 
 # Proceedings of the Espresso meeting
+- [2021-05-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-05-18)
 - [2021-04-27](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-27)
 - [2021-04-06](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-06)
 - [2021-02-23](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-02-23)
