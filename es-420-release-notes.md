@@ -166,6 +166,10 @@ Changed and removed functionality
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
 
+* Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+
+* The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
+
 Improved testing
 ----------------
 
@@ -227,19 +231,21 @@ Bug fixes
 
 * The EK feature now generates VTK files that are compliant with the VTK 2.0 standard (#4106)
 
-* It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
-
 * Providing incorrect parameters to the ScaFaCoS actors no longer cause ESPResSo to crash (#4068)
+
+* Virtual sites now contribute to the rotational kinetic energy of the system (#4198)
+
+* It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
 * Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
 
-* The observable `CylindricalLBFluxDensityProfileAtParticlePositions` now measures the correct quantity (#4152)
-
-* Providing incorrect values to the histogram ranges in profile-based observables (e.g. `min_x > max_x`) now throws an error (#4211)
+* The `CylindricalLBFluxDensityProfileAtParticlePositions` observable now measures the correct quantity (#4152)
 
 * The Boost 1.74 bug was patched (#3978)
 
 * A bug involving an access out of bounds was fixed in the structure factor code (#4205)
+
+* Passing a particle chain-based observable object (`ParticleDistances`, `BondAngles`, `BondDihedrals`, `CosPersistenceAngles`) that doesn't have enough particle ids for the calculation (e.g. only 1 particle id when 2 are needed for the bond distance calculation) to a `Correlator` object no longer causes a memory overflow (#4255).
 
 New tutorials
 -------------
