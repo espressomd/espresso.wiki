@@ -15,6 +15,22 @@ jupyter nbextension enable exercise2/main
 
 To create a hidden solution, select a code cell, convert it to markdown and fence the code with  <tt>```python</tt> before the first line and <tt>```</tt> after the last line to pygmentize the code. Then use Shift+left-click to drag a red box around the markdown cell containing the question and the markdown cell containing the code solution to highlight them both (only works if you have the <tt>rubberband</tt> extension active, otherwise use keyboard shortcuts), then click on the <tt>exercise2</tt> button to hide the solution. You can have multiple solutions to the same question if you select more that two cells. You may insert an empty code cell below the hidden solution. In CI, empty cells below solutions are deleted. Hidden solutions are made visible, and if a solution markdown cell contains only code, it will be converted to a code cell and executed.
 
+To make plots more readable, configure <tt>matplotlib</tt> in the first cell with:
+```python
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size': 18})
+```
+You typically want to draw plots with a <tt>figure</tt> object of size 10x6, so as to maximize the width of the plotting area. You also want to add <tt>plt.show()</tt> at the end to prevent Jupyter from printing a string representation of the last <tt>matplolib</tt> object. This also prevents Jupyter from accidentally stacking together plots from different cells.
+```python
+fig = plt.figure(figsize=(10, 6))
+plt.plot(obs[0, :], label='v = 1.0')
+plt.plot(obs[2, :], label='v = 5.0')
+plt.xlabel('$i$')
+plt.ylabel('$X_i$')
+plt.legend()
+plt.show()
+```
+
 When opening a PR to create a new Jupyter notebook, please make sure to clear the output of the notebook before committing your changes. To this effect, click on the drop-down menu "Cell", go to "All Output" and click "Clear". This will reset all code cell labels to "In [ ]:" and remove any standard output, plot images or video that may have been generated when running the code, which would otherwise make the diff unreadable. After the PR is merged, the tutorial is automatically run and deployed to https://espressomd.github.io/tutorials.html within one day.
 
 When creating a new tutorial, please write adequate integration tests using the explanations in [[Testing#tutorials-samples-benchmarks|Testing Tutorials]]. You will not only need to check the numerical results, but also tweak simulation variables to make the tutorial run within a minute or so. Once ready with these tests, you can re-use the same variable substitution logic to configure the <tt>CMakeLists.txt</tt> of the new tutorial. For example in the electrokinetics tutorial, you will find the following lines:
