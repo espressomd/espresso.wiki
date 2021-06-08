@@ -8,20 +8,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is June 8. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is June 29. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* Coding Day wrap-up
-* Core team Kanban board
-* What do we do summer school 2022
-* Ongoing projects
-    * Error analysis tutorial
-    * LB Pressure tensor in Walberla
-    * EKin in Walberla
-
 
 # Proceedings of the Espresso meeting
+- [2021-06-08](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-06-08)
 - [2021-05-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-05-18)
 - [2021-04-27](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-27)
 - [2021-04-06](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-06)
