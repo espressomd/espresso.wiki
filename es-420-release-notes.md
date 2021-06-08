@@ -53,7 +53,7 @@ Added functionality and documentation
 
 * Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
 
-* The LB grid now supports slicing operations (#4195).
+* The LB grid now supports slicing operations (#4195) and LB slices are equality comparable (#4268).
 
 * The `Electrokinetics` class now has an extra optional parameter `ext_force_density`, for consistency with other LB implementations (#4203)
 
@@ -68,6 +68,8 @@ Added functionality and documentation
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
 * Tutorials have been re-organized by difficulty level (#3993)
+
+* A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
 
@@ -109,11 +111,15 @@ Interface changes
 
 * Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
 
+* The `System` class no longer has a `global` member (#4276). Global variables are still accessible from other members of the `System` class.
+
 * Cluster analysis class `Cluster` no longer returns `False` when a string passed `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
 
 * Cluster analysis class `ClusterStructure` no longer returns `True` when the corresponding core method doesn't return a value; instead `None` is returned (#4234)
 
 * Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
+
+* Electrostatic and magnetostatic methods that support tuning now have a `timings` argument to control the number of integration loops to run during tuning (#4276)
 
 * The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
 
