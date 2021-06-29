@@ -8,17 +8,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is June 29. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is July 20. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* Decision on format of the summer school 2021
-* State of tutorials for the summer school 2021
-* Should we drop MPI and support shared memory parallelization, only?
-* Future of checkpointing
-* Future syntax for particle access, removal/replacement of []-operator from system.part
-
 # Proceedings of the Espresso meeting
+- [2021-06-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-06-29)
 - [2021-06-08](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-06-08)
 - [2021-05-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-05-18)
 - [2021-04-27](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-04-27)
