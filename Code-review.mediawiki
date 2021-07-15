@@ -33,12 +33,6 @@ in the first 30 min can be ignored, as they are based on incomplete data.
 The <tt>codecov/patch — 96% of diff hit (target 94%)</tt> line is the most important one.
 When adding a new feature to ESPResSo, the corresponding code must be fully covered by tests.
 
-== lgtm ==
-
-The LGTM tool checks the C++ and Python code for common anti-patterns. New contributions should not
-introduce new alerts of type "Errors" or "Warning". The "Recommendations" alerts are uncritical and
-can usually be ignored.
-
 == kodiak ==
 
 This is the merge bot. Its status indicates what is missing for the PR to be merged.
