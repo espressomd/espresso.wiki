@@ -8,14 +8,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is July 20. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is August 10. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
-* Summer school program
-* MPI discussion follow-up
-
 # Proceedings of the Espresso meeting
+- [2021-07-20](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-07-20)
 - [2021-06-29](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-06-29)
 - [2021-06-08](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-06-08)
 - [2021-05-18](https://github.com/espressomd/espresso/wiki/Espresso-meeting-2021-05-18)
