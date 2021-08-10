@@ -1,5 +1,24 @@
 # Proceedings of the 2021 ESPResSo meetings
 
+## 2021-08-10
+
+### Coding day tasks
+
+* #4052 LB: small details (Carl)
+* #4052 polymer: Zimm model probably can't be simulated in an afternoon with long polymers (David?)
+* #4052 Langevin: velocity autocorrelation is missing (Patrick)
+* #4260 LJ (Mariano)
+* #4321 reaction methods hidden particle type (Peter?)
+* #4315 Verlet list (any C++ expert in the team)
+* Lees-Edwards (Sebastian, Rudolf)
+* Ekin, quaternion (Christoph)
+* walberla Ekin (Alex)
+* walberla LatticeModel (JN)
+
+### MPI discussion follow-up
+
+* libraries that could help with parallelization and memory layout: HPX, kokkos
+
 ## 2021-07-20
 
 ### Summer school program
