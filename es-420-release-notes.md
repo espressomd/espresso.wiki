@@ -10,7 +10,7 @@ Changed requirements
 
 * LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
-* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115): Python 3.6, Cython 0.29, CMake 3.16, Boost 1.66, and Python packages based on versions available in Ubuntu 20.04.
+* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, and Python packages based on versions available in Ubuntu 20.04.
 
 * CUDA 11 support was added (#3870)
 
@@ -80,11 +80,15 @@ Feature configuration at compile time
 
 * Optional features HDF5, ScaFaCoS and Stokesian Dynamics are now opt-in (#3735, #4112). If they are requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found, CMake will raise an error. In the original build system, CMake would silently ignore these features if the dependencies were not found, causing confusion as to what was exactly compiled.
 
+* Experimental support for fast-math mode was added (#4318). Some features might break depending on the compiler used to build ESPResSo. Please quantify the numerical stability of your simulations before enabling fast-math mode in production.
+
 * The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
 
 * The magnetostatic extension `DLC` now depends on feature `DIPOLES` instead of `DP3M`, since FFTW is not a dependency of `DLC` (#4238)
 
 * The electrostatic extension `ICC` now depends on feature `ELECTROSTATICS` instead of `P3M`, since FFTW is not a dependency of `ICC` (#4238)
+
+* The `MMM1D_MACHINE_PREC` feature was added to enable Chebychev series for MMM1D on CPU without the need to define the (now removed) `BESSEL_MACHINE_PREC` macro (#4311)
 
 Interface changes
 -----------------
@@ -123,6 +127,8 @@ Interface changes
 
 * The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
 
+* The argument `temperature` from reaction ensemble methods was renamed to `kT` for clarity (#4305)
+
 Changed and removed functionality
 ---------------------------------
 
@@ -133,6 +139,8 @@ Changed and removed functionality
 * The `PdbParser` feature deprecated in 4.1.1 was removed (#3257)
 
 * The `ENGINE` shear torque calculation feature deprecated in 4.1.1 was removed (#3277)
+
+* The unused Wang-Landau reaction ensemble algorithm was removed (#4288)
 
 * The `MEMBRANE_COLLISION` and `OifOutDirection` features were removed (#3418)
 
@@ -175,6 +183,15 @@ Changed and removed functionality
 * Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
 
 * The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
+
+* A reaction ensemble constraint can now be changed from cylindrical to slab safely, can also be removed and will raise an error when created with invalid parameters (#4310)
+
+* It is no longer possible to checkpoint an ESPResSo system instance that
+  contains LB boundaries, constraints or auto-update accumulators, when the
+  simulation is running with 2 or more MPI nodes. An error will be raised (#4287).
+
+* It is no longer possible to checkpoint an `Electrokinetics` instance, and its
+  parameters are now immutable (#4327).
 
 Improved testing
 ----------------
@@ -253,9 +270,14 @@ Bug fixes
 
 * Passing a particle chain-based observable object (`ParticleDistances`, `BondAngles`, `BondDihedrals`, `CosPersistenceAngles`) that doesn't have enough particle ids for the calculation (e.g. only 1 particle id when 2 are needed for the bond distance calculation) to a `Correlator` object no longer causes a memory overflow (#4255).
 
+* Calculating the energy of the system when an IBM object is present no longer terminates ESPResSo, instead a warning is issued (#4286)
+
 New tutorials
 -------------
 
+* The active matter tutorial was completely rewritten and is now interactive (#4304)
+
+* An error analysis tutorial was added (#4174)
 
 Under the hood changes
 ----------------------
