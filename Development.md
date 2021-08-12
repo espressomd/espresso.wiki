@@ -48,6 +48,8 @@ To apply the formatting enforced in the CI on your local tree, you can run
 pre-commit
 ```
 
+You will need the python packages `autopep8`, `pylint`, and `pycodestyle` with the versions given in `requirements.txt`. These versions are updated every two years to match the versions available in the Ubuntu LTS releases. If you don't have these versions installed, you can install them locally with `pip3 install --user 'autopep8==A.B.C' 'pylint==D.E.F' 'pycodestyle==G.H.I'` where the uppercase letters need to be replaced with the actual version numbers.
+
 # Debugging
 The `pypresso` script has options to use common debugging tools with
 ESPResSo. Currently supported are `gdb`, `lldb`, `valgrind`, `cuda-gdb`,
