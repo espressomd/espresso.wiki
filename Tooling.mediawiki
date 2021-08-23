@@ -150,3 +150,34 @@ export CC=gcc-9 CXX=g++-9 with_cuda=false myconfig=maxset with_coverage=false
 export with_scafacos=true with_stokesian_dynamics=true
 bash maintainer/CI/build_cmake.sh
 ```
+
+= IDE =
+
+== VS Code ==
+
+Visual Studio Code and its Live Share extension can be quite convenient for pair programming on C++ code. Both programmers need to use the same version of the IDE. It can be installed on Linux workstations without admin rights. Below is the installation and configuration procedure for version 1.59.
+
+Installing VS code:
+* a .tar.gz archive can be downloaded from the official website (https://code.visualstudio.com)
+* run the executable (<tt>VSCode-linux-x64/bin/code</tt> on Linux)
+
+Installing VS Code extensions:
+* Ctrl+Shift+X to open the Extensions panel
+* if not already installed, search in the Marketplace and install "C/C++", "CMake", "CMake Tools", "Live Share"
+
+Configuring VS Code Live Share:
+* click on the Live Share icon (left panel of VS Code, the icon looks like an arrow above a circle)
+* you can now join sessions as an anonymous user
+
+To create VS Code Live Share sessions, you need to log in using either a GitHub or a Microsoft account:
+* configure Live Share: click sign-in
+* with GitHub: select sign-in from GitHub, your browser will open a new tab
+* click approve in the GitHub page (when you get confirmation, do not close the tab yet)
+* if nothing happens in VS Code, go back to the GitHub page and click "Having trouble? Click here for user code directions" to get the token, and copy-paste it in VS Code
+* you should now be logged in (icon with your name in the bottom-left corner of the VS Code interface)
+
+To run python scripts with pypresso:
+* install the "Python" extension
+* click the gear at the bottom left and choose Settings
+* search for "Default Interpreter Path"
+* update the field with the absolute path to the pypresso executable in the build directory
