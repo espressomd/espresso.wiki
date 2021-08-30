@@ -60,6 +60,24 @@ pip3 install --user 'cmake==3.17'
 
 If you need ccmake (the curses interface to CMake), you will need to compile CMake from sources.
 
+== CMake 3.20.2 cannot fetch external projects ==
+
+When running CMake twice in the same build folder with external projects enabled (e.g. Stokesian Dynamics or waLBerla), CMake can fail the second time with the following message:
+
+```
+cmake -DWITH_CUDA=OFF -DWITH_WALBERLA=ON ..
+[ 11%] Performing update step for 'stokesian_dynamics-populate'
+fatal: reference is not a tree: 862a7537a366f0c32f0c25e46bd107bea590faea
+CMake Error at /ssd/espresso/build/_deps/stokesian_dynamics-subbuild/stokesian_dynamics-populate-prefix/tmp/stokesian_dynamics-populate-gitupdate.cmake:175 (execute_process):
+  execute_process failed command indexes:
+
+    1: "Child return code: 128"
+
+-- Configuring incomplete, errors occurred!
+```
+
+This is a regression in CMake 3.20.2 that was patched in 3.20.3 ([https://gitlab.kitware.com/cmake/cmake/-/issues/22166 ticket cmake/cmake#22166]).
+
 == Tutorial constant-pH fails with pint ==
 
 Ubuntu 18.04 ships pint 0.8 which has several known bugs. You can install a more recent version of pint with:
