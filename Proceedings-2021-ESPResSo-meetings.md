@@ -1,5 +1,26 @@
 # Proceedings of the 2021 ESPResSo meetings
 
+## 2021-08-31
+
+### Summer school
+* tutoring
+   * 5 tutors are needed
+   * 20 online participants (3 online groups of 7)
+   * 15 onsite participants (1 group)
+   * tutorials: LJ, raspberry electrophoresis, active matter, reactions, lbmpy
+* Zoom or VS Code for tutorials
+   * VS Code installation can be tricky
+   * try running the tutorials in VS Code or PyCharm (for autocompletion) with remote control in Zoom (@Carl)
+
+### Progress updates
+* waLBerla: thermalized LB works on CPU, pressure tensor still missing, currently working on boundary conditions and GPU support
+* electrokinetics: currently works on CPU without reactions and boundary conditions
+* Lees-Edwards: works for particles in the N-squared system, the LB part is currently being implemented in waLBerla
+
+### Coding day
+* doodle poll
+* the LB boundary per node ticket (#4252) can be shared among multiple people
+
 ## 2021-08-10
 
 ### Coding day tasks
