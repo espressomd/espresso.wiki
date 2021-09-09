@@ -1,4 +1,4 @@
-The ESPResSo documentation is generated during nightly builds and deployed to [https://espressomd.github.io/]. The following sections will guide you through the different types of documentation available in ESPResSo and how to edit them.
+The ESPResSo documentation is generated during nightly builds and deployed to [https://espressomd.github.io]. The following sections will guide you through the different types of documentation available in ESPResSo and how to edit them.
 
 __TOC__
 
@@ -101,3 +101,19 @@ You can access the full list on the Doxygen [https://www.doxygen.nl/manual/comma
 The developer's guide is stored in the GitHub wiki. It contains the coding style guide, explains ESPResSo design decisions, gives instructions for new contributors, and provides a release checklist.
 
 The wiki also provides a list of upcoming ESPResSo releases and the archives of the core developer meetings.
+
+= GitHub Pages =
+
+The [https://espressomd.github.io] website is managed by the [https://github.com/espressomd/espressomd.github.io espressomd/espressomd.github.io] repository. The pages are written in Markdown and converted to HTML via pandoc using a Jekyll theme. There is a GitHub Action running daily to check if the python branch has changed, in which case the HTML files are regenerated. To generate the website locally, follow the instructions in the [https://github.com/espressomd/espresso/blob/python/.github/actions/deploy_docs/action.yml deploy_docs] action.
+
+To modify the website, open a pull request against the landing_page branch.
+
+To add a static page:
+
+# create a new Markdown page (see [https://github.com/espressomd/espressomd.github.io/commit/b842f0478d9176ffc5a8fdcdf447217ab1fa83c0 espressomd/espressomd.github.io@<tt>b842f04</tt>])
+
+To add a dynamic page that extracts information from the python branch or from the CI pipeline artifacts:
+
+# write the information to extract in the main repository with invisible delimiters (see [https://github.com/espressomd/espresso/commit/c4445ed4b62506f8fe4bffa083f48bc930d3b384 espressomd/espresso@<tt>c4445ed</tt>])
+# create a Markdown template and a Python script to extract the information using the delimiters (see [https://github.com/espressomd/espressomd.github.io/commit/b373f878a82892b8cba39b6f505b03d04801fe12 espressomd/espressomd.github.io@<tt>b373f87</tt>])
+# add a new command to call that Python script in the daily action (see [https://github.com/espressomd/espresso/commit/08ff6bcb017a75c6a8ee4639774cce971bb91667 espressomd/espresso@<tt>08ff6bc</tt>])
