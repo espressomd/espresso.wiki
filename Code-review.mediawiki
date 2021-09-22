@@ -47,6 +47,17 @@ When adding a new feature to ESPResSo, the corresponding code must be fully cove
 
 This is the merge bot. Its status indicates what is missing for the PR to be merged.
 
+== PR status ==
+
+There are additional indicators:
+
+* "This branch is out-of-date with the base branch"
+** This message provides a button to merge the python branch into the PR. ''Please ignore this message!'' The merge bot already takes care of merging the python branch into the PR, once it has been approved by the core team. Merging the python branch manually doesn't help and will make it more difficult for you to carry out rebase operations.
+* "This branch has conflicts that must be resolved"
+** This message provides a button to resolve merge conflicts. The button is deactivated if the merge conflict contains deleted files.
+* "This pull request is still a work in progress"
+** This message appears on [https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests Draft PRs]. Once the PR is marked as Ready for Review, the message disappears. This functionality replaces the old WIP bot.
+
 = Human code review =
 
 Once the automated checks have passed, members of the ESPResSo team will start reviewing the code.
