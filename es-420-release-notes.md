@@ -8,9 +8,7 @@ This is a feature release, i.e., new functionality is added to ESPResSo.
 Changed requirements
 --------------------
 
-* LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
-
-* The minimal versions of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, and Python packages based on versions available in Ubuntu 20.04.
+* The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
 
 * CUDA 11 support was added (#3870)
 
@@ -19,6 +17,10 @@ Changed requirements
 * AMD GPU support via ROCm (HCC and HIP-Clang compilers) was removed (#3966)
 
 * library `libcuda` is no longer a dependency in CUDA builds (#4095)
+
+* Installation instructions for ESPResSo on Microsoft Windows via WSL are now available (#4348)
+
+* LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
 Added functionality and documentation
 -------------------------------------
@@ -63,11 +65,13 @@ Added functionality and documentation
 
 * The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
 
-* Tutorials 01, 02, 04 and 05 have been improved (#3408, #3881, #3914, #3893)
+* Tutorials 01 Lennard-Jones, 02 electrostatics, 04 lattice-Boltzmann and 05 raspberry electrophoresis have been improved (#3408, #3881, #3914, #3893, #4302)
+
+* Tutorial 04 lattice-Boltzmann was split into three tutorials: polymer diffusion, Brownian motion and Poiseuille flow (#4052, #4329)
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
-* Tutorials have been re-organized by difficulty level (#3993)
+* Tutorials have been renamed and organized by difficulty level (#3993)
 
 * A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
 
@@ -126,6 +130,8 @@ Interface changes
 * Electrostatic and magnetostatic methods that support tuning now have a `timings` argument to control the number of integration loops to run during tuning (#4276)
 
 * The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
+
+* The Drude helpers (global variables and free functions) have been gathered into a checkpointable class `DrudeHelpers`, which now relies on particle handles instead of particle ids (#4353)
 
 * The argument `temperature` from reaction ensemble methods was renamed to `kT` for clarity (#4305)
 
