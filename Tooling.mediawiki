@@ -67,6 +67,23 @@ This shell command adds <tt>~/.local/bin:</tt> in front of the <tt>$PATH</tt> va
 If the variable was an empty string, it will set it to <tt>~/.local/bin</tt>. The
 colon symbol acts as a separator between paths.
 
+= Linter and code formatter =
+
+The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.llvm.org/docs/ClangFormat.html ClangFormat] and [https://cmake-format.readthedocs.io/en/latest/ cmake-format] for code formatting and [https://pypi.org/project/pylint/ pylint] for [https://en.wikipedia.org/wiki/Lint_(software) linting]. Their execution is managed by [https://pre-commit.com/ pre-commit]. We recommend that contributors install the necessary dependencies and run the linter and formatters before opening a PR. The Python dependencies are listed at the end of [https://github.com/espressomd/espresso/blob/python/requirements.txt <tt>requirements.txt</tt>]. Here are a few commands to get you started with pre-commit:
+
+```sh
+# help page
+pre-commit run --help
+# run on all files modified since the last commit in upstream
+pre-commit run --files $(git diff --name-only upstream/python)
+# run on all files
+pre-commit run --all-files
+# run on all files, except pylint and autopep8
+SKIP=pylint,autopep8 pre-commit run --all-files
+```
+
+To avoid typing pre-commit commands every time, the tool can be configured with git hooks to automate the linting and formatting actions during certain git events, such as commits. This behavior can be temporarily disabled with <tt>SKIP=pylint,autopep8 git commit -m "message"</tt>. Please refer to the [https://pre-commit.com/#usage pre-commit manual] for how to set up git hooks in your ESPResSo fork.
+
 = Git =
 
 == Profile setup ==
