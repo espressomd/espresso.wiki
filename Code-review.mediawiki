@@ -7,6 +7,16 @@ __TOC__
 Automated checks start when a PR is opened. The same checks will be triggered
 for every push to the branch associated to the PR.
 
+== Linting and formatting ==
+
+The project uses various tools to automatically format the code and detect bugs.
+We recommend that contributors install and use these tools to avoid unnecessary
+delays in the treatment of a PR. Installation instructions are provided in
+[[Tooling#Linter_and_code_formatter|Tooling: Linter and code formatter]].
+The Python formatting tool can be zealous at times (e.g. when splitting a
+list of lists over numerous lines, one item at a time), so do not hesitate to
+manually tweak the result to make it more readable.
+
 == GitLab-CI ==
 
 The PR is pulled to a GitLab mirror and tested with GitLab-CI. There are three main stages:
@@ -18,7 +28,7 @@ The PR is pulled to a GitLab mirror and tested with GitLab-CI. There are three m
 If the first stage fails, the subsequent stages are skipped and a message is posted to the PR by a bot.
 This post informs the contributor that the code doesn't conform to our specifications and provides
 suggestions on how to improve the code. It is common for new contributors to struggle with the bot,
-usually because they forgot to run <tt>pre-commit</tt> or didn't install the code style tools.
+usually because they forgot to run <tt>pre-commit run --all-files</tt> or didn't install the code style tools.
 
 == GitHub Actions ==
 
