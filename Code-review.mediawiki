@@ -92,3 +92,27 @@ Python and Cython:
 * no wildcard imports, e.g. <tt>from espressomd.lb import *</tt>
 * avoid importing without a namespace, e.g. <tt>from espressomd import lb</tt> (prefer <tt>import espressomd.lb</tt>)
 * no use of <tt>eval()</tt>
+
+= Running CI tests locally =
+
+Ideally, every commit should be self-contained and pass the complete test suite. This makes it easier (and safer) to cherry-pick or revert a commit at a later point in time.
+
+Assuming that you have installed all dependencies, you can run the CI checks with the following commands:
+
+```sh
+# run formatter and linter
+pre-commit run --all-files
+# build the documentation
+make sphinx
+make tutorials
+# check the documentation
+../maintainer/CI/dox_warnings.sh
+../maintainer/CI/doc_warnings.sh
+../maintainer/CI/jupyter_warnings.py
+# run the complete test suite
+make -j$(nproc) check_unit_tests && make check_python && make check_tutorials && make check_benchmarks && make check_samples
+```
+
+You do not need to run all these tests for every commit, because your changes might only change the outcome of one of the tests. For changes in the Sphinx documentation, it is sufficient to run the <tt>doc_warnings.sh</tt> check. For small changes to the core or python code, it is usually sufficient to run <tt>make -j$(nproc) check_unit_tests</tt> and <tt>make check_python_skip_long</tt>, which skips the statistical python tests. To run tests with all CPU cores, update the build directory with <tt>cmake . -DCTESTS_ARGS="-j$(nproc)"</tt>.
+
+If you need to reproduce the exact build environment used in GitLab-CI, you can download our Docker images and run the tests in a container using the instructions in [[Tooling#docker|Tooling: Docker]].
