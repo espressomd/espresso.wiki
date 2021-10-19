@@ -162,10 +162,15 @@ For more details, please refer to [https://docs.github.com/en/github/collaborati
 
 = Docker =
 
-You can reproduce the build environment used in our CI pipeline using Docker. The Docker
-images are available on GitHub and DockerHub. The image SHAs and environment variables are
-found in  [https://github.com/espressomd/espresso/blob/python/.gitlab-ci.yml <tt>.gitlab-ci.yml</tt>].
+You can reproduce the build environment used in our CI pipeline using Docker. The Docker images are
+available on GitHub and DockerHub (under [https://hub.docker.com/u/espressomd <tt>espressomd</tt>]).
+They can also be built locally: the Docker image tag contains the commit SHA and name of the
+corresponding Dockerfile in [https://github.com/espressomd/docker <tt>espressomd/docker</tt>].
+
+The exact ESPResSo build and test sequence can be found in
+[https://github.com/espressomd/espresso/blob/python/.gitlab-ci.yml <tt>.gitlab-ci.yml</tt>].
 Here is how to pull an image locally and run the <tt>maxset</tt> CI job on Ubuntu 20.04:
+
 ```bash
 docker run --user espresso docker.pkg.github.com/espressomd/docker/ubuntu-20.04:1c6cfb03f7cedf008cf0d288fe460303627fc217 bash
 git clone --depth=1 --recursive -b python https://github.com/espressomd/espresso.git
@@ -175,6 +180,8 @@ export CC=gcc-9 CXX=g++-9 with_cuda=false myconfig=maxset with_coverage=false
 export with_scafacos=true with_stokesian_dynamics=true
 bash maintainer/CI/build_cmake.sh
 ```
+
+Please note the Docker image tag is subject to change! We update these Dockerfiles every 4 months on average.
 
 = IDE =
 
