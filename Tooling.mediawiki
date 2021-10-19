@@ -69,7 +69,15 @@ colon symbol acts as a separator between paths.
 
 = Linter and code formatter =
 
-The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.llvm.org/docs/ClangFormat.html ClangFormat] and [https://cmake-format.readthedocs.io/en/latest/ cmake-format] for code formatting and [https://pypi.org/project/pylint/ pylint] for [https://en.wikipedia.org/wiki/Lint_(software) linting]. Their execution is managed by [https://pre-commit.com/ pre-commit]. We recommend that contributors install the necessary dependencies and run the linter and formatters before opening a PR. The Python dependencies are listed at the end of [https://github.com/espressomd/espresso/blob/python/requirements.txt <tt>requirements.txt</tt>]. Here are a few commands to get you started with pre-commit:
+The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.llvm.org/docs/ClangFormat.html ClangFormat] and [https://cmake-format.readthedocs.io/en/latest/ cmake-format] for code formatting and [https://pypi.org/project/pylint/ pylint] for [https://en.wikipedia.org/wiki/Lint_(software) linting]. Their execution is managed by [https://pre-commit.com/ pre-commit].
+
+We recommend that contributors install the necessary dependencies and run the linter and formatters before opening a PR. The Python dependencies are listed at the end of [https://github.com/espressomd/espresso/blob/python/requirements.txt <tt>requirements.txt</tt>] and can be installed locally using the syntax shown below, where <tt>X.Y.Z</tt> are the respective package versions, which are updated every 2 years and are based on the versions available in the Ubuntu LTS. The quotes are mandatory for packages with the greater-than symbol to avoid redirection to a file.
+
+```sh
+pip3 install --user 'autopep8==X.Y.Z' 'pycodestyle==X.Y.Z' 'pylint>=X.Y.Z' ...
+```
+
+Here are a few commands to get you started with pre-commit:
 
 ```sh
 # help page
