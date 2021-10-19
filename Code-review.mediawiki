@@ -113,6 +113,6 @@ make tutorials
 make -j$(nproc) check_unit_tests && make check_python && make check_tutorials && make check_benchmarks && make check_samples
 ```
 
-You do not need to run all these tests for every commit, because your changes might only change the outcome of one of the tests. For changes in the Sphinx documentation, it is sufficient to run the <tt>doc_warnings.sh</tt> check. For small changes to the core or python code, it is usually sufficient to run <tt>make -j$(nproc) check_unit_tests</tt> and <tt>make check_python_skip_long</tt>, which skips the statistical python tests. To run tests with all CPU cores, update the build directory with <tt>cmake . -DCTESTS_ARGS="-j$(nproc)"</tt>.
+You do not need to run all these tests for every commit, because your changes might only change the outcome of one of the tests. For changes in the Sphinx documentation, it is sufficient to run the <tt>doc_warnings.sh</tt> check. For small changes to the core or python code, it is usually sufficient to run <tt>make -j$(nproc) check_unit_tests</tt> and <tt>make check_python_skip_long</tt>, which skips slow python tests. To run tests with all CPU cores, update the build directory with <tt>cmake . -DCTEST_ARGS="-j$(nproc)"</tt>.
 
 If you need to reproduce the exact build environment used in GitLab-CI, you can download our Docker images and run the tests in a container using the instructions in [[Tooling#docker|Tooling: Docker]].
