@@ -12,6 +12,14 @@ The scheduled date for the next meeting is November 2. It'll be streamed live on
 
 ## Agenda for next meeting
 
+* LB/EK
+   * what should happen when adding or removing a boundary in the middle of a simulation?
+   * is the outcome similar to that of moving boundaries?
+   * what happens when removing a wall in the non-periodic direction of an aperiodic box?
+* quick summary of the new bonded interactions framework (JN)
+   * bonds are now immutable
+   * bond ids are still exposed
+
 # Proceedings of the Espresso meeting
 - [Proceedings of the 2021 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2021-ESPResSo-meetings)
 - [Proceedings of the 2020 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2020-ESPResSo-meetings)
