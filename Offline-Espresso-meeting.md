@@ -8,7 +8,7 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is October 24. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is November 2. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
