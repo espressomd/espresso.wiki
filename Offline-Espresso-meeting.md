@@ -13,6 +13,7 @@ The scheduled date for the next meeting is November 2. It'll be streamed live on
 ## Agenda for next meeting
 
 * LB/EK
+   * ownership of the blockforest (recurrent merge conflicts with the EK branch)
    * what should happen when adding or removing a boundary in the middle of a simulation?
    * is the outcome similar to that of moving boundaries?
    * what happens when removing a wall in the non-periodic direction of an aperiodic box?
