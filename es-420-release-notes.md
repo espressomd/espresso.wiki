@@ -115,13 +115,15 @@ Interface changes
 
 * Observable parameters are now immutable (#4206, #4211)
 
+* Bonds are now immutable (#4350). Bonds added to the list of bonds can no longer be overwritten by a bond of a different type, as it could lead to undefined behavior when the number of bonded partners was higher in the overwriting bond. Bonds can now be removed from the list of bonds, after they have been removed from particles.
+
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
 
 * Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
 
 * The `System` class no longer has a `global` member (#4276). Global variables are still accessible from other members of the `System` class.
 
-* Cluster analysis class `Cluster` no longer returns `False` when a string passed `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
+* Cluster analysis class `Cluster` no longer returns `False` when a string passed to `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
 
 * Cluster analysis class `ClusterStructure` no longer returns `True` when the corresponding core method doesn't return a value; instead `None` is returned (#4234)
 
@@ -224,6 +226,10 @@ Bug fixes
 
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
+* The `ClusterStructure` feature did not properly handle box periodicity since 4.0.0 and would under rare circumstances calculate a center of mass to be outside a fully periodic simulation, and would incorrectly fold coordinates in aperiodic systems. This is now fixed (#4363).
+
+* The lattice-Boltzmann python interface no longer ignores runtime errors, nor converts them to cryptic system errors (#4355).
+
 * Adding a LB thermostat when any other thermostat was already active would silently fail since 4.0.0. This is now fixed (#4116).
 
 * Setting the NpT or steepest descent integrators with incorrect parameters no longer leaves the system in an undefined state (#4026).
@@ -276,7 +282,13 @@ Bug fixes
 
 * Passing a particle chain-based observable object (`ParticleDistances`, `BondAngles`, `BondDihedrals`, `CosPersistenceAngles`) that doesn't have enough particle ids for the calculation (e.g. only 1 particle id when 2 are needed for the bond distance calculation) to a `Correlator` object no longer causes a memory overflow (#4255).
 
-* Calculating the energy of the system when an IBM object is present no longer terminates ESPResSo, instead a warning is issued (#4286)
+* Calculating the energy of the system when an IBM object is present no longer terminates ESPResSo, instead a warning is issued (#4286).
+
+* The `Sphere` shape no longer returns NaN values in the distance vector for particles located exactly at its center (#4384).
+
+* Runtime errors raised when the maximal bonded interaction range becomes larger than the simulation box are no longer ignored when dihedral bonds are added to the list of interactions (#4383).
+
+* Runtime errors about incorrectly initialized electrostatic and magnetostatic methods are no longer silently ignored at the integration start (#4383).
 
 New tutorials
 -------------
@@ -307,6 +319,10 @@ Under the hood changes
 * Thermostats are now fully object-oriented in the core to reduce code duplication (#3438, #3444, #3461)
 
 * Bonded interactions are now fully object-oriented in the core to facilitate the development of new interactions (#4161)
+
+* Bonded interactions are communicated between MPI processes automatically and transparently by the script interface (#4350)
+
+* The MPI callback code in the core has been simplified and made more homogeneous (#4383)
 
 * The `local_particles` global variable is no longer accessible directly (#3501)
 
