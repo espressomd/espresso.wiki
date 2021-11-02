@@ -1,5 +1,28 @@
 # Proceedings of the 2021 ESPResSo meetings
 
+## 2021-11-02
+
+### Summer school summary
+* 92 registered participants
+* unexpectedly low turnout for online hands-on sessions
+* technical aspects of the school were not 100% ready on Monday (e.g. tutorial workstations)
+
+### New bonded interactions framework
+* bonds are now immutable
+* bond ids are still exposed
+* removed a lot of custom communication code
+* currently, bond information is still stored on a single particle, storing it on all bonded particles would help remove a MPI reduction and would allow parallel force calculation
+
+### LB/EK
+* LB and EK share the lattice structure, this shared ownership needs to be visible from the python side, for example with:
+ ```python
+ lattice = Lattice(agrid=0.5)
+ lb = LBFluidWalberla(lattice=lattice, kT=1, seed=42)
+ ek = AdvectionDiffusion(lattice=lattice)
+ ```
+* adding or removing a boundary in the middle of a simulation is allowed, although it's not momentum-conserving, and the velocity of the fluid node needs to be manually set to e.g. the old slip velocity
+* the code should issue a warning when the box is not fully periodic
+
 ## 2021-08-31
 
 ### Summer school
