@@ -8,18 +8,9 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is November 2. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is November 23. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
-
-* LB/EK
-   * ownership of the blockforest (recurrent merge conflicts with the EK branch)
-   * what should happen when adding or removing a boundary in the middle of a simulation?
-   * is the outcome similar to that of moving boundaries?
-   * what happens when removing a wall in the non-periodic direction of an aperiodic box?
-* quick summary of the new bonded interactions framework (JN)
-   * bonds are now immutable
-   * bond ids are still exposed
 
 # Proceedings of the Espresso meeting
 - [Proceedings of the 2021 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2021-ESPResSo-meetings)
