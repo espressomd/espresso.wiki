@@ -507,6 +507,80 @@ void initialize(Utils::Factory<ObjectHandle> *om) {
 } /* namespace ScriptInterface */
 ```
 
+=== The AutoParameters framework ===
+
+The <tt>AutoParameters</tt> framework provides tools to register members of the wrapped
+core class and expose them to the python script interface. It is possible to configure
+access by passing pointers to the core class setter/getter functions or by passing custom
+lambdas. Values can also be marked as read-only. This is achieved by constructing a list
+of <tt>AutoParameter</tt> objects in the <tt>add_parameters()</tt> function. The code
+sample below illustrates some of the <tt>AutoParameter</tt> constructor overloads (see the
+[https://espressomd.github.io/dox/structScriptInterface_1_1AutoParameter.html full list]).
+
+```c++
+/* file src/core/MyClass.hpp */
+class MyClass {
+private:
+  int m_id;
+  double m_radius;
+  double m_height;
+  double m_phi;
+
+public:
+  int &get_id_as_reference() { return m_id; }
+  void set_radius(double const &radius) { m_radius = radius; }
+  double get_radius() const { return m_radius; }
+  void set_phi(double phi) { m_phi = phi; }
+  double get_phi() const { return m_phi; }
+  double const &get_height_const_ref() const { return m_height; }
+};
+
+/* file src/script_interface/MyClass.hpp */
+#include "core/MyClass.hpp"
+#include "script_interface/auto_parameters/AutoParameters.hpp"
+#include <cmath>
+#include <memory>
+
+namespace ScriptInterface {
+class MyClass : public AutoParameters<MyClass> {
+private:
+  std::shared_ptr<::MyClass> m_obj;
+  constexpr static double deg2rad = M_PI / 180.;
+
+public:
+  MyClass() {
+    add_parameters({
+        // class member 'id' has a getter that returns a reference
+        {
+           "id",
+           m_obj->get_id_as_reference()
+        },
+        // class member 'radius' has a getter and setter
+        {
+           "radius",
+            m_obj,
+            &::MyClass::set_radius,
+            &::MyClass::get_radius
+        },
+        // class member access by lambda (e.g. for unit conversion)
+        {
+           "phi", 
+           [this](Variant const &v) { m_obj->set_phi(get_value<double>(v) * deg2rad); },
+           [this]() { return m_obj->get_phi() / deg2rad; }
+        },
+        // immutable class member
+        {
+           "height",
+           AutoParameter::read_only,
+           [this]() { return m_obj->get_height_const_ref(); }
+        }
+     });
+  }
+};
+} // namespace ScriptInterface
+```
+
+
 == Checkpointing ==
 
 To enable checkpointing, Python classes need to define special methods to serialize
