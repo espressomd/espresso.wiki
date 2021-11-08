@@ -1,0 +1,158 @@
+Once you have installed the compiler toolchain and the python packages outlined in [[Tooling]], you can start with your
+first contribution. This page will guide you through the different folders in the ESPResSo source code and explain
+where to add new features, how to run the tests and how to debug the code.
+
+__TOC__
+
+= Writing code =
+
+== Source code structure ==
+
+The source tree has the following structure:
+
+* [https://github.com/espressomd/espresso/tree/python/src src]: the actual source code
+** [https://github.com/espressomd/espresso/tree/python/src/utils utils]: C++ utility functions
+** [https://github.com/espressomd/espresso/tree/python/src/core core]: C++ source code of the simulation core
+*** [https://github.com/espressomd/espresso/tree/python/src/core/unit_tests unit_tests]: unit tests
+** [https://github.com/espressomd/espresso/tree/python/src/python/espressomd python/espressomd]: espressomd Python module and its submodules
+** [https://github.com/espressomd/espresso/tree/python/src/script_interface script_interface]: C++ source code which links Python classes to functionality in the simulation core
+* [https://github.com/espressomd/espresso/tree/python/doc doc]: documentation
+** [https://github.com/espressomd/espresso/tree/python/doc/sphinx sphinx]: the Sphinx-based documentation (user's guide)
+** [https://github.com/espressomd/espresso/tree/python/doc/doxygen doxygen]: the Doxygen-based documentation (developer's guide)
+** [https://github.com/espressomd/espresso/tree/python/doc/tutorials tutorials]: Jupyter notebooks and pdf files for the introductory tutorials
+* [https://github.com/espressomd/espresso/tree/python/testsuite testsuite]: integration tests
+* [https://github.com/espressomd/espresso/tree/python/samples samples]: Python samples
+* [https://github.com/espressomd/espresso/tree/python/libs libs]: external dependencies
+* [https://github.com/espressomd/espresso/tree/python/maintainer maintainer]: files used by the maintainers
+** [https://github.com/espressomd/espresso/tree/python/maintainer/configs configs]: collection of <tt>myconfig.hpp</tt> files which activate different sets of features for testing
+** [https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks benchmarks]: collection of benchmarking Python scripts
+** [https://github.com/espressomd/espresso/tree/python/maintainer/CI CI]: support files for the continuous integration testing run on GitLab-CI
+
+== Build System ==
+
+The build system of ESPResSo is based on CMake.
+
+The central source files of the build system are the following:
+
+* [https://github.com/espressomd/espresso/tree/python/CMakeLists.txt CMakeLists.txt]
+* contents of the [https://github.com/espressomd/espresso/tree/python/cmake cmake] directory
+* the <tt>CMakeLists.txt</tt> files in the <tt>src/</tt>, <tt>doc/</tt>, and <tt>testsuite/</tt> directories and their sub-directories
+
+The most common reasons for editing these files are:
+
+* adding new source files
+* adding new external dependencies
+
+== Adding new source files ==
+
+To add new files to ESPResSo (like C++ source files or header files) you need to look at the <tt>CMakeLists.txt</tt>
+in the directory where the file is located. Please note that .hpp header files usually do not have to be added to
+<tt>CMakeLists.txt</tt>. When contributing significant changes, please add integration tests as detailed in [[Testing]].
+
+Make sure to follow the instructions in [[Software design]] when developing new features.
+
+= Applying formatting locally =
+
+To apply the formatting enforced in the CI on your local tree, you can run
+```bash
+pre-commit
+```
+
+You will need the python packages <tt>autopep8</tt>, <tt>pylint</tt>, and <tt>pycodestyle</tt> with the versions given in
+[https://github.com/espressomd/espresso/tree/python/requirements.txt <tt>requirements.txt</tt>]. These versions are updated
+every two years to match the versions available in the Ubuntu LTS releases. If you don't have these versions installed,
+you can install them locally with <tt>pip3 install --user 'autopep8==A.B.C' 'pylint==D.E.F' 'pycodestyle==G.H.I'</tt>
+where the uppercase letters need to be replaced with the actual version numbers.
+
+= Testing =
+
+Run the unit tests and the integration tests to make sure you don't accidentally introduce regressions:
+```sh
+make check_unit_tests
+make check_python_skip_long
+```
+
+To run these tests in parallel, you can run once the following command to set the maximal number of cores:
+```sh
+cmake . -DCTEST_ARGS="-j$(nproc)
+```
+
+For more details on how to run different types of tests, see the relevant "Running tests" subsections in [[Testing]].
+
+= Debugging =
+
+The <tt>pypresso</tt> script has options to use common debugging tools with ESPResSo.
+Currently supported are <tt>gdb</tt>, <tt>lldb</tt>, <tt>valgrind</tt>, <tt>cuda-gdb</tt>,
+<tt>cuda-memcheck</tt>. They can be used like
+```sh
+pypresso --TOOL OTHER_ARGS
+```
+
+e.g. to use <tt>gdb</tt> to debug ESPResSo running <tt>my_script.py</tt>, you can issue
+```sh
+pypresso --gdb my_script.py
+```
+
+To pass additional arguments, you can do
+```sh
+pypresso --TOOL=ADDITIONAL_ARGUMENTS OTHER_ARGUMENTS
+```
+
+e.g. to use <tt>gdb</tt> and directly run the program until main, you can use
+```sh
+pypresso --gdb="--exec=start" my_script.py
+```
+
+= Benchmarking =
+
+The folder [https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks maintainer/benchmarks/] contains Python scripts
+for common simulation techniques (P3M algorithm, LJ liquid) and bash scripts to run them for various configurations and commits.
+In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/runner.sh <tt>runner.sh</tt>] you can setup custom
+configuration files and choose the CMake options.
+In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/suite.sh <tt>suite.sh</tt>]
+you need to provide a whitespace-separated list of commits to compare.
+In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
+you may control the simulation setup for each Python script. Run the benchmarks with <tt>bash suite.sh</tt>.
+
+By default, each simulation will run with MPI using 1, 2, 4 and 8 threads. The resulting data will be stored as
+comma-separated values in file <tt>benchmarks_suite.csv</tt> with the following structure:
+
+{|
+!  commit  !!   config    !! script !!                    arguments                     !! cores !!  MPI  !!   mean  !!   ci    !! nsteps !! duration !! label
+|-
+| 42866e9e || minimal.hpp ||  lj.py || --particles_per_core=1000 --volume_fraction=0.50 ||   2   ||  True || 5.77e-4 || 1.04e-6 ||   5000 ||     57.7 ||
+|-
+| 42866e9e || minimal.hpp || p3m.py || --particles_per_core=1000 --prefactor=4          ||   2   ||  True || 1.23e-2 || 4.81e-5 ||    500 ||    122.7 ||
+|-
+| 42866e9e || default.hpp ||  lj.py || --particles_per_core=1000 --volume_fraction=0.50 ||   2   ||  True || 5.82e-4 || 3.11e-6 ||   5000 ||     58.2 ||
+|-
+| 42866e9e || default.hpp || p3m.py || --particles_per_core=1000 --prefactor=4          ||   2   ||  True || 1.21e-2 || 2.08e-5 ||    500 ||    120.6 ||
+|-
+| d810014d || minimal.hpp ||  lj.py || --particles_per_core=1000 --volume_fraction=0.50 ||   2   ||  True || 3.67e-4 || 2.37e-7 ||   5000 ||     36.7 ||
+|-
+| d810014d || minimal.hpp || p3m.py || --particles_per_core=1000 --prefactor=4          ||   2   ||  True || 1.02e-2 || 1.15e-5 ||    500 ||    102.1 ||
+|-
+| d810014d || default.hpp ||  lj.py || --particles_per_core=1000 --volume_fraction=0.50 ||   2   ||  True || 6.30e-4 || 7.67e-6 ||   5000 ||     63.0 ||
+|-
+| d810014d || default.hpp || p3m.py || --particles_per_core=1000 --prefactor=4          ||   2   ||  True || 1.19e-2 || 3.19e-5 ||    500 ||    119.2 ||
+|-
+| 0ec5b89c || maxset.hpp  ||  mc.py || --particles_per_core=500                         ||   1   || False || 2.43e-4 || 2.69e-6 ||   1000 ||     48.6 || MC
+|-
+| 0ec5b89c || maxset.hpp  ||  mc.py || --particles_per_core=500                         ||   1   || False || 7.53e-5 || 5.70e-6 ||    100 ||     15.1 || MD
+|}
+
+where <tt>mean</tt> is the average time for 30 integration loops of <tt>nsteps</tt> integration steps per loop,
+<tt>ci</tt> is the 95% confidence interval of the mean, <tt>duration</tt> is the total running time, <tt>label</tt>
+is an identifier for benchmarks that generate multiple rows. This data can be processed in a spreadsheet software
+to determine speed-up and slow-downs of commits compared to a reference commit.
+
+When running a benchmark on ICP machines, the machine must be put on drain for the duration of the
+benchmarks to prevent interference from distributed jobs allocated by the HTCondor scheduling framework.
+This is best achieved by running the following bash script:
+
+```bash
+condor_drain $HOSTNAME
+sleep 30 # delay: the drain request takes time
+bash suite.sh
+condor_drain -c $HOSTNAME
+```
