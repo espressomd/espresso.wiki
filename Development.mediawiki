@@ -107,12 +107,20 @@ pypresso --gdb="--exec=start" my_script.py
 
 The folder [https://github.com/espressomd/espresso/tree/python/maintainer/benchmarks maintainer/benchmarks/] contains Python scripts
 for common simulation techniques (P3M algorithm, LJ liquid) and bash scripts to run them for various configurations and commits.
-In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/runner.sh <tt>runner.sh</tt>] you can setup custom
-configuration files and choose the CMake options.
-In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/suite.sh <tt>suite.sh</tt>]
-you need to provide a whitespace-separated list of commits to compare.
-In [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
-you may control the simulation setup for each Python script. Run the benchmarks with <tt>bash suite.sh</tt>.
+
+== Running individual benchmarks ==
+
+All benchmarks rely on the <tt>argparse</tt> module to tweak their simulation parameters.
+Use <tt>pypresso --help lj.py</tt> to show the list of command line options. Several
+benchmarks provide a <tt>--visualizer</tt> option to visualize the simulation box.
+
+== Running a full benchmark suite ==
+
+Procedure:
+* provide custom CMake options and paths to myconfig files in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/runner.sh <tt>runner.sh</tt>]
+* provide a whitespace-separated list of commits to compare in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/suite.sh <tt>suite.sh</tt>]
+* customize the benchmark simulation parameters by editing the <tt>python_benchmark()</tt> calls in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
+* run the benchmarks with <tt>bash suite.sh</tt>
 
 By default, each simulation will run with MPI using 1, 2, 4 and 8 threads. The resulting data will be stored as
 comma-separated values in file <tt>benchmarks_suite.csv</tt> with the following structure:
@@ -147,12 +155,12 @@ is an identifier for benchmarks that generate multiple rows. This data can be pr
 to determine speed-up and slow-downs of commits compared to a reference commit.
 
 When running a benchmark on ICP machines, the machine must be put on drain for the duration of the
-benchmarks to prevent interference from distributed jobs allocated by the HTCondor scheduling framework.
+benchmarks to prevent interference from distributed jobs allocated by the HTCondor scheduler.
 This is best achieved by running the following bash script:
 
 ```bash
-condor_drain $HOSTNAME
+condor_drain ${HOSTNAME}
 sleep 30 # delay: the drain request takes time
 bash suite.sh
-condor_drain -c $HOSTNAME
+condor_drain -c ${HOSTNAME}
 ```
