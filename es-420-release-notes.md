@@ -41,7 +41,7 @@ Added functionality and documentation
 
 * H5MD output files now support a unit system (#3751)
 
-* MDAnalysis integration now provides bond information (#3801)
+* MDAnalysis integration now provides bond information (#3801) and checks if the MDAnalysis package version is supported (#4386)
 
 * ScaFaCoS integration now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
 
@@ -73,7 +73,15 @@ Added functionality and documentation
 
 * Tutorials have been renamed and organized by difficulty level (#3993)
 
+* The OpenGL visualizer now offers control over the radius of LB velocity arrows,
+  documents all LB-related keyword arguments, and fixed a division-by-zero that
+  triggered a runtime warning for fluid inside boundaries (#4376)
+
 * A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
+
+* The user guide now includes a button on python code samples to hide terminal output
+  and Python prompt symbols (>>> and ...), so as to facilitate copy-pasting examples
+  directly in the terminal and in user scripts (#4386).
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
 
@@ -201,6 +209,14 @@ Changed and removed functionality
 * It is no longer possible to checkpoint an `Electrokinetics` instance, and its
   parameters are now immutable (#4327).
 
+* Th LBBoundaries slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
+
+* The `WidomInsertion.measure_excess_chemical_potential()` method was replaced by
+  `WidomInsertion.calculate_particle_insertion_potential_energy()`, which returns the
+  instantaneous value of the excess chemical potential instead of the accumulated mean and
+  standard error (#4374). The mean value and standard error of the excess chemical potential
+  must be now be calculated in `WidomInsertion.calculate_excess_chemical_potential()`.
+
 Improved testing
 ----------------
 
@@ -215,6 +231,9 @@ Improved testing
 Performance enhancements
 ------------------------
 
+* The `ReactionAlgorithm::do_reaction()` function used by reaction methods now caches the potential
+  energy of the system and only updates if after a successful reaction trial move (#4374).
+
 Bug fixes
 ---------
 
@@ -227,8 +246,6 @@ Bug fixes
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
 * The `ClusterStructure` feature did not properly handle box periodicity since 4.0.0 and would under rare circumstances calculate a center of mass to be outside a fully periodic simulation, and would incorrectly fold coordinates in aperiodic systems. This is now fixed (#4363).
-
-* The lattice-Boltzmann python interface no longer ignores runtime errors, nor converts them to cryptic system errors (#4355).
 
 * Adding a LB thermostat when any other thermostat was already active would silently fail since 4.0.0. This is now fixed (#4116).
 
@@ -245,6 +262,10 @@ Bug fixes
 * Accessing the flux property of EK species no longer throws an error (#4106)
 
 * The LB grid in the GPU implementation is now automatically resized when the simulation box size changes (#4191)
+
+* The lattice-Boltzmann python interface no longer ignores runtime errors, nor converts them to cryptic system errors (#4355).
+
+* The script interface no longer silently ignores runtime errors when converting python objects to C++ data types (#4387).
 
 * The `ELC` and `DLC` actors now throw an error when a particle enters the gap region (#4051)
 
@@ -272,7 +293,9 @@ Bug fixes
 
 * It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
-* Constant parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
+* Immutable parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields
+  `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when
+  an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
 
 * The `CylindricalLBFluxDensityProfileAtParticlePositions` observable now measures the correct quantity (#4152)
 
@@ -320,7 +343,7 @@ Under the hood changes
 
 * Bonded interactions are now fully object-oriented in the core to facilitate the development of new interactions (#4161)
 
-* Bonded interactions are communicated between MPI processes automatically and transparently by the script interface (#4350)
+* Bonded interactions are now communicated between MPI processes automatically and transparently by the script interface (#4350)
 
 * The MPI callback code in the core has been simplified and made more homogeneous (#4383)
 
