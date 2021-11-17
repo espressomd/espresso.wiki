@@ -114,16 +114,43 @@ All benchmarks rely on the <tt>argparse</tt> module to tweak their simulation pa
 Use <tt>pypresso --help lj.py</tt> to show the list of command line options. Several
 benchmarks provide a <tt>--visualizer</tt> option to visualize the simulation box.
 
-== Running a full benchmark suite ==
+== Running a benchmark suite ==
+
+The benchmark suite is based on the CTest framework. By default, each simulation will run with
+MPI using 1, 2, 4, 8 and 16 threads. The timing statistics will be stored as comma-separated values.
+
+=== For a single configuration ===
 
 Procedure:
-* provide custom CMake options and paths to myconfig files in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/runner.sh <tt>runner.sh</tt>]
+* customize the benchmark simulation parameters by editing the <tt>python_benchmark()</tt> calls in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
+* enable benchmarks with <tt>cmake . -DWITH_BENCHMARKS=ON -DTEST_TIMEOUT=3600 -DCMAKE_BUILD_TYPE=Release</tt>
+* remove slow features from the <tt>myconfig.hpp</tt> files, such as <tt>ADDITIONAL_CHECKS</tt>
+* run <tt>make benchmark</tt>
+
+The data is appended to a file <tt>benchmarks.csv.part</tt>.
+
+To automatize that task for multiple myconfig files and/or multiple commits, see the next section.
+
+=== For multiple configurations ===
+
+The benchmarks can be executed in a loop over multiple commits and myconfig files.
+The loop is designed to halt and run a cleanup action at the first error using <tt>set -e</tt>.
+
+Procedure:
+* provide custom CMake options and paths to myconfig files in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/runner.sh <tt>runner.sh</tt>], in particular the test timeout must be large enough for your slowest benchmark
 * provide a whitespace-separated list of commits to compare in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/suite.sh <tt>suite.sh</tt>]
 * customize the benchmark simulation parameters by editing the <tt>python_benchmark()</tt> calls in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
-* run the benchmarks with <tt>bash suite.sh</tt>
+* run <tt>bash suite.sh</tt>
 
-By default, each simulation will run with MPI using 1, 2, 4 and 8 threads. The resulting data will be stored as
-comma-separated values in file <tt>benchmarks_suite.csv</tt> with the following structure:
+The data is appended to a file <tt>benchmarks.csv.part</tt>. After each myconfig has completed
+the benchmarks, the content of <tt>benchmarks.csv.part</tt> is appended to <tt>benchmarks.csv</tt>,
+which is itself appended to <tt>benchmarks_suite.csv</tt> after each commit has completed the benchmarks.
+These intermediate files are automatically cleaned up. The benchmarking is carried out in a custom folder
+<tt>build-benchmarks</tt>.
+
+=== Data format ===
+
+The timing statistics are written to a CSV file with the following structure:
 
 {|
 !  commit  !!   config    !! script !!                    arguments                     !! cores !!  MPI  !!   mean  !!   ci    !! nsteps !! duration !! label
