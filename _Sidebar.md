@@ -1,7 +1,7 @@
 * [[Installation FAQ]]
 * Developer's guide
    * [[Tooling]]
-   * [Development](Development)
+   * [[Development]]
    * [[Documentation]]
    * [[Testing]]
    * [[Software design]]
@@ -9,7 +9,7 @@
    * [[Code review]]
    * [[Filing bug reports]]
    * [Release checklist](release-checklist)
-* [Offline Espresso meeting](Offline-Espresso-meeting)
+* [Offline ESPResSo meeting](Offline-Espresso-meeting)
 * Planned releases
    <!--
    * [4.0.1 release notes](es-401-release-notes)
@@ -21,3 +21,4 @@
    * [4.1.4 release notes](es-414-release-notes)
    -->
    * [4.2.0 release notes](es-420-release-notes)
+   * [4.3.0 release notes](es-430-release-notes)
