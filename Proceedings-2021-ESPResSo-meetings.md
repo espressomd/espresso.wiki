@@ -1,5 +1,23 @@
 # Proceedings of the 2021 ESPResSo meetings
 
+## 2021-11-23
+
+### Bonds storage
+
+* bonds are currently stored on single particles
+   * requires a reduction of ghost forces
+   * increases the complexity of checkpointing
+* by storing bonds on all particles, there is no longer a need for reduction, and the forces could be calculated in parallel
+* deleting particles is dangerous:
+   * risk of dangling pointers if the bonds the particle is involved in are not deleted first
+   * reaction methods work around that by changing the particle type
+* proposed new interface: `system.bonds[harmonic].insert([p0, p1])`
+
+### Lattice-Boltzmann
+
+* ESPResSo relies on the collide-stream (push) scheme, other LB software use the stream-collide (pull) scheme
+* both schemes should give the same results, but the scheme interacts with particle coupling and Lees-Edwards
+
 ## 2021-11-02
 
 ### Summer school summary
