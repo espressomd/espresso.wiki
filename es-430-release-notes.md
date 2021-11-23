@@ -15,8 +15,8 @@ dynamics engine with relative ease.
 Changed requirements
 --------------------
 
-* The waLBerla package is now a dependency of ESPResSo for all LB and EK methods (#2701);
-  waLBerla requires a C++17-capable compiler.
+* The waLBerla package is now a dependency of ESPResSo for all LB and EK methods (#2701).
+* The waLBerla dependency requires a C++17-capable compiler (#2701).
 
 Added functionality and documentation
 -------------------------------------
@@ -29,9 +29,9 @@ Feature configuration at compile time
 Interface changes
 -----------------
 
-* The original LB classes `LBFluid` and `LBFluidGPU` were removed (#2701). Use `LBFluidWalberla` and `LBFluidWalberlaGPU` instead. Their arguments have also changed, e.g. `dens` became `density` and `visc` became `viscosity`. The `pressure_tensor_neq` property was removed.
+* The original LB classes `LBFluid` and `LBFluidGPU` were removed in favor of `LBFluidWalberla` and `LBFluidWalberlaGPU` (#2701). Their arguments have also changed, e.g. `dens` became `density` and `visc` became `viscosity`. The `pressure_tensor_neq` property was removed.
 
-* The original EK class `Electrokinetics` was removed (#2701). Use `EKRoutines` instead.
+* The original EK class `Electrokinetics` was removed in favor of `EKRoutines` (#2701).
 
 * LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
 
