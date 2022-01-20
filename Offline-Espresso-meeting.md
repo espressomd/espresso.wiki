@@ -8,11 +8,12 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is January 18. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is February 8. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
 
 # Proceedings of the Espresso meeting
+- [Proceedings of the 2022 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2022-ESPResSo-meetings)
 - [Proceedings of the 2021 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2021-ESPResSo-meetings)
 - [Proceedings of the 2020 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2020-ESPResSo-meetings)
 - [Proceedings of the 2019 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2019-ESPResSo-meetings)
