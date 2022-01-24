@@ -145,6 +145,8 @@ Interface changes
 
 * The argument `temperature` from reaction ensemble methods was renamed to `kT` for clarity (#4305)
 
+* The []-operator on `system.part` was removed (#4402). Use `system.part.by_id(1)` to fetch a specific particle, `system.part.by_id([1, 3])` to fetch a group of particles, or `system.part.all()` to fetch all particles. This change was necessary to resolve the ambiguity of particle slices containing non-contiguous particle ids.
+
 Changed and removed functionality
 ---------------------------------
 
@@ -220,7 +222,7 @@ Changed and removed functionality
 Improved testing
 ----------------
 
-* The C++ core of ESPResSo is now 95% covered by unit tests and integration tests.
+* The C++ core of ESPResSo is now 97% covered by unit tests and integration tests (#4426).
 
 * The structure factor code is now tested against simple lattices (#4205)
 
@@ -232,7 +234,7 @@ Performance enhancements
 ------------------------
 
 * The `ReactionAlgorithm::do_reaction()` function used by reaction methods now caches the potential
-  energy of the system and only updates if after a successful reaction trial move (#4374).
+  energy of the system and only updates it after a successful reaction trial move (#4374).
 
 Bug fixes
 ---------
@@ -240,8 +242,8 @@ Bug fixes
 * The `transform_vector_cartesian_to_cylinder()` now calculates the correct phi angle (#4094). The bug was present since ESPResSo 4.0.0 and affected observables `CylindricalVelocityProfile`, `CylindricalFluxDensityProfile`, `CylindricalLBVelocityProfile`, `CylindricalLBVelocityProfileAtParticlePositions`, `CylindricalLBFluxDensityProfileAtParticlePositions`.
 
 * Several memory leaks were fixed in the `TabulatedBond` interactions (#3961),
-  electrostatics and magnetostatics tuning functions (#4069), and LB
-  feature (#4108)
+  electrostatics and magnetostatics tuning functions (#4069), lattice-Boltzmann
+  code (#4108) and Barnes-Hut code (#4404)
 
 * The `system.actors.clear()` method was broken and would only remove half of the actors since 4.0.0. This is now fixed (#4037).
 
@@ -312,6 +314,10 @@ Bug fixes
 * Runtime errors raised when the maximal bonded interaction range becomes larger than the simulation box are no longer ignored when dihedral bonds are added to the list of interactions (#4383).
 
 * Runtime errors about incorrectly initialized electrostatic and magnetostatic methods are no longer silently ignored at the integration start (#4383).
+
+* Runtime errors about incorrectly initialized GPU dipolar direct sum and Barnes-Hut are no longer silently ignored when the actors are instantiated (#4404)
+
+* Compiler warnings from Clang 13.0.0 and GCC 12.0.0 were addressed (#4426)
 
 New tutorials
 -------------
