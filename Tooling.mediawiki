@@ -22,17 +22,18 @@ cmake -DWITH_CCACHE=ON .
 ```
 in the build directory. This requires the ccache binary to be available.
 
-<br>
-The build system integrates well with Clang tools:
+== Static analysis ==
 
-[https://clang.llvm.org/extra/clang-tidy/ clang-tidy]:
+The build system integrates well with static analysis tools:
+
+[https://sourceforge.net/projects/cppcheck/ Cppcheck]:
 ```sh
-cmake .. -DWITH_CLANG_TIDY=ON
+cmake .. -D WITH_CPPCHECK=ON -D CMAKE_BUILD_TYPE=Debug -D WITH_CUDA=OFF
 ```
 
-[https://include-what-you-use.org/ include-what-you-use]:
+[https://clang.llvm.org/extra/clang-tidy/ Clang-Tidy]:
 ```sh
-cmake .. -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
+cmake .. -DWITH_CLANG_TIDY=ON
 ```
 
 [https://clang-analyzer.llvm.org/scan-build.html scan-build]:
@@ -40,6 +41,11 @@ cmake .. -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--m
 scan-build cmake .. -DCMAKE_BUILD_TYPE=Debug -DWITH_CUDA=OFF -DWITH_PYTHON=OFF
 scan-build -k -o static-analysis/ make -j$(nproc)
 scan-build -k -o static-analysis/ make -j$(nproc) check_unit_tests
+```
+
+[https://include-what-you-use.org/ include-what-you-use]:
+```sh
+cmake .. -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
 ```
 
 = Python packages =
