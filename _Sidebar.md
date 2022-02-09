@@ -9,7 +9,7 @@
    * [[Code review]]
    * [[Filing bug reports]]
    * [Release checklist](release-checklist)
-* [Offline ESPResSo meeting](Offline-Espresso-meeting)
+* [ESPResSo meeting](ESPResSo-meeting)
 * Planned releases
    <!--
    * [4.0.1 release notes](es-401-release-notes)
