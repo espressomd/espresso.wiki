@@ -1,5 +1,30 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-02-08
+
+### Refactoring actors as ScriptInterface classes
+
+* required to remove global variables in the core
+* required to replace Cython files by Python files
+* progress:
+   * reaction ensemble: 90% completed (Pablo, JN)
+   * magnetostatics: 80% completed (JN)
+   * electrostatics: just started (JN)
+   * lattice-Boltzmann: 100% complete in the walberla branch (Rudolf, JN)
+   * electrokinetics: python interface in progress (Alex)
+
+### Coding day progress report
+
+* DomainDecomposition renamed to RegularDecomposition
+* Particle property getters implementation (ready for review)
+   * pre-requisite for octree decomposition (MD load balancing)
+* walberla progress
+   * GPU kernels implemented, macroscopic value accessors still missing
+   * Lees-Edwards prototype mostly complete in the walberla bridge, next steps:
+      * merge the MD part of Lees-Edwards into the python branch
+      * then merge LB part of Lees-Edwards in the walberla branch
+   * electrokinetics: reaction kernels to be implemented
+
 ## 2022-01-18
 
 ### Format of the 2022 school
