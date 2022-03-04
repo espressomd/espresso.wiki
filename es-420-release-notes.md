@@ -24,8 +24,48 @@ Changed requirements
 
 * LaTeX is no longer a requirement for building the Sphinx documentation and running the tutorials (#3256, #3395)
 
-Added functionality and documentation
+Feature configuration at compile time
 -------------------------------------
+
+* GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
+
+* Optional features HDF5, ScaFaCoS and Stokesian Dynamics are now opt-in (#3735, #4112). If they are requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found, CMake will raise an error. In the original build system, CMake would silently ignore these features if the dependencies were not found, causing confusion as to what was exactly compiled.
+
+* Experimental support for fast-math mode was added (#4318). Some features might break depending on the compiler used to build ESPResSo. Please quantify the numerical stability of your simulations before enabling fast-math mode in production.
+
+* The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
+
+* The magnetostatic extension `DLC` now depends on feature `DIPOLES` instead of `DP3M`, since FFTW is not a dependency of `DLC` (#4238)
+
+* The electrostatic extension `ICC` now depends on feature `ELECTROSTATICS` instead of `P3M`, since FFTW is not a dependency of `ICC` (#4238)
+
+* The `MMM1D_MACHINE_PREC` feature was added to enable Chebychev series for MMM1D on CPU without the need to define the (now removed) `BESSEL_MACHINE_PREC` macro (#4311)
+
+Improved documentation
+----------------------
+
+* The Reaction Field electrostatic method is now documented (#4218)
+
+* The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
+
+* Tutorials 01 Lennard-Jones, 02 electrostatics, 04 lattice-Boltzmann and 05 raspberry electrophoresis have been improved (#3408, #3881, #3914, #3893, #4302)
+
+* Tutorial 04 lattice-Boltzmann was split into three tutorials: polymer diffusion, Brownian motion and Poiseuille flow (#4052, #4329)
+
+* Tutorials now use the `exercise2` plugin to hide solutions (#3872)
+
+* Tutorials have been renamed and organized by difficulty level (#3993)
+
+* A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
+
+* The user guide now includes a button on python code samples to hide terminal output
+  and Python prompt symbols (>>> and ...), so as to facilitate copy-pasting examples
+  directly in the terminal and in user scripts (#4386).
+
+* Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and integrated into doxygen blocks (#3304)
+
+Added functionality
+-------------------
 
 * Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
 
@@ -65,49 +105,14 @@ Added functionality and documentation
 
 * Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
 
-* The Reaction Field electrostatic method is now documented (#4218)
-
-* The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
-
-* Tutorials 01 Lennard-Jones, 02 electrostatics, 04 lattice-Boltzmann and 05 raspberry electrophoresis have been improved (#3408, #3881, #3914, #3893, #4302)
-
-* Tutorial 04 lattice-Boltzmann was split into three tutorials: polymer diffusion, Brownian motion and Poiseuille flow (#4052, #4329)
-
-* Tutorials now use the `exercise2` plugin to hide solutions (#3872)
-
-* Tutorials have been renamed and organized by difficulty level (#3993)
-
 * The OpenGL visualizer now offers control over the radius of LB velocity arrows,
   documents all LB-related keyword arguments, and fixed a division-by-zero that
   triggered a runtime warning for fluid inside boundaries (#4376)
 
-* A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
-
-* The user guide now includes a button on python code samples to hide terminal output
-  and Python prompt symbols (>>> and ...), so as to facilitate copy-pasting examples
-  directly in the terminal and in user scripts (#4386).
-
-* Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and moved to doxygen blocks to make them more accessible (#3304)
-
-Feature configuration at compile time
--------------------------------------
-
-* GPU support is now opt-in (#3582). Pass the CMake flags `-DWITH_CUDA=ON` to compile CUDA code and optionally `-DWITH_CUDA_COMPILER=<compiler>` to select the CUDA compiler: NVCC (default), Clang.
-
-* Optional features HDF5, ScaFaCoS and Stokesian Dynamics are now opt-in (#3735, #4112). If they are requested with the corresponding `-DWITH_<FEATURE>=ON` flag and their dependencies are not found, CMake will raise an error. In the original build system, CMake would silently ignore these features if the dependencies were not found, causing confusion as to what was exactly compiled.
-
-* Experimental support for fast-math mode was added (#4318). Some features might break depending on the compiler used to build ESPResSo. Please quantify the numerical stability of your simulations before enabling fast-math mode in production.
-
-* The `LANGEVIN_PER_PARTICLE` feature was renamed to `THERMOSTAT_PER_PARTICLE` (#4057)
-
-* The magnetostatic extension `DLC` now depends on feature `DIPOLES` instead of `DP3M`, since FFTW is not a dependency of `DLC` (#4238)
-
-* The electrostatic extension `ICC` now depends on feature `ELECTROSTATICS` instead of `P3M`, since FFTW is not a dependency of `ICC` (#4238)
-
-* The `MMM1D_MACHINE_PREC` feature was added to enable Chebychev series for MMM1D on CPU without the need to define the (now removed) `BESSEL_MACHINE_PREC` macro (#4311)
-
 Interface changes
 -----------------
+
+* The []-operator on `system.part` was removed (#4402). Use `system.part.by_id(1)` to fetch a specific particle, `system.part.by_id([1, 3])` to fetch a group of particles, or `system.part.all()` to fetch all particles. This change was necessary to resolve the ambiguity of particle slices containing non-contiguous particle ids.
 
 * The NpT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
@@ -126,6 +131,8 @@ Interface changes
 * The `MeanVarianceCalculator` interface was changed (#3996)
 
 * Observable parameters are now immutable (#4206, #4211)
+
+* The analysis module `energy()` function now returns the lower triangle of the non-bonded interaction matrix, to be consistent with `pressure()` and `stress_tensor()` (#3712)
 
 * Bonds are now immutable (#4350). Bonds added to the list of bonds can no longer be overwritten by a bond of a different type, as it could lead to undefined behavior when the number of bonded partners was higher in the overwriting bond. Bonds can now be removed from the list of bonds, after they have been removed from particles.
 
@@ -157,10 +164,14 @@ Interface changes
 
 * The MPI-IO feature now raises an exception from which the user can recover when the simulation script runs on 1 MPI rank, instead of an unrecoverable fatal error (#4455). This change is meant to help debugging read/write errors in simulation scripts. On 2 or more MPI ranks, exceptions still lead to a fatal error.
 
-* The []-operator on `system.part` was removed (#4402). Use `system.part.by_id(1)` to fetch a specific particle, `system.part.by_id([1, 3])` to fetch a group of particles, or `system.part.all()` to fetch all particles. This change was necessary to resolve the ambiguity of particle slices containing non-contiguous particle ids.
+* The `system.cell_system.get_pairs_()` method was renamed and now supports filtering particle pairs by type (#4035)
 
-Changed and removed functionality
----------------------------------
+* The domain decomposition cell system was renamed to regular decomposition (#4442)
+
+* The LBBoundaries slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
+
+Removed functionality
+---------------------
 
 * The active matter tutorial was converted into a Jupyter notebook (#3395)
 
@@ -200,15 +211,9 @@ Changed and removed functionality
 
 * The layered cell system was removed (#3512)
 
-* The domain decomposition cell system was renamed to regular decomposition (#4442)
-
 * The Analysis module `min_dist2()` function was removed and the `dist_to()` function was merged into `system.distance_vec()` (#3586)
 
-* The Analysis module `energy()` function now returns the lower triangle of the non-bonded interaction matrix, to be consistent with `pressure()` and `stress_tensor()` (#3712)
-
 * The number of cells for the link cell algorithm can no longer be constrained to a range of values (#3701)
-
-* The `system.cell_system.get_pairs_()` method was renamed and now supports filtering particle pairs by type (#4035)
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
 
@@ -222,8 +227,6 @@ Changed and removed functionality
 
 * It is no longer possible to checkpoint an `Electrokinetics` instance, and its
   parameters are now immutable (#4327).
-
-* Th LBBoundaries slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
 
 * The `WidomInsertion.measure_excess_chemical_potential()` method was replaced by
   `WidomInsertion.calculate_particle_insertion_potential_energy()`, which returns the
