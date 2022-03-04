@@ -10,6 +10,8 @@ Changed requirements
 
 * The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
 
+* CMake no longer emits a warning about the deprecated `distutils` Python package, which is no longer a requirement (#4433)
+
 * CUDA 11 support was added (#3870)
 
 * CUDA 8 and CUDA 9 support was removed (#3984)
@@ -31,9 +33,11 @@ Added functionality and documentation
 
 * Incompatible thermostat/integrator combinations will now throw an error (#3880)
 
-* `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
+* Lees-Edwards boundary conditions can be used for particle-based simulations (#4457). Lattice-Boltzmann support will be added in release 4.3.0.
 
-* `Accumulator` and `Correlator` classes now return the data in suitably shaped multi-dimensional numpy arrays; dependent properties such as lag times and sample sizes need to be obtained separately by calling methods (#3848)
+* Bonded interactions can now be automatically broken when the bond length exceeds a critical value (#4456). This feature can be combined with collision detection to model reversible bonds (#4464).
+
+* `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
 
 * Shapes can be merged into meta-shapes (#3493, #3538)
 
@@ -107,8 +111,6 @@ Interface changes
 
 * The NpT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
-* The global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
-
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
 
 * It is no longer necessary to manually reshape the output of Observable objects. The Observable classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560). The same applies to Accumulators and TimeSeries (#3578)
@@ -118,6 +120,8 @@ Interface changes
 * The RDF feature was removed from the Analysis module and converted to an Observable class (#3706). Time averages can be obtained using the `TimeSeries` accumulator.
 
 * All occurrences of "Stress Tensor" in the Analysis module, LB module and EK module were renamed to "Pressure Tensor" to better reflect what is actually calculated (#3723, #4228)
+
+* `Accumulator` and `Correlator` classes now return the data in suitably shaped multi-dimensional numpy arrays; dependent properties such as lag times and sample sizes need to be obtained separately by calling methods (#3848)
 
 * The `MeanVarianceCalculator` interface was changed (#3996)
 
@@ -143,7 +147,15 @@ Interface changes
 
 * The Drude helpers (global variables and free functions) have been gathered into a checkpointable class `DrudeHelpers`, which now relies on particle handles instead of particle ids (#4353)
 
-* The argument `temperature` from reaction ensemble methods was renamed to `kT` for clarity (#4305)
+* Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+
+* The argument `temperature` in reaction methods was renamed to `kT` for clarity (#4305)
+
+* All reaction methods now take keyword arguments instead of positional arguments (#4451)
+
+* Reaction method constraints can now be changed from cylindrical to slab safely and can be removed (#4310). They will also raise an error when created with invalid parameters.
+
+* The MPI-IO feature now raises an exception from which the user can recover when the simulation script runs on 1 MPI rank, instead of an unrecoverable fatal error (#4455). This change is meant to help debugging read/write errors in simulation scripts. On 2 or more MPI ranks, exceptions still lead to a fatal error.
 
 * The []-operator on `system.part` was removed (#4402). Use `system.part.by_id(1)` to fetch a specific particle, `system.part.by_id([1, 3])` to fetch a group of particles, or `system.part.all()` to fetch all particles. This change was necessary to resolve the ambiguity of particle slices containing non-contiguous particle ids.
 
@@ -188,6 +200,8 @@ Changed and removed functionality
 
 * The layered cell system was removed (#3512)
 
+* The domain decomposition cell system was renamed to regular decomposition (#4442)
+
 * The Analysis module `min_dist2()` function was removed and the `dist_to()` function was merged into `system.distance_vec()` (#3586)
 
 * The Analysis module `energy()` function now returns the lower triangle of the non-bonded interaction matrix, to be consistent with `pressure()` and `stress_tensor()` (#3712)
@@ -198,11 +212,9 @@ Changed and removed functionality
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
 
-* Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+* The global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
 * The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
-
-* A reaction ensemble constraint can now be changed from cylindrical to slab safely, can also be removed and will raise an error when created with invalid parameters (#4310)
 
 * It is no longer possible to checkpoint an ESPResSo system instance that
   contains LB boundaries, constraints or auto-update accumulators, when the
@@ -218,6 +230,9 @@ Changed and removed functionality
   instantaneous value of the excess chemical potential instead of the accumulated mean and
   standard error (#4374). The mean value and standard error of the excess chemical potential
   must be now be calculated in `WidomInsertion.calculate_excess_chemical_potential()`.
+
+* The `mpiio` global variable was removed (#4455). The MPI-IO feature can still be used by creating
+  a local instance with `mpiio = espressomd.io.mpiio.Mpiio()`.
 
 Improved testing
 ----------------
@@ -363,7 +378,9 @@ Under the hood changes
 
 * The Cython interface was thoroughly cleaned up from unused imports (#3496, #3510)
 
-* The `ScriptInterface` backend was rewritten (#3794)
+* The `ScriptInterface` framework was rewritten (#3794)
+
+* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), reaction methods (#4451), MPI-IO (#4455)
 
 * The duplicated functions between P3M and DipolarP3M were factored out (#3879)
 
