@@ -44,25 +44,29 @@ Feature configuration at compile time
 Improved documentation
 ----------------------
 
-* The Reaction Field electrostatic method is now documented (#4218)
-
-* The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
-
 * Tutorials 01 Lennard-Jones, 02 electrostatics, 04 lattice-Boltzmann and 05 raspberry electrophoresis have been improved (#3408, #3881, #3914, #3893, #4302)
 
 * Tutorial 04 lattice-Boltzmann was split into three tutorials: polymer diffusion, Brownian motion and Poiseuille flow (#4052, #4329)
+
+* The active matter tutorial was completely rewritten and is now interactive (#4304)
+
+* An error analysis tutorial was added (#4174)
 
 * Tutorials now use the `exercise2` plugin to hide solutions (#3872)
 
 * Tutorials have been renamed and organized by difficulty level (#3993)
 
-* A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
-
 * The user guide now includes a button on python code samples to hide terminal output
   and Python prompt symbols (>>> and ...), so as to facilitate copy-pasting examples
   directly in the terminal and in user scripts (#4386).
 
-* Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and integrated into doxygen blocks (#3304)
+* The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
+
+* Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and integrated into Doxygen blocks to make them accessible in the Doxygen HTML documentation (#3304)
+
+* A Gibbs ensemble sample was added to simulate the exchange of particles between two ESPResSo systems via the `multiprocessing` Python module (#4243)
+
+* The Reaction Field electrostatic method is now documented (#4218)
 
 Added functionality
 -------------------
@@ -336,13 +340,6 @@ Bug fixes
 * Runtime errors about incorrectly initialized GPU dipolar direct sum and Barnes-Hut are no longer silently ignored when the actors are instantiated (#4404)
 
 * Compiler warnings from Clang 13.0.0 and GCC 12.0.0 were addressed (#4426)
-
-New tutorials
--------------
-
-* The active matter tutorial was completely rewritten and is now interactive (#4304)
-
-* An error analysis tutorial was added (#4174)
 
 Under the hood changes
 ----------------------
