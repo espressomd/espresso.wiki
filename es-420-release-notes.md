@@ -48,7 +48,7 @@ Improved documentation
 
 * Tutorial 04 lattice-Boltzmann was split into three tutorials: polymer diffusion, Brownian motion and Poiseuille flow (#4052, #4329)
 
-* The active matter tutorial was completely rewritten and is now interactive (#4304)
+* The active matter tutorial was rewritten into a Jupyter notebook (#3395, #4304)
 
 * An error analysis tutorial was added (#4174)
 
@@ -166,26 +166,22 @@ Interface changes
 
 * Reaction method constraints can now be changed from cylindrical to slab safely and can be removed (#4310). They will also raise an error when created with invalid parameters.
 
+* The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
+
+* The `WidomInsertion.measure_excess_chemical_potential()` method was replaced by `WidomInsertion.calculate_particle_insertion_potential_energy()`, which returns the instantaneous value of the excess chemical potential instead of the accumulated mean and standard error (#4374). The mean value and standard error of the excess chemical potential must be now be calculated in `WidomInsertion.calculate_excess_chemical_potential()`.
+
 * The MPI-IO feature now raises an exception from which the user can recover when the simulation script runs on 1 MPI rank, instead of an unrecoverable fatal error (#4455). This change is meant to help debugging read/write errors in simulation scripts. On 2 or more MPI ranks, exceptions still lead to a fatal error.
 
-* The `system.cell_system.get_pairs_()` method was renamed and now supports filtering particle pairs by type (#4035)
+* The `system.cell_system.get_pairs_()` method was renamed to `system.cell_system.get_pairs()` and now supports filtering particle pairs by type (#4035)
 
-* The domain decomposition cell system was renamed to regular decomposition (#4442)
+* The domain decomposition cell system was renamed to regular decomposition (#4442). The python function `system.cell_system.set_domain_decomposition()` was renamed to `system.cell_system.set_regular_decomposition()`.
 
-* The LBBoundaries slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
+* The `LBBoundaries` slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
 
 Removed functionality
 ---------------------
 
-* The active matter tutorial was converted into a Jupyter notebook (#3395)
-
-* The reaction ensemble tutorial deprecated in 4.1.1 was removed (#3256)
-
-* The `PdbParser` feature deprecated in 4.1.1 was removed (#3257)
-
 * The `ENGINE` shear torque calculation feature deprecated in 4.1.1 was removed (#3277)
-
-* The unused Wang-Landau reaction ensemble algorithm was removed (#4288)
 
 * The `MEMBRANE_COLLISION` and `OifOutDirection` features were removed (#3418)
 
@@ -201,7 +197,15 @@ Removed functionality
 
 * The unused and untested `Stomatocyte` shape was removed (#3730)
 
+* The `PdbParser` feature deprecated in 4.1.1 was removed (#3257)
+
 * The incorrectly implemented and untested `HarmonicDumbbellBond` interaction was removed (#3974, #4079)
+
+* The layered cell system was removed (#3512)
+
+* The unused Wang-Landau reaction ensemble algorithm was removed (#4288)
+
+* The reaction ensemble tutorial deprecated in 4.1.1 was removed (#3256)
 
 * The per-particle temperature feature was removed (#4057)
 
@@ -213,7 +217,7 @@ Removed functionality
 
 * The MMM2D electrostatics feature was removed (#3340). Electrostatics in slab geometries can still be achieved by ELC, with significantly better performance.
 
-* The layered cell system was removed (#3512)
+* The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
 
 * The Analysis module `min_dist2()` function was removed and the `dist_to()` function was merged into `system.distance_vec()` (#3586)
 
@@ -223,20 +227,12 @@ Removed functionality
 
 * The global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
-* The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
-
 * It is no longer possible to checkpoint an ESPResSo system instance that
   contains LB boundaries, constraints or auto-update accumulators, when the
   simulation is running with 2 or more MPI nodes. An error will be raised (#4287).
 
 * It is no longer possible to checkpoint an `Electrokinetics` instance, and its
   parameters are now immutable (#4327).
-
-* The `WidomInsertion.measure_excess_chemical_potential()` method was replaced by
-  `WidomInsertion.calculate_particle_insertion_potential_energy()`, which returns the
-  instantaneous value of the excess chemical potential instead of the accumulated mean and
-  standard error (#4374). The mean value and standard error of the excess chemical potential
-  must be now be calculated in `WidomInsertion.calculate_excess_chemical_potential()`.
 
 * The `mpiio` global variable was removed (#4455). The MPI-IO feature can still be used by creating
   a local instance with `mpiio = espressomd.io.mpiio.Mpiio()`.
@@ -281,7 +277,7 @@ Bug fixes
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
 
-* EK node access now requires integer values for node indices (#4228)
+* EK node access no longer accepts floating-point values for node indices (#4228)
 
 * Accessing the flux property of EK species no longer throws an error (#4106)
 
@@ -296,8 +292,6 @@ Bug fixes
 * The `ELC` actor is now updated when the box size changes in the z-direction (#4231)
 
 * The `DLC` actor no longer crashes the system when tuning fails, instead a Python exception is raised (#4238)
-
-* The dipolar direct sum with replica method is now disabled on periodic systems with zero replica, as it does not apply minimum image convention (#4061)
 
 * The `DipolarP3M` checkpointing mechanism was fixed (#3879)
 
