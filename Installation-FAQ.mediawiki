@@ -139,6 +139,21 @@ Ubuntu 18.04 ships pint 0.8 which has several known bugs. You can install a more
 pip3 install --user 'pint>=X.Y' # X.Y is found in requirements.txt
 ```
 
+=== Import errors due to missing symbols ===
+
+The following error message may appear when converting Cython modules to Python modules:
+```
+Traceback (most recent call last):
+  File "simulation_script.py", line 6, in <module>
+    import espressomd.reaction_ensemble
+ImportError: /home/user/espresso/build/src/python/espressomd/reaction_ensemble.so: undefined symbol:
+_ZN15ReactionMethods17ReactionAlgorithm12add_reactionEdRKSt6vectorIiSaIiEES5_S5_S5_
+```
+
+When Cython source files (.pyx files) are deleted and replaced with Python files, the build folder will contain a mix of Python modules (.py files) and Cython shared objects (.so files) with the same base name but with a different extension, e.g. <tt>reaction_ensemble.py</tt> and <tt>reaction_ensemble.so</tt>. When importing <tt>espressomd.reaction_ensemble</tt>, the Python interpreter may resolve the outdated .so file instead of the .py file, in which case it will attempt to load symbols that may no longer exist in the ESPResSo core. To remediate this issue, delete the outdated .so file.
+
+Likewise, when Cython include files ([https://cython.readthedocs.io/en/latest/src/tutorial/pxd_files.html .pxd files]) are deleted, all existing .so files in the build folder will attempt to load symbols that may no longer exist in the ESPResSo core during import, because .pxd files are included in all .pyx files. This can lead to confusing error messages about missing CUDA shared objects or about missing symbols for a feature X in an unrelated module Y. Since CMake doesn't explicitly track .pxd files, it cannot detect their deletion and therefore will not flag the existing .so files as out-of-date. To remediate this issue, whenever a .pxd file is deleted, clear all generated Cython data with <tt>rm src/python/espressomd/*.cpp</tt> and re-build ESPResSo.
+
 === Unit tests runtime error about libcuda.so ===
 
 The following error message can appear if your OpenMPI library was built with CUDA support but your hardware doesn't have a CUDA-capable GPU:
