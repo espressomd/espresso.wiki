@@ -168,6 +168,10 @@ Interface changes
 
 * The constant pH method now implements a symmetric proposal probability instead of an asymmetric proposal probability (#4207)
 
+* The reaction method parameter `exclusion_radius` was renamed to `exclusion_range` (#4469)
+
+* Reaction method now take an optional parameter `exclusion_radius_per_type` for better control of the exclusion radius in simulations involving different particle sizes (#4469)
+
 * The `WidomInsertion.measure_excess_chemical_potential()` method was replaced by `WidomInsertion.calculate_particle_insertion_potential_energy()`, which returns the instantaneous value of the excess chemical potential instead of the accumulated mean and standard error (#4374). The mean value and standard error of the excess chemical potential must be now be calculated in `WidomInsertion.calculate_excess_chemical_potential()`.
 
 * The MPI-IO feature now raises an exception from which the user can recover when the simulation script runs on 1 MPI rank, instead of an unrecoverable fatal error (#4455). This change is meant to help debugging read/write errors in simulation scripts. On 2 or more MPI ranks, exceptions still lead to a fatal error.
@@ -273,6 +277,8 @@ Bug fixes
 
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
 
+* The OpenGL visualizer no longer raises an exception when activating the `LB_draw_boundaries` option without any other `LB_draw_*` option (#4479)
+
 * It is no longer possible to accidentally set a non-cubic NpT integrator with P3M (#4165)
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
@@ -281,11 +287,23 @@ Bug fixes
 
 * Accessing the flux property of EK species no longer throws an error (#4106)
 
+* Accessing the `boundary` field of LB nodes from a `LBFluid` actor when `LB_BOUNDARIES` is not compiled in now returns 0 instead of a random integer (#4479)
+
 * The LB grid in the GPU implementation is now automatically resized when the simulation box size changes (#4191)
+
+* The LB code now throws an error when adding a LB boundary to the `LBFluid` actor when `LB_BOUNDARIES` is not compiled in, or to the `LBFluidGPU` actor when `LB_BOUNDARIES_GPU` is not compiled in (#4472)
 
 * The lattice-Boltzmann python interface no longer ignores runtime errors, nor converts them to cryptic system errors (#4355).
 
 * The script interface no longer silently ignores runtime errors when converting python objects to C++ data types (#4387).
+
+* The system now throws an error when a non-bonded interaction cutoff is too large for the local box size in MPI-parallel simulations; before the error would be queued and deferred to the integration loop (#4479)
+
+* The system now throws an error when a virtual site tracks a real particle too far away for the local box size in MPI-parallel simulations; before the error would be queued and deferred to the integration loop (#4479)
+
+* It is no longer possible for a virtual site to track itself (#4479)
+
+* Fatal errors triggered by stale references in virtual sites, invalid particle ids and null quaternions now runtime errors (#4479)
 
 * The `ELC` and `DLC` actors now throw an error when a particle enters the gap region (#4051)
 
@@ -311,6 +329,9 @@ Bug fixes
 
 * It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
 
+* FENE, harmonic and quartic bonds now throw an error when the bond length is zero and the
+  equilibrium bond length is non-zero, since the direction of the force cannot be determined (#4471)
+
 * Immutable parameters `default_scale`, `particle_scales` and `gamma` of coupling-based fields
   `PotentialField`, `ForceField`, `FlowField` and `HomogeneousFlowField` now throw an error when
   an attempt is made to change their value via the class setter, instead of silently ignoring the new value (#4121)
@@ -332,6 +353,8 @@ Bug fixes
 * Runtime errors about incorrectly initialized electrostatic and magnetostatic methods are no longer silently ignored at the integration start (#4383).
 
 * Runtime errors about incorrectly initialized GPU dipolar direct sum and Barnes-Hut are no longer silently ignored when the actors are instantiated (#4404)
+
+* A bug that could potentially lead to stale references in the script interface was fixed (#4476)
 
 * Compiler warnings from Clang 13.0.0 and GCC 12.0.0 were addressed (#4426)
 
