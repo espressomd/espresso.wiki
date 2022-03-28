@@ -255,6 +255,12 @@ Improved testing
 Performance enhancements
 ------------------------
 
+* The `Particle` memory footprint was reduced and the MPI serialization code was improved
+  (#4414). The structure size is now 584 bytes instead of 640 bytes on maxset configuration
+  (10% reduction). All substructures in `Particle` are now bitwise serializable and dynamic
+  vectors are now compact vectors. The performance gain is about 9% for a LJ liquid on
+  both maxset and empty configurations, for both 1'000 and 10'000 particles per core.
+
 * The `ReactionAlgorithm::do_reaction()` function used by reaction methods now caches the potential
   energy of the system and only updates it after a successful reaction trial move (#4374).
 
