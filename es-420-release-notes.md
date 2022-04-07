@@ -8,7 +8,7 @@ This is a feature release, i.e., new functionality is added to ESPResSo.
 Changed requirements
 --------------------
 
-* The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
+* The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337, #4489): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
 
 * CMake no longer emits a warning about the deprecated `distutils` Python package, which is no longer a requirement (#4433)
 
@@ -41,6 +41,8 @@ Feature configuration at compile time
 
 * The `MMM1D_MACHINE_PREC` feature was added to enable Chebychev series for MMM1D on CPU without the need to define the (now removed) `BESSEL_MACHINE_PREC` macro (#4311)
 
+* The `EXPERIMENTAL_FEATURES` feature was removed (#4482)
+
 Improved documentation
 ----------------------
 
@@ -68,6 +70,10 @@ Improved documentation
 
 * The Reaction Field electrostatic method is now documented (#4218)
 
+* The H5MD feature is now better documented (#4480)
+
+* Mentions to non-existent functions were removed from the user guide (#4482)
+
 Added functionality
 -------------------
 
@@ -88,6 +94,10 @@ Added functionality
 * A parametric weight function was added to the DPD interaction (#3570)
 
 * H5MD output files now support a unit system (#3751)
+
+* H5MD output files now support custom specifications to control which particle and box properties to write to disk (#4480)
+
+* The `H5md` class is now checkpointable and usable in an interactive Python session (#3751)
 
 * MDAnalysis integration now provides bond information (#3801) and checks if the MDAnalysis package version is supported (#4386)
 
@@ -159,6 +169,8 @@ Interface changes
 * The Drude helpers (global variables and free functions) have been gathered into a checkpointable class `DrudeHelpers`, which now relies on particle handles instead of particle ids (#4353)
 
 * Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+
+* The `espressomd.reaction_ensemble` module was renamed to `espressomd.reaction_methods` (#4482)
 
 * The argument `temperature` in reaction methods was renamed to `kT` for clarity (#4305)
 
@@ -241,10 +253,12 @@ Removed functionality
 * The `mpiio` global variable was removed (#4455). The MPI-IO feature can still be used by creating
   a local instance with `mpiio = espressomd.io.mpiio.Mpiio()`.
 
+* The unmaintained `lj-demo.py` sample was removed (#4482)
+
 Improved testing
 ----------------
 
-* The C++ core of ESPResSo is now 97% covered by unit tests and integration tests (#4426).
+* The C++ core of ESPResSo is now 98% covered by unit tests and integration tests (#4426, #4479, #4489).
 
 * The structure factor code is now tested against simple lattices (#4205)
 
@@ -289,7 +303,7 @@ Bug fixes
 
 * Illegal LB node access is now properly caught by exceptions (#3978)
 
-* EK node access no longer accepts floating-point values for node indices (#4228)
+* EK node access no longer accepts floating-point values for node indices (#4228), and always requires exactly three integers (#4482)
 
 * Accessing the flux property of EK species no longer throws an error (#4106)
 
@@ -301,7 +315,7 @@ Bug fixes
 
 * The lattice-Boltzmann python interface no longer ignores runtime errors, nor converts them to cryptic system errors (#4355).
 
-* The script interface no longer silently ignores runtime errors when converting python objects to C++ data types (#4387).
+* The script interface no longer silently ignores runtime errors when converting python objects to C++ data types (#4387, #4492).
 
 * The system now throws an error when a non-bonded interaction cutoff is too large for the local box size in MPI-parallel simulations; before the error would be queued and deferred to the integration loop (#4479)
 
@@ -403,7 +417,9 @@ Under the hood changes
 
 * The `ScriptInterface` framework was rewritten (#3794)
 
-* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), reaction methods (#4451), MPI-IO (#4455)
+* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480)
+
+* It is now possible to extend the list of available specifications in the H5MD feature at the C++ level (#4480)
 
 * The duplicated functions between P3M and DipolarP3M were factored out (#3879)
 
