@@ -1,5 +1,38 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-04-12
+
+### ESPResSo 4.2.0 release
+* all features need to be checked after the feature freeze
+   * port 4.1 scripts to 4.2 to check for regressions
+   * send feedback to the core team
+* assignments
+   * Christoph: GPU LB and swimmers
+   * Patrick: magnetization curves
+   * Alex: electrostatics
+   * Ingo: EK, collision detection
+   * Mariano: cluster analysis (script from Sebastian)
+   * David: reaction methods
+   * Julian: OpenGL
+
+### Lees-Edwards
+* particle LEbc in 4.2.0
+* fluid LEbc in 4.3.0
+* shear profile needs to be checked against analytical solutions for special cases (e.g. polymers)
+
+### Program of the 2022 summer school
+* new lecture: Lees-Edwards
+* hybrid event with 1 online tutorial group in the morning
+
+### Program of the 2023 summer school
+* energy materials, multiscale simulations
+
+### Tag der Wissenschaft
+* polymer with MIDI board
+* billiards game
+* chamber game (entropy)
+* PyStar for the GUI
+
 ## 2022-02-08
 
 ### Refactoring actors as ScriptInterface classes
