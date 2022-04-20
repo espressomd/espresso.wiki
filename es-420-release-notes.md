@@ -275,6 +275,9 @@ Performance enhancements
   vectors are now compact vectors. The performance gain is about 9% for a LJ liquid on
   both maxset and empty configurations, for both 1'000 and 10'000 particles per core.
 
+* Particle creation now happens in constant time instead instead of increasing monotonically
+  with the number of particles already present in the system (#4493).
+
 * The `ReactionAlgorithm::do_reaction()` function used by reaction methods now caches the potential
   energy of the system and only updates it after a successful reaction trial move (#4374).
 
@@ -323,7 +326,15 @@ Bug fixes
 
 * It is no longer possible for a virtual site to track itself (#4479)
 
-* Fatal errors triggered by stale references in virtual sites, invalid particle ids and null quaternions now runtime errors (#4479)
+* It is no longer possible for a particle to exclude itself (#4493)
+
+* It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
+
+* Fatal errors triggered by stale references in virtual sites, invalid particle ids and null quaternions are now runtime errors (#4479)
+
+* Virtual sites now contribute to the rotational kinetic energy of the system (#4198)
+
+* Particle creation no longer raises `numpy.VisibleDeprecationWarning` (#4493)
 
 * The `ELC` and `DLC` actors now throw an error when a particle enters the gap region (#4051)
 
@@ -345,10 +356,6 @@ Bug fixes
 
 * Providing incorrect parameters to the ScaFaCoS actors no longer cause ESPResSo to crash (#4068)
 
-* Virtual sites now contribute to the rotational kinetic energy of the system (#4198)
-
-* It is no longer possible to accidentally add the same bond twice on the same particles (#4058)
-
 * FENE, harmonic and quartic bonds now throw an error when the bond length is zero and the
   equilibrium bond length is non-zero, since the direction of the force cannot be determined (#4471)
 
@@ -361,6 +368,12 @@ Bug fixes
 * The Boost 1.74 bug was patched (#3978)
 
 * A bug involving an access out of bounds was fixed in the structure factor code (#4205)
+
+* A bug in the collision detection feature that lead to a harmless warning being printed to the terminal upon collision was fixed (#4484)
+
+* Calling `collision_detection.set_params()` with invalid arguments no longer leaves the collision detection feature in an indeterminate state; the previous state is automatically rolled back (#4484)
+
+* Setting the collision detection mode `glue_to_surface` or `bind_at_point_of_collision` when feature `VIRTUAL_SITES_RELATIVE` is not compiled in now generates the correct error message (#4484)
 
 * Passing a particle chain-based observable object (`ParticleDistances`, `BondAngles`, `BondDihedrals`, `CosPersistenceAngles`) that doesn't have enough particle ids for the calculation (e.g. only 1 particle id when 2 are needed for the bond distance calculation) to a `Correlator` object no longer causes a memory overflow (#4255).
 
@@ -417,7 +430,7 @@ Under the hood changes
 
 * The `ScriptInterface` framework was rewritten (#3794)
 
-* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480)
+* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), collision detection (#4484), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480). The corresponding Cython files were converted to Python files.
 
 * It is now possible to extend the list of available specifications in the H5MD feature at the C++ level (#4480)
 
@@ -428,3 +441,5 @@ Under the hood changes
 * The `Utils::Mpi::gather_buffer()` function was fixed (#4075). The bug didn't affect ESPResSo.
 
 * Clang 10 warnings were addressed (#4084)
+
+* The LB coupling for the regular decomposition scheme was rewritten (#4470)
