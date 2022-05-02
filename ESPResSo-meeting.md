@@ -6,9 +6,13 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is May 3. It'll be streamed live on Webex.
+The scheduled date for the next meeting is May 3. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
+
+- electrostatics/magnetostatics refactoring progress report
+- future of the mayavi visualizer
+- program of the 2021 summer school
 
 ## Proceedings
 
