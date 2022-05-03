@@ -1,5 +1,29 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-05-03
+
+### Refactoring of electrostatics/magnetostatics methods
+
+- replace Cython interface by a Python interface with C++ script interface
+- P3M on GPU now implements energies by re-using the CPU kernel
+- P3M on GPU is now compatible with ELC
+- CPU methods no longer rely on global variables
+- issues with ELC energies in Grand canonical ensemble w/ contrasts
+
+### Future of the mayavi visualizer
+
+- not actively maintained, is missing several components (e.g. shaped-based constraints)
+- installation: dependency tree is broken on ICP workstations
+- no known users at the ICP
+
+### Program of the 2022 summer school
+
+- CECAM page: [Simulating the dynamics of soft matter with ESPResSo, PyStencils and LbmPy](https://www.cecam.org/workshop-details/1146), October 10, 2022 - October 14, 2022
+- planned content, pending approval from speakers:
+   - external lectures: lbmpy/pystencils (Markus Holzer), lattice-Boltzmann (Timm Krüger), Lees-Edwards (Sebastian Bindgen), charged polymers (Peter Košovan)
+   - internal lectures: active matter (Christoph Lohrmann), charged systems (Alex Schlaich), polymer electrophoresis or translocation in nanopores (Christian Holm), basic error estimation in observables and time series (Jean-Noël Grad), data management intro lecture + exercise with e.g. pandas (Rudolf Weeber)
+   - scientific talks: Ulf Schiller, Andreas Hartel, Sabine Klapp 
+
 ## 2022-04-12
 
 ### ESPResSo 4.2.0 release
