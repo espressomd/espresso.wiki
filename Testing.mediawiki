@@ -16,6 +16,12 @@ To build and run the tests:
 make -j$(nproc) check_unit_tests
 ```
 
+To build and run a specific test with verbose output:
+
+```sh
+(cd src/script_interface/tests/; make Verlet_list_test && mpiexec -n 2 ./Verlet_list_test -l all)
+```
+
 == Writing tests ==
 
 Framework: [https://www.boost.org/doc/libs/release/libs/test/ Boost.Test]
@@ -91,6 +97,27 @@ make -j$(nproc) check_python_gpu           # run only GPU tests
 make -j$(nproc) check_python_skip_long     # run only quick tests
 make -j$(nproc) check_python_parallel_odd  # run only tests with 3 or more cores
 ```
+
+To run tests in parallel, configure the CTest module once with the following command:
+
+```sh
+cmake . -D CTEST_ARGS=-j($nproc)
+```
+
+Extra arguments may be passed to that variable, as long as they are separated by semicolons.
+
+To run a specific test case, do:
+
+```sh
+mpiexec -n 4 ./pypresso testsuite/python/test.py
+```
+
+The test file path can be followed by one of these modifiers:
+
+* <tt>-v</tt> to print test names in real time
+* <tt>TestClass</tt> to run only that particular unittest class
+* <tt>TestClass.test_example</tt> to run only that particular unittest class method
+* <tt>Test__axis_x</tt> to instantiate a class <tt>Test</tt> with parameters <tt>["axis_x"]</tt> (only for generative test cases marked with the <tt>ARGUMENTS</tt> option in <tt>testsuite/python/CMakeLists.txt</tt>)
 
 == Writing tests ==
 
