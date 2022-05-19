@@ -62,6 +62,8 @@ Improved documentation
   and Python prompt symbols (>>> and ...), so as to facilitate copy-pasting examples
   directly in the terminal and in user scripts (#4386).
 
+* The user guide now uses a responsive theme for mobile/tablet users (#4504)
+
 * The user guide chapter on thermostats was moved to the chapter on integrators, since they are tightly coupled (#4080)
 
 * Scientific publications referenced in comment lines in the core have been converted to BibTeX citations and integrated into Doxygen blocks to make them accessible in the Doxygen HTML documentation (#3304)
@@ -86,6 +88,8 @@ Added functionality
 * Lees-Edwards boundary conditions can be used for particle-based simulations (#4457). Lattice-Boltzmann support will be added in release 4.3.0.
 
 * Bonded interactions can now be automatically broken when the bond length exceeds a critical value (#4456). This feature can be combined with collision detection to model reversible bonds (#4464).
+
+* A new cell system `HybridDecomposition` was introduced to speed up simulations with inhomogeneous particle interaction ranges (#4373)
 
 * `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
 
@@ -122,6 +126,8 @@ Added functionality
 * The OpenGL visualizer now offers control over the radius of LB velocity arrows,
   documents all LB-related keyword arguments, and fixed a division-by-zero that
   triggered a runtime warning for fluid inside boundaries (#4376)
+
+* It is now possible to extract the list of neighbors and the non-bonded energy of a single particle (#4401)
 
 Interface changes
 -----------------
@@ -244,8 +250,8 @@ Removed functionality
 * The global Mersenne Twister RNG was removed (#3482). All thermostats are now Philox-based. Local Mersenne Twister RNGs are still used in the linear polymer position generator (now with proper warmup) and in the `ReactionAlgorithm` class.
 
 * It is no longer possible to checkpoint an ESPResSo system instance that
-  contains LB boundaries, constraints or auto-update accumulators, when the
-  simulation is running with 2 or more MPI nodes. An error will be raised (#4287).
+  contains Union shape-based constraints when the simulation is running
+  with 2 or more MPI ranks. An error will be raised (#4287, #4510).
 
 * It is no longer possible to checkpoint an `Electrokinetics` instance, and its
   parameters are now immutable (#4327).
@@ -278,8 +284,12 @@ Performance enhancements
 * Particle creation now happens in constant time instead instead of increasing monotonically
   with the number of particles already present in the system (#4493).
 
+* When only one mpi rank is used, the maximum cutoff of bonded interactions is ignored when initializing the cell properties, since the bond partners are always accessible on the same node, regardless of the cell size; if the system also doesn't have short-range interactions, the short-range loop is skipped (#4452).
+
 * The `ReactionAlgorithm::do_reaction()` function used by reaction methods now caches the potential
   energy of the system and only updates it after a successful reaction trial move (#4374).
+
+* The reaction methods can now delegate the particle neighbor search to the cell system when evaluating the exclusion range of inserted particles (#4401). This leads to better performance only on 2 or more MPI ranks.
 
 Bug fixes
 ---------
@@ -301,6 +311,8 @@ Bug fixes
 * The OpenGL visualizer had a tendency to slow down after pausing and resuming the simulation, or freezing when using the steepest descent integrator. This was due to a race condition between two threads that has been fixed (#4040).
 
 * The OpenGL visualizer no longer raises an exception when activating the `LB_draw_boundaries` option without any other `LB_draw_*` option (#4479)
+
+* The OpenGL visualizer now correctly updates bond information when the collision detection and bond breakage features are used (#4502)
 
 * It is no longer possible to accidentally set a non-cubic NpT integrator with P3M (#4165)
 
@@ -389,7 +401,7 @@ Bug fixes
 
 * A bug that could potentially lead to stale references in the script interface was fixed (#4476)
 
-* Compiler warnings from Clang 13.0.0 and GCC 12.0.0 were addressed (#4426)
+* Compiler warnings from Clang 13.0.0 (#4426), GCC 12.0.0 (#4426) and Intel 19.0.4 (#4510) were addressed
 
 Under the hood changes
 ----------------------
@@ -416,7 +428,9 @@ Under the hood changes
 
 * Bonded interactions are now communicated between MPI processes automatically and transparently by the script interface (#4350)
 
-* The MPI callback code in the core has been simplified and made more homogeneous (#4383)
+* The custom `MpiCallbacks` framework has been simplified and the callbacks made more homogeneous (#4383)
+
+* The custom `MpiCallbacks` framework is being progressively replaced by regular `boost::mpi` communication (#4506, #4511)
 
 * The `local_particles` global variable is no longer accessible directly (#3501)
 
@@ -430,7 +444,7 @@ Under the hood changes
 
 * The `ScriptInterface` framework was rewritten (#3794)
 
-* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), collision detection (#4484), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480). The corresponding Cython files were converted to Python files.
+* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), collision detection (#4484), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480), cell system (#4511). The corresponding Cython files were converted to Python files.
 
 * It is now possible to extend the list of available specifications in the H5MD feature at the C++ level (#4480)
 
