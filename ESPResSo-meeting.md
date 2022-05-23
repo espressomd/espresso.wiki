@@ -10,6 +10,9 @@ The scheduled date for the next meeting is May 24. It'll be streamed live on Zoo
 
 ## Agenda for next meeting
 
+* planned features for the future 4.3.0 (walberla) release
+* program of the 2023 summer school (topic: energy materials)
+
 ## Proceedings
 
 - [Proceedings of the 2022 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2022-ESPResSo-meetings)
