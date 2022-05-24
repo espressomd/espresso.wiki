@@ -6,12 +6,9 @@ If you want to discuss an issue feel free to add it to the list in the next sect
 
 ## Date
 
-The scheduled date for the next meeting is May 24. It'll be streamed live on Zoom.
+The scheduled date for the next meeting is June 14. It'll be streamed live on Zoom.
 
 ## Agenda for next meeting
-
-* planned features for the future 4.3.0 (walberla) release
-* program of the 2023 summer school (topic: energy materials)
 
 ## Proceedings
 
