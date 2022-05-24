@@ -1,5 +1,36 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-05-24
+
+### Planned features for the 4.3.0 release
+
+* reaction methods
+   * more efficient MD/MC coupling is needed
+   * checkpointing (roadmap in [#4154](https://github.com/espressomd/espresso/issues/4154))
+   * converting Gibbs ensemble to C++ probably not necessary, unless it can benefit from parallelization
+* packaging for pip: the Boost MPI and CUDA dependencies may be an issue
+* auto-update accumulators with error analysis
+   * the [Boost Statistical Accumulators Library](https://www.boost.org/doc/libs/1_74_0/doc/html/accumulators/user_s_guide.html#accumulators.user_s_guide.the_statistical_accumulators_library) currently only supports uncorrelated samples
+   * statistical tools for correlated time series (binning analysis, jackknife, etc.) require visual inspection
+   * it is safer to write the observable as a time series to disk and do the error analysis separately
+* modular FFT implementation
+   * allows using high-performance FFT libraries that support OpenMP
+* particle storage rewrite
+   * separate forces/torques from the particle struct for more efficient integration loop
+* system propagation rewrite
+   * propagation scheme stored on the particle ([#4259](https://github.com/espressomd/espresso/issues/4259))
+   * offers more flexibility for rigid bodies, virtual sites and particles coupled to a lattice-Boltzmann fluid
+* multi-system simulations
+   * almost all global variables have been removed in 4.2.0 ([#2628](https://github.com/espressomd/espresso/issues/2628))
+   * currently remaining globals: box geometry, cell structure, thermostats, Verlet skin, time step, simulation time, CUDA device memory pointers, etc.
+
+### Program of the 2023 summer school
+
+* main topic: energy materials
+* topics for lectures: electrokinetics, catalysis, electrostatics in slab geometries, grand canonical ensemble with potential
+* topics for tutorials: 2D electrostatics (ELCIC), fluctuating electrokinetics
+* proposal submission deadline: 17 July 2022
+
 ## 2022-05-03
 
 ### Refactoring of electrostatics/magnetostatics methods
