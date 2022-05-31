@@ -109,6 +109,12 @@ Added functionality
 
 * MMM1D now throws an error for incorrect periodicity or cell system instead of causing a segfault (#4064)
 
+* `P3MGPU` now supports energy and pressure calculation using CPU-based kernels (#4506)
+
+* `ELC` now works with `P3MGPU` (#4506)
+
+* The electrostatic actors charge neutrality check tolerance can now be modified via `actor.charge_neutrality_tolerance`; this is mostly relevant to actors coupled to `ICC`, whose induced charges can have values spanning several orders of magnitude (#4506)
+
 * CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
 
 * The particle director can now be set from the python interface (#4053)
@@ -162,19 +168,23 @@ Interface changes
 
 * The `System` class no longer has a `global` member (#4276). Global variables are still accessible from other members of the `System` class.
 
-* Cluster analysis class `Cluster` no longer returns `False` when a string passed to `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
+* Methods from the cluster analysis class `Cluster` no longer returns `False` when a string passed to `call_method()` doesn't match the name of a core method; instead `None` is returned (#4234)
 
-* Cluster analysis class `ClusterStructure` no longer returns `True` when the corresponding core method doesn't return a value; instead `None` is returned (#4234)
+* Methods from the cluster analysis class `ClusterStructure`, integrator classes and interaction classes no longer returns `True` when the corresponding core method doesn't return a value; instead `None` is returned (#4234, #4516)
 
 * Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
 
 * Electrostatic and magnetostatic methods that support tuning now have a `timings` argument to control the number of integration loops to run during tuning (#4276)
 
-* The `ELC` actor is no longer an electrostatics extension (#4125). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
+* The `ELC` actor is no longer an electrostatics extension (#4125, #4506). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
+
+* The `DLC` actor is no longer a magnetostatic extension (#4506). The `DLC` actor now takes a magnetostatic actor as argument and modifies it. Only the `DLC` actor needs to be added to the system list of actors.
 
 * The Drude helpers (global variables and free functions) have been gathered into a checkpointable class `DrudeHelpers`, which now relies on particle handles instead of particle ids (#4353)
 
 * Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+
+* The list of actors can no longer end up in an invalid state: updating an electrostatic or magnetostatic actor with an invalid parameter now automatically restores the original parameter; inserting an invalid electrostatic or magnetostatic actor in the list of actors now automatically removes the actor from the list of active actors, even when the exception happens during tuning (#4506)
 
 * The `espressomd.reaction_ensemble` module was renamed to `espressomd.reaction_methods` (#4482)
 
@@ -243,6 +253,8 @@ Removed functionality
 
 * The Analysis module `min_dist2()` function was removed and the `dist_to()` function was merged into `system.distance_vec()` (#3586)
 
+* The Analysis module `nbhood()` function incorrectly implemented the slab search mode (all ESPResSo versions were affected); the slab search mode was removed (#4516)
+
 * The number of cells for the link cell algorithm can no longer be constrained to a range of values (#3701)
 
 * The NpT integrator can no longer be used with the GPU implementation of P3M due to the undefined P3MGPU contribution to the virial (#4026)
@@ -260,6 +272,8 @@ Removed functionality
   a local instance with `mpiio = espressomd.io.mpiio.Mpiio()`.
 
 * The unmaintained `lj-demo.py` sample was removed (#4482)
+
+* The unmaintained mayaviLive visualizer was removed (#4515)
 
 Improved testing
 ----------------
@@ -356,6 +370,8 @@ Bug fixes
 
 * The `DipolarP3M` checkpointing mechanism was fixed (#3879)
 
+* The `DipolarP3M` method now recalculates the energy correction when the box length changes (#4506)
+
 * P3M-based actors now sanitize the user-provided `alpha` and `accuracy` parameters and no longer allow constraining the `alpha` parameter during tuning (`alpha` was always derived from the other parameters at the end of tuning) (#4118)
 
 * The Debye-Hückel range check now accepts a prefactor of 0 for consistency with other electrostatic methods (#4218)
@@ -403,6 +419,8 @@ Bug fixes
 
 * Compiler warnings from Clang 13.0.0 (#4426), GCC 12.0.0 (#4426) and Intel 19.0.4 (#4510) were addressed
 
+* `TabulatedNonBonded.is_active()` now returns `False` instead of `None` when the interaction is inactive (#3586)
+
 Under the hood changes
 ----------------------
 
@@ -444,7 +462,7 @@ Under the hood changes
 
 * The `ScriptInterface` framework was rewritten (#3794)
 
-* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), collision detection (#4484), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480), cell system (#4511). The corresponding Cython files were converted to Python files.
+* The `ScriptInterface` framework is now the preferred way to implement new features. Existing features were converted to `ScriptInterface` objects: bonded interactions (#4350), bond breakage (#4464), collision detection (#4484), reaction methods (#4451), MPI-IO (#4455), H5MD (#4480), cell system (#4511), actors, scafacos, electrostatics and magnetostatics (#4506). The corresponding Cython files were converted to Python files.
 
 * It is now possible to extend the list of available specifications in the H5MD feature at the C++ level (#4480)
 
