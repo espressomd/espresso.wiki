@@ -70,7 +70,7 @@
    * David: reaction methods
    * Julian: OpenGL
 
-### Lees-Edwards
+### Lees-Edwards
 * particle LEbc in 4.2.0
 * fluid LEbc in 4.3.0
 * shear profile needs to be checked against analytical solutions for special cases (e.g. polymers)
@@ -82,7 +82,7 @@
 ### Program of the 2023 summer school
 * energy materials, multiscale simulations
 
-### Tag der Wissenschaft
+### Tag der Wissenschaft
 * polymer with MIDI board
 * billiards game
 * chamber game (entropy)
