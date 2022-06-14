@@ -1,5 +1,34 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-06-14
+
+### 4.2.0 release
+
+- Christoph: no issue with swimmers
+- Alex: 4.1 P3M cell system bug still present
+- Mariano: cluster analysis gives the same results as in 4.1
+- Ingo: minor issues in ekin user guide / tutorial, collision detectiion discrepancies in the user guide regarding virtual sites
+- Julian: OpenGL is ok
+- David: in progress
+
+### ESPResSo in the cloud
+- Binder
+   - run an interactive Jupyter session in the cloud with ESPResSo already set up ([direct link](https://mybinder.org/v2/gh/jngrad/espresso-binder/HEAD))
+   - limitations: 1 CPU core, ~2 GB of RAM, python kernel stops after 10 min of inactivity, jupyter session disconnects after 30 min of inactivity
+   - for details, see [`jngrad/espresso-binder`](https://github.com/jngrad/espresso-binder)
+   - multiple people can join the same JupyterLab session, but cannot edit the same file at the same time
+   - there is a real-time collaborating feature ([documentation](https://jupyterlab.readthedocs.io/en/stable/user/rtc.html)), but requires Node.js
+- GitPod
+   - run a shell in the cloud that provides a build environment to compile ESPResSo
+   - limitations: 50 hours/month, disconnected after 30 min of inactivity
+   - can connect to VisualStudio Code for either developing code or running Jupyter notebooks
+   - VisualStudio Code has a real-time collaborating feature built-in
+- summer school
+   - until now, Zoom with screen sharing and remote control was used for the online tutorials, which is not ideal:
+      - consumes a lot of bandwidth, which is an issue for users who has a slow connection
+      - keyboard shortcuts and mouse scrolling are sometimes broken on mac and iPad devices
+   - need to investigate Binder, GitPod or VSCode as a replacement
+
 ## 2022-05-24
 
 ### Planned features for the 4.3.0 release
