@@ -5,6 +5,39 @@ ESPResSo 4.2
 ============
 This is a feature release, i.e., new functionality is added to ESPResSo.
 
+Added functionality
+-------------------
+
+* `P3MGPU` now supports energy and pressure calculation using CPU-based kernels (#4506)
+
+* `ELC` now works with `P3MGPU` (#4506)
+
+* The LB grid now supports slicing operations (#4195) and LB slices are equality comparable (#4268).
+
+* Lees-Edwards boundary conditions can be used for particle-based simulations (#4457). Lattice-Boltzmann support will be added in release 4.3.0.
+
+* It is now possible to extract the list of neighbors and the non-bonded energy of a single particle (#4401)
+
+* Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
+
+* Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790, #3987)
+
+* Bonded interactions can now be automatically broken when the bond length exceeds a critical value (#4456). This feature can be combined with collision detection to model reversible bonds (#4464).
+
+* A new cell system `HybridDecomposition` was introduced to speed up simulations with inhomogeneous particle interaction ranges (#4373)
+
+* Shapes can be merged into meta-shapes (#3493, #3538)
+
+* A parametric weight function was added to the DPD interaction (#3570)
+
+* H5MD output files now support a unit system (#3751)
+
+* H5MD output files now support custom specifications to control which particle and box properties to write to disk (#4480)
+
+* The `H5md` class is now checkpointable and usable in an interactive Python session (#3751)
+
+* MDAnalysis integration now provides bond information (#3801)
+
 Changed requirements
 --------------------
 
@@ -76,65 +109,6 @@ Improved documentation
 
 * Mentions to non-existent functions were removed from the user guide (#4482)
 
-Added functionality
--------------------
-
-* Brownian Dynamics simulations can be carried out with the newly added Brownian integrator and Brownian thermostat (#1842)
-
-* Stokesian Dynamics simulations can be carried out with the newly added Stokesian integrator and Stokesian thermostat (#3790, #3987)
-
-* Incompatible thermostat/integrator combinations will now throw an error (#3880)
-
-* Lees-Edwards boundary conditions can be used for particle-based simulations (#4457). Lattice-Boltzmann support will be added in release 4.3.0.
-
-* Bonded interactions can now be automatically broken when the bond length exceeds a critical value (#4456). This feature can be combined with collision detection to model reversible bonds (#4464).
-
-* A new cell system `HybridDecomposition` was introduced to speed up simulations with inhomogeneous particle interaction ranges (#4373)
-
-* `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
-
-* Shapes can be merged into meta-shapes (#3493, #3538)
-
-* A parametric weight function was added to the DPD interaction (#3570)
-
-* H5MD output files now support a unit system (#3751)
-
-* H5MD output files now support custom specifications to control which particle and box properties to write to disk (#4480)
-
-* The `H5md` class is now checkpointable and usable in an interactive Python session (#3751)
-
-* MDAnalysis integration now provides bond information (#3801) and checks if the MDAnalysis package version is supported (#4386)
-
-* ScaFaCoS integration now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
-
-* MMM1D now throws an error for incorrect periodicity or cell system instead of causing a segfault (#4064)
-
-* `P3MGPU` now supports energy and pressure calculation using CPU-based kernels (#4506)
-
-* `ELC` now works with `P3MGPU` (#4506)
-
-* The electrostatic actors charge neutrality check tolerance can now be modified via `actor.charge_neutrality_tolerance`; this is mostly relevant to actors coupled to `ICC`, whose induced charges can have values spanning several orders of magnitude (#4506)
-
-* CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
-
-* The particle director can now be set from the python interface (#4053)
-
-* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
-
-* Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
-
-* The LB grid now supports slicing operations (#4195) and LB slices are equality comparable (#4268).
-
-* The `Electrokinetics` class now has an extra optional parameter `ext_force_density`, for consistency with other LB implementations (#4203)
-
-* Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
-
-* The OpenGL visualizer now offers control over the radius of LB velocity arrows,
-  documents all LB-related keyword arguments, and fixed a division-by-zero that
-  triggered a runtime warning for fluid inside boundaries (#4376)
-
-* It is now possible to extract the list of neighbors and the non-bonded energy of a single particle (#4401)
-
 Interface changes
 -----------------
 
@@ -142,9 +116,19 @@ Interface changes
 
 * The NpT thermostat now uses the Philox random number generator and requires a random seed on first instantiation (#3444).
 
+* Incompatible thermostat/integrator combinations now raise an exception (#3880)
+
 * The polymer setup code was moved from the core to Python (#3477). The `espressomd.polymer.positions()` function was renamed to `espressomd.polymer.linear_polymer_positions()` and the `espressomd.diamond.Diamond` class was converted to function `espressomd.polymer.setup_diamond_polymer()`. For diamond polymers, counter-ions must now be added manually by the user.
 
-* It is no longer necessary to manually reshape the output of Observable objects. The Observable classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560). The same applies to Accumulators and TimeSeries (#3578)
+* The particle director can now be set from the python interface (#4053)
+
+* The particle method `vs_auto_relate_to()` can now take a particle as argument instead of a particle id (#4058)
+
+* Particles can now be serialized and deserialized in the python interface with `particle_dict = p.to_dict()` and `system.part.add(particle_dict)` (#4060)
+
+* It is no longer necessary to manually reshape the output of `Observable` objects. The `Observable` classes now return multi-dimensional numpy arrays and the documentation clearly indicates the shape and size of the calculated data (#3560). The same applies to accumulators and time series (#3578)
+
+* `Profile` observables now provide methods `bin_centers()` and `bin_edges()` to facilitate plotting (#3608)
 
 * The observable `ComForce` was renamed to `TotalForce`, to reflect in the name what it actually calculates (#3471).
 
@@ -158,11 +142,17 @@ Interface changes
 
 * Observable parameters are now immutable (#4206, #4211)
 
+* Observables now check their input parameters (#4211, #4255) and raise an exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+
+* Cylindrical observable classes have an extra `transform_params` argument to change the orientation of the cylindrical coordinates systems and control the origin of the phi angle (#4152)
+
 * The analysis module `energy()` function now returns the lower triangle of the non-bonded interaction matrix, to be consistent with `pressure()` and `stress_tensor()` (#3712)
 
 * Bonds are now immutable (#4350). Bonds added to the list of bonds can no longer be overwritten by a bond of a different type, as it could lead to undefined behavior when the number of bonded partners was higher in the overwriting bond. Bonds can now be removed from the list of bonds, after they have been removed from particles.
 
 * The `system.cuda_init_handle.list_devices()` feature is now a function, and the `system.cuda_init_handle.list_devices_properties()` function disabled in 4.0.0 was restored (#4095)
+
+* CUDA errors now halt the flow of the program by throwing a Python exception with a clear error message (#4095)
 
 * Parameter `particle_scales` of coupling-based fields `PotentialField` and `ForceField` now takes a `dict` object instead of a list of tuples (#4121)
 
@@ -174,6 +164,8 @@ Interface changes
 
 * Several parameters of the `ICC` class are no longer optional: `epsilons`, `normals`, `areas`, `sigmas` (#4162)
 
+* The electrostatic actors charge neutrality check tolerance can now be modified via `actor.charge_neutrality_tolerance`; this is mostly relevant to actors coupled to `ICC`, whose induced charges can have values spanning several orders of magnitude (#4506)
+
 * Electrostatic and magnetostatic methods that support tuning now have a `timings` argument to control the number of integration loops to run during tuning (#4276)
 
 * The `ELC` actor is no longer an electrostatics extension (#4125, #4506). The `ELC` actor now takes a `P3M` actor as argument and modifies it. Only the `ELC` actor needs to be added to the system list of actors. The `ELC` actor can now be removed from the list of actors.
@@ -182,7 +174,7 @@ Interface changes
 
 * The Drude helpers (global variables and free functions) have been gathered into a checkpointable class `DrudeHelpers`, which now relies on particle handles instead of particle ids (#4353)
 
-* Observables now check their input parameters (#4211, #4255) and raise a Python exception when an invalid value is detected (e.g. `min_x > max_x` in profile-based observables)
+* ScaFaCoS integration now supports activating an electrostatics ScaFaCoS actor at the same time as a magnetostatics ScaFaCoS actor (#4036)
 
 * The list of actors can no longer end up in an invalid state: updating an electrostatic or magnetostatic actor with an invalid parameter now automatically restores the original parameter; inserting an invalid electrostatic or magnetostatic actor in the list of actors now automatically removes the actor from the list of active actors, even when the exception happens during tuning (#4506)
 
@@ -209,6 +201,14 @@ Interface changes
 * The domain decomposition cell system was renamed to regular decomposition (#4442). The python function `system.cell_system.set_domain_decomposition()` was renamed to `system.cell_system.set_regular_decomposition()`.
 
 * The `LBBoundaries` slip velocity check was lowered to Mach 0.35, or 0.2 in LB units (#4376)
+
+* The OpenGL visualizer now offers control over the radius of LB velocity arrows,
+  documents all LB-related keyword arguments, and fixed a division-by-zero that
+  triggered a runtime warning for fluid inside boundaries (#4376)
+
+* The `Electrokinetics` class now has an extra optional parameter `ext_force_density`, for consistency with other LB implementations (#4203)
+
+* MDAnalysis integration now checks if the MDAnalysis package version is supported (#4386)
 
 Removed functionality
 ---------------------
@@ -366,7 +366,9 @@ Bug fixes
 
 * The `ELC` actor is now updated when the box size changes in the z-direction (#4231)
 
-* The `DLC` actor no longer crashes the system when tuning fails, instead a Python exception is raised (#4238)
+* The `DLC` actor now raises an exception when tuning fails instead of causing a fatal error (#4238)
+
+* The `MMM1D` actor now raises an exception for incorrect periodicity or cell system instead of causing a segfault (#4064)
 
 * The `DipolarP3M` checkpointing mechanism was fixed (#3879)
 
