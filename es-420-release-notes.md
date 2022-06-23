@@ -41,7 +41,7 @@ Added functionality
 Changed requirements
 --------------------
 
-* The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337, #4489): Python 3.7, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
+* The minimal version of all dependencies was increased (#3375, #3687, #3878, #3984, #3994, #4115, #4312, #4337, #4489): Python 3.8, Cython 0.29.14, CMake 3.16, Boost 1.69, Sphinx 2.3.0 and Python packages based on versions available in Ubuntu 20.04.
 
 * CMake no longer emits a warning about the deprecated `distutils` Python package, which is no longer a requirement (#4433)
 
@@ -87,7 +87,7 @@ Improved documentation
 
 * An error analysis tutorial was added (#4174)
 
-* Tutorials now use the `exercise2` plugin to hide solutions (#3872)
+* Tutorials now use the `exercise2` plugin to hide solutions (#3872); since this plugin doesn't exist for JupyterLab, a conversion script is provided for JupyterLab users (#4522)
 
 * Tutorials have been renamed and organized by difficulty level (#3993)
 
@@ -474,6 +474,6 @@ Under the hood changes
 
 * The `Utils::Mpi::gather_buffer()` function was fixed (#4075). The bug didn't affect ESPResSo.
 
-* Clang 10 warnings were addressed (#4084)
+* Compiler warnings and diagnostics from GCC 11, 12 and Clang 10, 12, 13, 14 were addressed (#4084, #4526)
 
 * The LB coupling for the regular decomposition scheme was rewritten (#4470)
