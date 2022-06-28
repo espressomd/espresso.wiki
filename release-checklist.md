@@ -1,4 +1,3 @@
-
 # Release checklist
 
 * Create the release candidate
@@ -32,12 +31,9 @@
    + Add headers to files that don't have one: [`/maintainer/add_missing_headers.sh`](https://github.com/espressomd/espresso/blob/python/maintainer/add_missing_headers.sh)
    + Relevant threads: [#2198](https://github.com/espressomd/espresso/pull/2198), [#1421](https://github.com/espressomd/espresso/issues/1421)
 * Run CI jobs that are set to manual
-   + Containers for 4.2: `intel:19`, `installation`
-   + Containers for 4.1: `intel:18`, `installation`, `ubuntu:arm64`, `ubuntu:armhf`, `ubuntu:i386`, `ubuntu:ppc64le`, `ubuntu:s390x`
-   + Relevant thread: [#2401](https://github.com/espressomd/espresso/pull/2401)
 * Push the release
    + Fetch the release candidate
-   + Update version number from `X.Y-dev` to `X.Y.Z` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) and `X.Y` in [`/src/config/version.hpp.in`](https://github.com/espressomd/espresso/blob/python/src/config/version.hpp.in)
+   + Update version number from `X.Y-dev` to `X.Y.Z` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
    + Push to the relevant branch
    + In the CI of that branch, run all jobs
    + Workflow:
@@ -116,31 +112,33 @@
 ## No changes after this
 * Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
 * Deploy static documentation to the website
-   + Deploy Sphinx documentation to `/web/espresso/public_html/html/doc${release}`
+   + In a local fork of [https://github.com/espressomd/espressomd.github.io espressomd/espressomd.github.io], do:
      ```bash
-     ssh -i ${HOME}/.ssh/espresso_rsa espresso@elk.icp.uni-stuttgart.de
-     release="4.1.2"
-     tmpdir=$(mktemp -d)
-     cd ${tmpdir}
-     curl -L -o doc.zip https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/-/jobs/191971/artifacts/download
-     unzip doc.zip
-     # hide todo notes (using the default sh terminal, in bash use echo -e)
-     echo '\ndiv.admonition-todo {\n    display: none;\n}' >> build/doc/sphinx/html/_static/basic.css
-     cp -r build/doc/sphinx/html /home/espresso/public_html/html/doc${release}
-     cd
-     rm -rf ${tmpdir}
+     release="4.2.0"
+     git checkout landing_page
+     sed -i -r "s/latest_release: [0-9\.]+/latest_release: ${release}/" metadata.yml
+     git add metadata.yml
+     git commit -m "Update to release ${release}"
+     cp -r ${user_guide_html} doc${release}
+     cp -r ${jupyter_html} tutorials${release}
+     rm doc${release}/.buildinfo
+     echo -e '\n/* hide todo notes */\ndiv.admonition-todo {\n    display: none;\n}' >> doc${release}/_static/custom.css
+     python3 tutorials.py # first, update release version
+     git checkout releases
+     git add doc${release} tutorials${release}.md tutorials${release}
+     git commit -m "Add ${release} user guide and tutorials"
      ```
-   + The private key can be found in the [CI/CD Settings](https://gitlab.icp.uni-stuttgart.de/espressomd/espresso/settings/ci_cd) under section Variables, save it to `${HOME}/.ssh/espresso_rsa` without read rights for other users (`chmod go-r ${HOME}/.ssh/espresso_rsa`)
-   + Nothing to do for Jupyter and LaTeX tutorials, they are deployed automatically ([#3024](https://github.com/espressomd/espresso/pull/3024))
 * Close the corresponding milestone ([milestones](https://github.com/espressomd/espresso/milestones))
 * Update website using the CMS
-   + in http://espressomd.org/wordpress/documentation
+   + in https://espressomd.org/wordpress/documentation
       - Update the latest release documentation
       - Update list of tutorials if anything changed
-   + in http://espressomd.org/wordpress/download
+   + in https://espressomd.org/wordpress/download
       - Update the latest release download (tarball link, release notes and git clone command)
-   + in http://espressomd.org/wordpress
+   + in https://espressomd.org/wordpress
       - Add release news post
       - Remove release posts of older versions
 * Post release notes to the users mailing list (espressomd-users@nongnu.org)
-* Port improvements from the release into the python branch: release notes, grammar/spell checking, new authors, etc.
+* Update the python branch
+   + Port improvements from the release into the python branch: release notes, grammar/spell checking, new authors, etc.
+   + Update version number from `X.Y-dev` to `X.Y+1-dev` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) and `X.Y+1` in [`/src/config/version.hpp.in`](https://github.com/espressomd/espresso/blob/python/src/config/version.hpp.in)
