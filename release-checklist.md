@@ -3,7 +3,7 @@
 * Create the release candidate
    * Create a new branch in a __fork__ of the espressomd/espresso repository
    * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
-   * Open a draft PR of the release candidate against the espressomd/espresso branch of the last release to help visualize the diff (major/minor releases: the PR will be merged into the python branch AND moved to its own branch, bugfix release: the PR will be fast-forwarded into the corresponding minor release branch)
+   * Open a draft PR of the release candidate against the python branch (major or minor release) or against the corresponding minor branch (bugfix release)
 
 ## May change repository
 
@@ -91,17 +91,20 @@
      cd build
      cp ../maintainer/configs/maxset.hpp myconfig.hpp
      rm -rf /tmp/espresso-unit-tests
-     cmake .. -DCMAKE_INSTALL_PREFIX=/tmp/espresso-unit-tests
-     make -j`nproc`
-     make -j`nproc` check_unit_tests
-     make -j`nproc` check_python
-     make -j`nproc` check_tutorials
-     make -j`nproc` check_samples
-     make -j`nproc` check_benchmarks
+     cmake .. -DWITH_CUDA=ON \
+         -DWITH_HDF5=ON -DWITH_STOKESIAN_DYNAMICS=ON -DWITH_SCAFACOS=ON \
+         -DCMAKE_INSTALL_PREFIX=/tmp/espresso-unit-tests -DCTEST_ARGS=-j$(nproc)
+     make -j $(nproc)
+     make -j $(nproc) check_unit_tests
+     make -j $(nproc) check_python
+     make -j $(nproc) check_tutorials
+     make -j $(nproc) check_samples
+     make -j $(nproc) check_benchmarks
      make check_cmake_install
-     make -j`nproc` sphinx
+     make -j $(nproc) sphinx
      make doxygen
-     make -j1 tutorials_html
+     make -j3 tutorials_html
+     make -j $(nproc) check_utils
      ```
    + Sign tarball
      ```bash
