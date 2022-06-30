@@ -8,7 +8,7 @@
    * [Naming conventions](Naming-conventions-and-folder-structure)
    * [[Code review]]
    * [[Filing bug reports]]
-   * [Release checklist](release-checklist)
+   * [Release checklist](Release-checklist)
 * [ESPResSo meeting](ESPResSo-meeting)
 * Planned releases
    <!--
