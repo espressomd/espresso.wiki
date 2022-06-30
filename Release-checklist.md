@@ -1,9 +1,8 @@
-# Release checklist
+Create the release candidate:
 
-* Create the release candidate
-   * Create a new branch in a __fork__ of the espressomd/espresso repository
-   * Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
-   * Open a draft PR of the release candidate against the python branch (major or minor release) or against the corresponding minor branch (bugfix release)
+* Create a new branch in a __fork__ of the espressomd/espresso repository
+* Cherry-pick commits with `git cherry-pick <commit>` and pull requests with `git cherry-pick -m 1 <branch>`
+* Open a draft PR of the release candidate against the python branch (major or minor release) or against the corresponding minor branch (bugfix release)
 
 ## May change repository
 
@@ -103,7 +102,7 @@
      make check_cmake_install
      make -j $(nproc) sphinx
      make doxygen
-     make -j3 tutorials_html
+     make -j 3 tutorials_html
      make -j $(nproc) check_utils
      ```
    + Sign tarball
@@ -113,9 +112,9 @@
      ```
 
 ## No changes after this
-* Tag release and upload tarball+signature using https://github.com/espressomd/espresso/releases
+* Tag release and upload tarball+signature using [Draft a new release](https://github.com/espressomd/espresso/releases/new)
 * Deploy static documentation to the website
-   + In a local fork of [https://github.com/espressomd/espressomd.github.io espressomd/espressomd.github.io], do:
+   + In a local fork of [espressomd/espressomd.github.io](https://github.com/espressomd/espressomd.github.io), do:
      ```bash
      release="4.2.0"
      git checkout landing_page
