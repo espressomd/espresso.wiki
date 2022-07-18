@@ -5,6 +5,7 @@
 Installation instructions for Linux and macOS are available online for the following releases:
 
 * [https://espressomd.github.io/doc/installation.html devel]
+* [https://espressomd.github.io/doc4.2.0/installation.html 4.2.0]
 * [https://espressomd.github.io/doc4.1.4/installation.html 4.1.4]
 * [https://espressomd.github.io/doc4.0.2/installation.html 4.0.2]
 
@@ -48,6 +49,42 @@ The output of the <tt>ipypresso</tt> command will show the localhost URL and the
 ```
 
 Copy one of these URLs in your browser to connect to the local server. If port 8888 is already busy, you can use another port with e.g. <tt>-p 8891:8888</tt> in the Docker command; in that case the output of <tt>ipypresso</tt> will incorrectly show 8888 in the URL and you will have to replace it with 8891.
+
+== In a Gitpod environment ==
+
+Users with a registered account on Gitpod can create a workspace suitable for building ESPResSo. The workspace automatically pulls dependencies and builds the source code in the default configuration. This usually takes 15 min. Here is the direct link:
+
+[https://gitpod.io/#https://github.com/espressomd/espresso https://gitpod.io/#https://github.com/espressomd/espresso].
+
+Once the build has completed, use the terminal to run simulation scripts:
+
+```sh
+$ ./pypresso ../samples/p3m.py
+```
+
+or start a JupyterLab session:
+
+```sh
+$ cd ${GITPOD_REPO_ROOT}/build/doc/tutorials
+$ ../../ipypresso lab --NotebookApp.allow_origin="$(gp url 8888)" \
+    --port=8888 --no-browser
+```
+
+In the bottom-right corner of the IDE, a notification will appear in a box to mention port 8888 is now active. Click the orange button "Make public" to open that port and then Ctrl+click one of the urls in the terminal output to open JupyterLab in a pop-up window. Some web browsers may block the pop-up and ask you to confirm opening an url that starts with <tt>https://8888-espressomd-espresso-</tt>, if that's the case, click on "Allow" to open JupyterLab in a new browser tab. For more information, please refer to the [https://espressomd.github.io/doc/running.html#running-in-the-cloud relevant section in the user guide].
+
+== In a Binder instance ==
+
+The Binder platform offers free spot instances limited to 1 core and 2 GB of RAM. No user account is needed. Here is the direct link:
+
+[https://mybinder.org/v2/gh/jngrad/espresso-binder/HEAD https://mybinder.org/v2/gh/jngrad/espresso-binder/HEAD]
+
+The workspace automatically pulls a Docker image containing a pre-built version of ESPResSo 4.2.0 in its default configuration, and then pip installs its python dependencies. This usually takes less than 4 min. In the main Launcher window, you can open a terminal to run simulation scripts:
+
+```sh
+$ python samples/p3m.py
+```
+
+Note how <tt>python</tt> is used instead of <tt>pypresso</tt>. To run tutorials, navigate to the <tt>tutorials/exercises</tt> folder and open one of the notebooks. The solutions are hidden but can be revealed by clicking on the "Show solutions" buttons. The other folder <tt>tutorials/solutions</tt> contains the same notebooks with the solutions already copy-pasted in the code cells. For more details, please refer to the [https://lists.nongnu.org/archive/html/espressomd-users/2022-07/msg00005.html July 14 2022 mailing list thread].
 
 = Troubleshooting =
 
