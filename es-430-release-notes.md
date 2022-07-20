@@ -1,4 +1,4 @@
-These are the draft release notes for ESPResSo 4.3
+These are the draft release notes for ESPResSo 4.3.0 ([milestone](https://github.com/espressomd/espresso/milestone/12)).
 
 
 ESPResSo 4.3
@@ -12,19 +12,25 @@ change will allow the community to develop new LB methods via
 pystencils and lbmpy and couple them to ESPResSo's molecular
 dynamics engine with relative ease.
 
+Added functionality
+-------------------
+
 Changed requirements
 --------------------
 
 * The waLBerla package is now a dependency of ESPResSo for all LB and EK methods (#2701).
-* The waLBerla dependency requires a C++17-capable compiler (#2701).
 
-Added functionality and documentation
--------------------------------------
+* The waLBerla dependency requires a C++17-capable compiler (#2701).
 
 Feature configuration at compile time
 -------------------------------------
 
+* A Gitpod config file is now available to build the code automatically in a remote Gitpod workspace (#4531).
+
 * waLBerla support is opt-in and can be requested with the `-DWITH_WALBERLA=ON` CMake flag (#2701).
+
+Improved documentation
+----------------------
 
 Interface changes
 -----------------
@@ -37,10 +43,14 @@ Interface changes
 
 * The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
 
-Changed and removed functionality
----------------------------------
+Removed functionality
+---------------------
 
 * The `LBBoundaries` framework was removed (#4381). Shapes can now be passed directly to LB and EK objects.
+
+* The MDAnalysis bindings were removed (#4535)
+
+* The unused and untested `Analysis.v_kappa()` method was removed (#4534)
 
 Improved testing
 ----------------
@@ -51,8 +61,11 @@ Performance enhancements
 Bug fixes
 ---------
 
-New tutorials
--------------
+* The structure factor analysis code no longer double-counts particles when the same particle type is provided twice (#4534).
+
+* The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance.
+
+* The unused and untested `Analysis.v_kappa()` method was removed (#4534)
 
 Under the hood changes
 ----------------------
