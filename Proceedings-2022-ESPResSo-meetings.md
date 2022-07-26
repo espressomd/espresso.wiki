@@ -1,5 +1,25 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-07-26
+
+### Coding day
+
+- selected date: 23 August 2022
+
+### Plans to reduce usage of Cython
+
+- tracking ticket and detailed explanations: [#4542](https://github.com/espressomd/espresso/issues/4542)
+- Cython 3.0 comes with major API changes that are likely to impact ESPResSo
+- 2/3 of the Cython code in ESPResSo was replaced by Python code (latest changes: [#4541](https://github.com/espressomd/espresso/pull/4541))
+- migrating to Python helps us replace our custom `MpiCallbacks` framework by standard MPI and HPX code
+- todo: thermostats and non-bonded interactions
+
+### Summer school organization
+
+- put more emphasis on onsite participation
+- tutorials to draft: LB particle sedimentation (@Patrick), look into Widom+electrostatics (@David)
+- tutors needed for: LJ, charged matter (charged rod, maybe Widom), active matter, LB (Poiseuille flow, sedimentation)
+
 ## 2022-06-14
 
 ### 4.2.0 release
