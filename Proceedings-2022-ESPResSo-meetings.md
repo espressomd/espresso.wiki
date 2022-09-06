@@ -1,5 +1,21 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-09-06
+
+### Summer school
+
+- only need two tutors per day: one for onsite tutorials and one for online tutorials
+   - in case of emergency, JN, Rudolf and Julian can act as replacements
+- online tutorials: VS Code (if this works) or Zoom
+- LB sedimentation tutorial: simulation script ready, works for a 2D system
+
+### Non-bonded interactions refactoring
+
+- new interface doesn't introduce silent API changes ([#4558](https://github.com/espressomd/espresso/pull/4558))
+- unused/untested/undocumented `is_active()` methods will be removed
+- `validate_params()` methods will be fixed (currently they aren't called and some are broken)
+- introduce a way to deactivate potentials
+
 ## 2022-07-26
 
 ### Coding day
