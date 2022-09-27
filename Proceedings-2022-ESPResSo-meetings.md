@@ -1,5 +1,16 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-09-27
+
+### Summer school
+
+* changes to the program
+   * Monday: charged matter lecture, salt solution Widom insertion tutorial (PR [#4546](https://github.com/espressomd/espresso/pull/4546), @David), Lennard-Jones + RDF tutorial
+   * Tuesday: polymers and charged polymers lecture, LB tutorial on sedimentation (PR [#4570](https://github.com/espressomd/espresso/pull/4570), @Patrick, @JN), polymer tutorial on radius of gyration with and without charges (@Mariano, skip diffusion and hydrodynamics) 
+   * Wednesday: discuss content with Markus (@Rudolf)
+   * Thursday: move dev meeting to 16:00 and post agenda to the mailing list
+* Alex S and Christian will be on a meeting from Tuesday noon to Thursday noon
+
 ## 2022-09-06
 
 ### Summer school
