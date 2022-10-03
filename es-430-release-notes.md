@@ -22,6 +22,15 @@ Changed requirements
 
 * The waLBerla dependency requires a C++17-capable compiler (#2701).
 
+* The minimal version of all dependencies was increased (#4532): CMake 3.17, and Python packages
+  versions are pinned on versions available in the Ubuntu 20.04 repository.
+
+* The Intel oneAPI C++ Compiler is now recognized by the CMake build system (#4532).
+
+* Several compilers now require a minimal version (#4532):
+  GCC >=7.0.0, Clang >=8.0.0, AppleClang >=11.0.0,
+  Intel C++ Compiler Classic >=18.0, Intel oneAPI C++ Compiler >= 2021.0.
+
 Feature configuration at compile time
 -------------------------------------
 
@@ -31,6 +40,10 @@ Feature configuration at compile time
 
 Improved documentation
 ----------------------
+
+* A Widom insertion tutorial was added (#4546)
+
+* A lattice-Boltzmann sedimentation tutorial was added (#4570)
 
 Interface changes
 -----------------
@@ -42,6 +55,8 @@ Interface changes
 * LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
 
 * The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
+
+* Class attributes expecting 3 boolean values no longer accept integer values (#4541). It is no longer possible to set properties `system.periodicity`, `particle.fix` and `particle.rotation` with e.g. `[1, 1, 1]` or `[0, 0, 1]`.
 
 Removed functionality
 ---------------------
@@ -60,6 +75,10 @@ Performance enhancements
 
 Bug fixes
 ---------
+
+* Brownian dynamics now integrates the rotational dynamics of rotatable particles whose position is fixed in 3D space (#4548).
+
+* Updating an active non-bonded interactions with `interaction.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
 
 * The structure factor analysis code no longer double-counts particles when the same particle type is provided twice (#4534).
 
