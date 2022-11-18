@@ -195,6 +195,36 @@ When Cython source files (.pyx files) are deleted and replaced with Python files
 
 Likewise, when Cython include files ([https://cython.readthedocs.io/en/latest/src/tutorial/pxd_files.html .pxd files]) are deleted, all existing .so files in the build folder will attempt to load symbols that may no longer exist in the ESPResSo core during import, because .pxd files are included in all .pyx files. This can lead to confusing error messages about missing CUDA shared objects or about missing symbols for a feature X in an unrelated module Y. Since CMake doesn't explicitly track .pxd files, it cannot detect their deletion and therefore will not flag the existing .so files as out-of-date. To remediate this issue, whenever a .pxd file is deleted, clear all generated Cython data with <tt>rm src/python/espressomd/*.cpp</tt> and re-build ESPResSo.
 
+=== Import errors due to Open MPI processor affinity bug ===
+
+The following error message may appear when importing <tt>espressomd</tt>
+in an interactive Python environment:
+
+```
+--------------------------------------------------------------------------
+It looks like orte_init failed for some reason; your parallel process is
+likely to abort.  There are many reasons that a parallel process can
+fail during orte_init; some of which are due to configuration or
+environment problems.  This failure appears to be an internal failure;
+here's some additional information (which may only be relevant to an
+Open MPI developer):
+
+  Setting processor affinity failed failed
+  --> Returned value Error (-1) instead of ORTE_SUCCESS
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[lama:90145] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+```
+
+Open MPI versions 4.x have a regression that prevents running a MPI program in
+singleton mode, i.e. without <tt>mpiexec</tt> or <tt>mpirun</tt>, on certain
+NUMA architectures when the MCA binding policy is set to "numa". This bug is
+known to affect AMD Ryzen and AMD EPYC processors. To disable this feature,
+set environment variable <tt>OMPI_MCA_hwloc_base_binding_policy=none</tt>.
+
 === Unit tests runtime error about libcuda.so ===
 
 The following error message can appear if your OpenMPI library was built with CUDA support but your hardware doesn't have a CUDA-capable GPU:
