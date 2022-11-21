@@ -29,8 +29,6 @@ Changed requirements
 
 * The Intel oneAPI C++ Compiler is now recognized by the CMake build system (#4532).
 
-* The Clang 14 and AppleClang 14 compilers are now supported (#4601).
-
 * Several compilers now require a minimal version (#4532):
   GCC >=7.0.0, Clang >=8.0.0, AppleClang >=11.0.0,
   Intel C++ Compiler Classic >=18.0, Intel oneAPI C++ Compiler >= 2021.0.
@@ -48,12 +46,6 @@ Improved documentation
 * A Widom insertion tutorial was added (#4546)
 
 * A lattice-Boltzmann sedimentation tutorial was added (#4570)
-
-* The documentation now reflects that the lattice-Boltzmann profile observables work in parallel (#4583)
-
-* The active matter tutorial now uses an adequate engine dipole for the swimmer particle (#4585)
-
-* The error analysis tutorials have been improved (#4597)
 
 Interface changes
 -----------------
@@ -75,8 +67,6 @@ Removed functionality
 
 * The MDAnalysis bindings were removed (#4535)
 
-* The unused and untested `Analysis.v_kappa()` method was removed (#4534)
-
 * The `DipolarDirectSumWithReplicaCpu` method was removed, since the `DipolarDirectSumCpu` method now supports replicas (#4559).
 
 Improved testing
@@ -88,19 +78,7 @@ Performance enhancements
 Bug fixes
 ---------
 
-* Brownian dynamics now integrates the rotational dynamics of rotatable particles whose position is fixed in 3D space (#4548).
-
 * Updating an active non-bonded interactions with `interaction.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
-
-* Particles created without a user-specified type can now participate in reactions (#4589)
-
-* When a Monte Carlo displacement move is rejected, the original particle velocity is restored (#4589)
-
-* The structure factor analysis code no longer double-counts particles when the same particle type is provided twice (#4534).
-
-* The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance.
-
-* The unused and untested `Analysis.v_kappa()` method was removed (#4534)
 
 Under the hood changes
 ----------------------
