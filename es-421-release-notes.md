@@ -21,6 +21,8 @@ Improved documentation
 
 * The tutorials can now be used in VS Code Jupyter (both the desktop and web versions) and the mathematical formula are now correctly displayed (#4531)
 
+* All ESPResSo-specific CMake options are now documented in the installation chapter of the user guide (#4608)
+
 Interface changes
 -----------------
 
@@ -54,5 +56,9 @@ Under the hood changes
 * The Clang 14 and AppleClang 14 compilers are now supported (#4601).
 
 * Several Clang 14 compiler diagnostics have been addressed (#4606).
+
+* The pypresso script now prints a warning when running with MCA binding policy "numa" on NUMA architectures that are not supported in singleton mode by Open MPI 4.x (#4607)
+
+* The config file generator has been rewritten to properly handle external features and compiler errors (#4608)
 
 * GitHub Workflows security hardening (#4577).
