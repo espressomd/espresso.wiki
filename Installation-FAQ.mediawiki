@@ -216,14 +216,22 @@ Open MPI developer):
 *** on a NULL communicator
 *** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
 ***    and potentially your MPI job)
-[lama:90145] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+[coyote10:741448] Local abort before MPI_INIT completed completed successfully,
+but am not able to aggregate error messages, and not able to guarantee that all
+other processes were killed!
 ```
 
 Open MPI versions 4.x have a regression that prevents running a MPI program in
 singleton mode, i.e. without <tt>mpiexec</tt> or <tt>mpirun</tt>, on certain
 NUMA architectures when the MCA binding policy is set to "numa". This bug is
-known to affect AMD Ryzen and AMD EPYC processors. To disable this feature,
-set environment variable <tt>OMPI_MCA_hwloc_base_binding_policy=none</tt>.
+known to affect AMD Ryzen and AMD EPYC processors. This issue can be fixed by
+changing the MCA binding policy, for example to <tt>l3cache</tt> or <tt>none</tt>,
+using the following environment variables:
+
+```sh
+export OMPI_MCA_hwloc_base_binding_policy="l3cache"
+export OMPI_MCA_rmaps_base_mapping_policy="l3cache"
+```
 
 === Unit tests runtime error about libcuda.so ===
 
