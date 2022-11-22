@@ -1,5 +1,35 @@
 # Proceedings of the 2022 ESPResSo meetings
 
+## 2022-11-22
+
+### Upcoming changes to ESPResSo
+
+* Open MPI processor binding bug in Ubuntu 22.04
+   * FAQ section: [ Import errors due to Open MPI processor affinity bug ](https://github.com/espressomd/espresso/wiki/Installation-FAQ#Import_errors_due_to_Open_MPI_processor_affinity_bug)
+   * upstream ticket: [open-mpi/ompi#11097](https://github.com/open-mpi/ompi/issues/11097)
+   * only affects singleton mode, i.e. `./pypresso script.py` is affected but `mpiexec -n 1 ./pypresso script.py` isn't
+   * ICP workstations now use the `l3cache` binding policy
+* GPU support for ESPResSo from CUDA 11.0 onward
+   * ESPResSo will soon migrate to C++17, which is not supported by CUDA 10
+   * CUDA 11.0 will soon be required for GPU support; CUDA 11.5 or later is strongly recommended
+   * to continue using older GPUs, e.g. on the bee cluster, use ESPResSo 4.2.0 which still supports CUDA 10
+* new CMake configuration for ESPResSo
+   * ESPResSo will soon change its build system to disambiguate ESPResSo build options from walberla/kdpart/stokesian build options
+   * example: `cmake .. -D WITH_CUDA=ON` becomes `cmake .. -D ESPRESSO_BUILD_WITH_CUDA=ON` for all external features
+   * the new names will be documented in the user guide, section [2.4.4. Options and Variables](https://espressomd.github.io/doc/installation.html#options-and-variables)
+* 4.2.1 bugfix release
+   * [draft release notes](https://github.com/espressomd/espresso/wiki/es-421-release-notes)
+
+### Summer school feedback
+
+* low turnout (6 on-site participants from outside the ICP), even though this school was focused on on-site participation (poster session with lightning talk, all online registrations from European participants were followed up by a request to participate on-site)
+* for next time:
+   * make certificate of attendance conditional on filling out the satisfaction survey
+   * mention the lightning talk in the program in a self-contained sentence (double-check with Keerthi)
+   * send invitation to research groups
+   * do an ESPResSo install party before the event starts
+   * the pystencils and lbmpy tutorials need to be improved with links to the documentation (invite them to a coding day)
+
 ## 2022-09-27
 
 ### Summer school
