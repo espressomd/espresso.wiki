@@ -1,5 +1,5 @@
 These are the draft release notes for ESPResSo 4.2.1
-
+The release candidate pull request can be found [here](https://github.com/espressomd/espresso/pull/4611).
 
 ESPResSo 4.2.1
 ==============
@@ -13,7 +13,7 @@ Changed requirements
 Improved documentation
 ----------------------
 
-* The documentation now reflects that the lattice-Boltzmann profile observables work in parallel (#4583)
+* The user guide now reflects that the lattice-Boltzmann profile observables work in parallel (#4583)
 
 * The active matter tutorial now uses an adequate engine dipole for the swimmer particle (#4585)
 
@@ -22,6 +22,8 @@ Improved documentation
 * The tutorials can now be used in VS Code Jupyter (both the desktop and web versions) and the mathematical formula are now correctly displayed (#4531)
 
 * All ESPResSo-specific CMake options are now documented in the installation chapter of the user guide (#4608)
+
+* Minor formatting issues in Sphinx and typos in Python docstrings were addressed (#4608)
 
 Interface changes
 -----------------
@@ -50,6 +52,8 @@ Bug fixes
 
 * The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance (#4534).
 
+* The build system no longer silently ignores invalid external feature definitions in `myconfig.hpp` and CMake files (#4608). This issue would only affect feature developers, as well as users of very old compilers, and would lead to ESPResSo builds missing features.
+
 Under the hood changes
 ----------------------
 
@@ -61,4 +65,4 @@ Under the hood changes
 
 * The config file generator has been rewritten to properly handle external features and compiler errors (#4608)
 
-* GitHub Workflows security hardening (#4577).
+* Security hardening for GitHub Workflows (#4577) and Codecov (#4600).
