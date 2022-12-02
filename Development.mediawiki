@@ -61,8 +61,11 @@ pre-commit
 You will need the python packages <tt>autopep8</tt>, <tt>pylint</tt>, and <tt>pycodestyle</tt> with the versions given in
 [https://github.com/espressomd/espresso/tree/python/requirements.txt <tt>requirements.txt</tt>]. These versions are updated
 every two years to match the versions available in the Ubuntu LTS releases. If you don't have these versions installed,
-you can install them locally with <tt>pip3 install --user 'autopep8==A.B.C' 'pylint==D.E.F' 'pycodestyle==G.H.I'</tt>
-where the uppercase letters need to be replaced with the actual version numbers.
+you can install them locally with:
+
+```sh
+pip3 install --user -c requirements.txt autopep8 pylint pycodestyle
+```
 
 = Testing =
 
