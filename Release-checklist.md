@@ -90,9 +90,9 @@ Create the release candidate:
      cd build
      cp ../maintainer/configs/maxset.hpp myconfig.hpp
      rm -rf /tmp/espresso-unit-tests
-     cmake .. -DWITH_CUDA=ON \
-         -DWITH_HDF5=ON -DWITH_STOKESIAN_DYNAMICS=ON -DWITH_SCAFACOS=ON \
-         -DCMAKE_INSTALL_PREFIX=/tmp/espresso-unit-tests -DCTEST_ARGS=-j$(nproc)
+     cmake .. -D ESPRESSO_BUILD_WITH_CUDA=ON -D ESPRESSO_BUILD_WITH_HDF5=ON \
+         -D ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS=ON -D ESPRESSO_BUILD_WITH_SCAFACOS=ON \
+         -D CMAKE_INSTALL_PREFIX=/tmp/espresso-unit-tests -D ESPRESSO_CTEST_ARGS=-j$(nproc)
      make -j $(nproc)
      make -j $(nproc) check_unit_tests
      make -j $(nproc) check_python
