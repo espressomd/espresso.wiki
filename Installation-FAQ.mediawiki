@@ -104,7 +104,7 @@ If you need ccmake (the curses interface to CMake), you will need to compile CMa
 When running CMake twice in the same build folder with external projects enabled (e.g. Stokesian Dynamics or waLBerla), CMake can fail the second time with the following message:
 
 ```
-cmake -DWITH_CUDA=OFF -DWITH_WALBERLA=ON ..
+cmake -D ESPRESSO_BUILD_WITH_CUDA=OFF -D ESPRESSO_BUILD_WITH_WALBERLA=ON ..
 [ 11%] Performing update step for 'stokesian_dynamics-populate'
 fatal: reference is not a tree: 862a7537a366f0c32f0c25e46bd107bea590faea
 CMake Error at /ssd/espresso/build/_deps/stokesian_dynamics-subbuild/stokesian_dynamics-populate-prefix/tmp/stokesian_dynamics-populate-gitupdate.cmake:175 (execute_process):
