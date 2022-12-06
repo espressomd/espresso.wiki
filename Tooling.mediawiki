@@ -12,20 +12,20 @@ __TOC__
 You will need a recent version of CMake to compile the code. If your version of
 CMake is too old, you can install a newer one with the <tt>pip</tt> package manager:
 ```bash
-pip3 install --user 'cmake==3.18'
+pip3 install --user 'cmake==3.22'
 ```
 
 The build time can be reduced by using [https://ccache.samba.org/ ccache].
-This can be enabled by the CMake option <tt>WITH_CCACHE</tt>, e.g.
+This can be enabled by the CMake option <tt>ESPRESSO_BUILD_WITH_CCACHE</tt>, e.g.
 ```bash
-cmake -D WITH_CCACHE=ON .
+cmake -D ESPRESSO_BUILD_WITH_CCACHE=ON .
 ```
 
 The project doesn't provide a custom [https://cmake.org/cmake/help/v3.18/module/CMakeGraphVizOptions.html CMakeGraphVizOptions]
 configuration file, but it is still possible to export the list of CMake target dependencies
 as a graph with the following commands:
 ```sh
-cmake . -D WITH_TESTS=OFF
+cmake . -D ESPRESSO_BUILD_TESTS=OFF
 cmake --graphviz=targets-deps-graph.dot . ..
 dot -Tps targets-deps-graph.dot -o targets-deps-graph.ps
 ```
@@ -36,24 +36,24 @@ The build system integrates well with static analysis tools:
 
 [https://clang.llvm.org/extra/clang-tidy/ Clang-Tidy]:
 ```sh
-cmake .. -DWITH_CLANG_TIDY=ON
+cmake .. -D ESPRESSO_BUILD_WITH_CLANG_TIDY=ON
 ```
 
 [https://sourceforge.net/projects/cppcheck/ Cppcheck]:
 ```sh
-cmake .. -D WITH_CPPCHECK=ON -D CMAKE_BUILD_TYPE=Debug -D WITH_CUDA=OFF
+cmake .. -D ESPRESSO_BUILD_WITH_CPPCHECK=ON -D CMAKE_BUILD_TYPE=Debug -D ESPRESSO_BUILD_WITH_CUDA=OFF
 ```
 
 [https://clang-analyzer.llvm.org/scan-build.html scan-build]:
 ```sh
-scan-build cmake .. -DCMAKE_BUILD_TYPE=Debug -DWITH_CUDA=OFF -DWITH_PYTHON=OFF
+scan-build cmake .. -D CMAKE_BUILD_TYPE=Debug -D ESPRESSO_BUILD_WITH_CUDA=OFF -D ESPRESSO_BUILD_WITH_PYTHON=OFF
 scan-build -k -o static-analysis/ make -j$(nproc)
 scan-build -k -o static-analysis/ make -j$(nproc) check_unit_tests
 ```
 
 [https://include-what-you-use.org/ include-what-you-use]:
 ```sh
-cmake .. -DCMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
+cmake .. -D CMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
 ```
 
 = Python packages =
