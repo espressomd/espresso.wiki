@@ -126,7 +126,7 @@ MPI using 1, 2, 4, 8 and 16 threads. The timing statistics will be stored as com
 
 Procedure:
 * customize the benchmark simulation parameters by editing the <tt>python_benchmark()</tt> calls in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
-* enable benchmarks with <tt>cmake . -DWITH_BENCHMARKS=ON -DTEST_TIMEOUT=3600 -DCMAKE_BUILD_TYPE=Release</tt>
+* enable benchmarks with <tt>cmake . -D ESPRESSO_BUILD_BENCHMARKS=ON -D ESPRESSO_TEST_TIMEOUT=3600 -D CMAKE_BUILD_TYPE=Release</tt>
 * remove slow features from the <tt>myconfig.hpp</tt> files, such as <tt>ADDITIONAL_CHECKS</tt>
 * run <tt>make benchmark</tt>
 
