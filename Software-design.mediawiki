@@ -224,7 +224,7 @@ CMake-based projects that provide functionality to ESPResSo are included using t
 This approach enables pinning the library version and patching the source code.
 
 ```cmake
-if(WITH_WALBERLA)
+if(ESPRESSO_BUILD_WITH_WALBERLA)
   include(FetchContent)
   FetchContent_Declare(
     walberla
@@ -238,7 +238,7 @@ if(WITH_WALBERLA)
   set(CMAKE_POSITION_INDEPENDENT_CODE on CACHE BOOL "")
   add_subdirectory("${walberla_SOURCE_DIR}" "${walberla_BINARY_DIR}")
   set(WALBERLA_LIBS walberla::core walberla::blockforest walberla::boundary walberla::field walberla::lbm)
-endif(WITH_WALBERLA)
+endif()
 ```
 
 Another method consists in loading the library from the system via environment variables,
