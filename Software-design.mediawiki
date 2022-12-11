@@ -2,20 +2,63 @@ This page documents the way ESPResSo is designed and how it interfaces with libr
 
 __TOC__
 
-= Core =
+== MPI parallelism ==
 
-== MPI parallel code ==
+In ESPResSo, most of the program control flow takes place on the process at MPI rank 0
+(called the "head node"). The n-1 other MPI processes ("worker nodes") are idle and blocked
+by an infinite loop that waits for a message from the head node to trigger a function call.
+This is the reason why the Python package mpi4py doesn't work with ESPResSo.
 
-ESPResSo uses a MPI callback mechanism based on a visitor pattern. At the start of
-the program, global variables from the head node are communicated to the worker nodes.
-The script interface sends and receives data from the core on the head node. When
-particles are created, the head node distributes them to the corresponding worker
-nodes based on the currently active domain decomposition.
+This MPI callback mechanism is internally implemented using a visitor pattern that controls
+how the return value of the parallel tasks will be reduced on the head node. The Python
+interpreter has direct control over the script interface (via Cython bindings) on the head
+node. How the head node will distribute work to the worker nodes is influenced by the
+Python class MPI creation policy:
 
-Functions in the script interface that change the global state of the system in the core or
-accesses particles are implemented using callbacks. There are also "event" callbacks that
-get triggered when the global state of the system changes, e.g. the box dimensions in NpT
-simulations, to synchronize the global state on every MPI rank.
+* "GLOBAL" policy: the head node forwards all user input to the worker nodes immediately
+** execution on the head and worker nodes is almost always synchronous
+** this is the preferred policy when developing new features
+* "LOCAL" policy: the head node decides which tasks to distribute to the worker nodes
+** execution on the head and worker nodes is always asynchronous
+** worker nodes wait for a MPI message that instructs them to either fetch parameters from the head node, or call a function
+** this is the legacy policy
+
+Sometimes, the worker nodes need to return early and end up back in the MPI blocking loop,
+so that the head node can call an asynchronous callback. This is needed for old code that
+hasn't been made fully MPI-parallel yet. Since the 4.2 release of ESPResSo, there aren't
+many places left where this is needed, and they are progressively being replaced by fully
+synchronous code. Also since 4.2, the script interface exposes the MPI communicator, such
+that <tt>boost::mpi</tt> operations can be carried out outside of the core.
+
+== Core ==
+
+=== Hooks mechanism ===
+
+The ESPResSo core is designed to be extremely modular. Algorithms implemented
+in the core will work independently from one another, however it is sometimes
+necessary to exchange information between two algorithms. For example, the
+particle propagator must communicate with the lattice-Boltzmann propagator,
+such that momentum can be exchanged between the particles and fluid, and
+electrostatic algorithms need to know about changes to the cell system to
+re-tune their parameters.
+
+This communication is carried out using hooks that are triggered by "events",
+such as a change in the number of particles, cell system, box geometry or
+periodicity, or the introduction of numerical solvers for electrostatics,
+magnetostatics or hydrodynamics. These callbacks are responsible for adapting
+system-dependent parameters (e.g. long-range method cutoffs), raising an error
+that blocks an invalid change to the system and rolls back the state of the
+system (e.g. charge neutrality violation, box periodicity violation) or
+synchronizing the global state of a method across every MPI rank.
+
+=== MPI parallel code ===
+
+Functions in the script interface with "LOCAL" policy that change the
+global state of the system in the core are implemented using callbacks.
+Each callback needs to declare its reduction policy using a macro.
+The callback will typically run synchronously on the head and worker nodes,
+although there are rare situations where the callback will run synchronously
+on the worker nodes while the head node runs a different, yet related, callback.
 
 Below is one possible implementation of a callback to calculate the total linear momentum of
 the system. The momentum calculation is written in the callback <tt>calc_linear_momentum_local()</tt>.
@@ -32,11 +75,11 @@ where it can be called by the user on the head node.
 
 /** Callback to calculate the linear momentum of the cell on this node. */
 static Utils::Vector3d calc_linear_momentum_local() {
-  auto const particles = cell_structure.local_particles();
+  auto const particles = ::cell_structure.local_particles();
   auto const momentum =
       std::accumulate(particles.begin(), particles.end(), Utils::Vector3d{},
-                      [](Utils::Vector3d &m, Particle const &p) {
-                        return m + p.p.mass * p.m.v;
+                      [](Utils::Vector3d const &acc, Particle const &p) {
+                        return acc + p.mass() * p.v();
                       });
   return momentum;
 }
@@ -44,60 +87,56 @@ static Utils::Vector3d calc_linear_momentum_local() {
 REGISTER_CALLBACK_REDUCTION(calc_linear_momentum_local,
                             std::plus<Utils::Vector3d>())
 
-/** Calculate the total linear momentum of the system.
- *  Must be called on the head node.
- */
+/** Calculate the total linear momentum of the system. Head node only! */
 Utils::Vector3d calc_linear_momentum() {
-  Utils::Vector3d const result = mpi_call(::Communication::Result::reduction,
-                                          std::plus<Utils::Vector3d>(),
-                                          calc_linear_momentum_local);
-  return result;
+  return mpi_call(::Communication::Result::reduction,
+                  std::plus<Utils::Vector3d>(),
+                  calc_linear_momentum_local);
 }
 ```
 
-There are specialized macros and <tt>mpi_call()</tt> overloads to accommodate for a
-wide range of collective operations. See the doxygen documentation of header files
+There are specialized <tt>REGISTER_*()</tt> macros and <tt>mpi_call_*()</tt>
+overloads to accommodate for a wide range of collective operations.
+See the doxygen documentation of header files
 [http://espressomd.org/html/dox/MpiCallbacks_8hpp.html MpiCallbacks.hpp] and
 [http://espressomd.org/html/dox/communication_8hpp.html communication.hpp]
 for more details.
 
-== Exception mechanism ==
+=== Exception mechanism ===
 
-=== Non-parallel functions ===
+==== Parallel functions ====
 
-Functions called exclusively on the head node should throw an exception. The
-corresponding import in the Python interface should decorate the symbol with
-<tt>except +</tt>, so that the C++ exception gets transformed into a Python
-exception.
+Functions called by MPI callbacks have two options. The first one is to throw
+an exception. In that case, the script interface caller should wrap the throwing
+callee within a <tt>context()->parallel_try_catch([&]() { /*...*/ }</tt> to
+capture the exception and communicate it to the head node. Example:
 
-```python
-# sd.pxd
-cdef extern from "sd.hpp":
-    void set_sd_viscosity(double eta) except +
-```
 ```c++
-/* sd.hpp */
-void set_sd_viscosity(double eta);
+#include "script_interface/auto_parameters/AutoParameters.hpp"
+#include "script_interface/get_value.hpp"
 
-/* sd.cpp */
-#include <stdexcept>
+#include <memory>
 #include <string>
 
-double sd_viscosity;
-void set_sd_viscosity(double eta) {
-  if (eta < 0.0)
-    throw std::runtime_error("invalid viscosity: " + std::to_string(eta));
-  sd_viscosity = eta;
-}
+namespace ScriptInterface::Feature {
+class MyFeature : public AutoParameters<MyFeature> {
+  std::shared_ptr<::MyFeatureInTheCore> m_actor;
+public:
+  void do_construct(VariantMap const &params) override {
+    context()->parallel_try_catch([this, &params]() {
+      m_actor = std::make_shared<::MyFeatureInTheCore>(
+          get_value<double>(params, "prefactor"),
+          get_value<bool>(params, "verbose"));
+    });
+  }
+};
+} // namespace ScriptInterface::Feature
 ```
 
-=== Parallel functions ===
-
-Functions called by MPI callbacks cannot throw exceptions. Instead they should use
-the runtime errors logging mechanism to log the error message.
-All Python functions that indirectly call such a callback must add a call to
-<tt>handle_errors()</tt>, which will halt the flow of the program if the logger
-contains error messages (by wrapping them in a Python exception).
+The second option is to log a runtime error in the global runtime error queue.
+In that case, the Python caller must add a call to <tt>handle_errors()</tt>
+after the throwing callee, which will halt the flow of the program if the
+queue contains error messages. Example:
 
 ```c++
 /* p3m.hpp */
@@ -109,12 +148,12 @@ void p3m_tune();
 #include "communication.hpp"
 
 void p3m_tune_local() {
-  int error = sanity_checks();
+  auto const error = sanity_checks();
   if (error) {
     runtimeErrorMsg() << "sanity checks failed";
     return;
   }
-  /* implementation not shown */
+  /* ... */
 }
 
 REGISTER_CALLBACK(p3m_tune_local)
@@ -139,7 +178,35 @@ def tune():
     handle_errors("P3M tuning failed")
 ```
 
-=== CUDA functions ===
+==== Non-parallel functions ====
+
+Functions called exclusively on the head node should throw an exception. The
+corresponding import in the Python interface should decorate the symbol with
+<tt>except +</tt>, so that the C++ exception gets transformed into a Python
+exception. Example:
+
+```python
+# sd.pxd
+cdef extern from "sd.hpp":
+    void set_sd_viscosity(double eta) except +
+```
+```c++
+/* sd.hpp */
+void set_sd_viscosity(double eta);
+
+/* sd.cpp */
+#include <stdexcept>
+#include <string>
+
+double sd_viscosity;
+void set_sd_viscosity(double eta) {
+  if (eta < 0.0)
+    throw std::runtime_error("invalid viscosity: " + std::to_string(eta));
+  sd_viscosity = eta;
+}
+```
+
+==== CUDA functions ====
 
 CUDA functions return an error code upon failure. This code can be converted to a
 runtime error using <tt>throw cuda_runtime_error_cuda(error_code)</tt>,
@@ -176,7 +243,7 @@ int n_devices_local_node() {
 }
 ```
 
-=== Cython interface ===
+==== Cython interface ====
 
 Whenever possible, Cython should only check variable types and the core should check
 the variable values. This avoids unnecessary code duplication between the core and
@@ -187,9 +254,9 @@ The test case should also check the system isn't left in an undefined state, i.e
 are raised before values in the core are changed. See for example commit
 [https://github.com/espressomd/espresso/commit/8977e50c597486 <tt>8977e50</tt>].
 
-= Submodules =
+== Submodules ==
 
-== Internal libraries ==
+=== Internal libraries ===
 
 Functionality that doesn't depend on the state of the system can be extracted from the
 <tt>EspressoCore</tt> target and stored in a submodule of <tt>src/</tt>. This is used for
@@ -213,11 +280,11 @@ src/
              \--- feature_test.cpp
 ```
 
-== External libraries ==
+=== External libraries ===
 
 External libraries can be added to the project after approval from the core team.
 
-=== CMake ===
+==== CMake ====
 
 CMake-based projects that provide functionality to ESPResSo are included using the
 [https://cmake.org/cmake/help/latest/module/FetchContent.html FetchContent] method.
@@ -250,7 +317,7 @@ find_program(IPYTHON_EXECUTABLE NAMES jupyter ipython3 ipython)
 pkg_check_modules(SCAFACOS scafacos)
 ```
 
-=== C++ bridge ===
+==== C++ bridge ====
 
 For better [https://en.wikipedia.org/wiki/Separation_of_concerns separation of concerns],
 the external library should not expose its public interface to the <tt>EspressoCore</tt>
@@ -349,34 +416,9 @@ double feature_energy(int position) {
 }
 ```
 
-= Script interface =
+== Script interface ==
 
-== Exporting symbols from the core ==
-
-C++ functions and classes from the ESPResSo core are exported in the Python interface
-using the <tt>src/python/espressomd/*.pxd</tt> files. These exported symbols can then
-be used within <tt>cdef</tt> functions in <tt>src/python/espressomd/*.pyx</tt> files.
-
-```python
-# interface.pxd
-cdef extern from "cuda_init.hpp":
-    int cuda_get_device()
-
-# interface.pyx
-from . cimport interface  # get symbols from the pxd file
-
-cdef device(self):
-    """Get device id."""
-    dev = cuda_get_device()
-    if dev == -1:
-        raise Exception("cuda device get error")
-    return dev
-```
-
-Likewise, struct and class declarations can be copy-pasted in .pxd files to allow
-returning a copy of a core object in a Cython function.
-
-== Using handles to core and script interface objects ==
+=== Using handles to core and script interface objects ===
 
 Classes declared in the core can be instantiated in the core and managed by the script
 interface, or be directly instantiated in the script interface. This is achieved using
@@ -508,7 +550,7 @@ void initialize(Utils::Factory<ObjectHandle> *om) {
 } /* namespace ScriptInterface */
 ```
 
-=== The AutoParameters framework ===
+==== The AutoParameters framework ====
 
 The <tt>AutoParameters</tt> framework provides tools to register members of the wrapped
 core class and expose them to the python script interface. It is possible to configure
@@ -582,7 +624,7 @@ public:
 ```
 
 
-== Checkpointing ==
+=== Checkpointing ===
 
 To enable checkpointing, Python classes need to define special methods to serialize
 and deserialize themselves. This is usually achieved by implementing adequate
@@ -593,3 +635,38 @@ module. When loading the system from a checkpoint file, pickle will read the val
 and pass it to the class as the <tt>params</tt> argument to the <tt>__setstate__</tt>
 function to instantiate an object. During this instantiation, the <tt>__init__(self)</tt>
 method is not called.
+
+Usually, the <tt>AutoParameters</tt> framework takes care of checkpointing directly.
+However, if the Python class holds non-regenerable data, it becomes necessary to
+implement the aforementioned serialization methods. When in doubt, look at how the
+other Python classes handle checkpointing.
+
+=== Exporting symbols from the core directly in Cython ===
+
+For historical reasons, some C++ functions and classes from the ESPResSo core are
+exported in the Python interface using <tt>src/python/espressomd/*.pxd</tt> files.
+These exported symbols can then be used within <tt>cdef</tt> functions in
+<tt>src/python/espressomd/*.pyx</tt> files. Example:
+
+```python
+# interface.pxd
+cdef extern from "cuda_init.hpp":
+    int cuda_get_device()
+
+# interface.pyx
+from . cimport interface  # get symbols from the pxd file
+
+cdef device(self):
+    """Get device id."""
+    dev = cuda_get_device()
+    if dev == -1:
+        raise Exception("cuda device get error")
+    return dev
+```
+
+Likewise, struct and class declarations can be copy-pasted in .pxd files to allow
+returning a copy of a core object in a Cython function.
+
+This is not the preferred way of exposing core functionality to the Python interface.
+In ESPResSo 4.2, most of this code was removed, and the remaining Cython code
+will progressively be replaced by regular Python code.
