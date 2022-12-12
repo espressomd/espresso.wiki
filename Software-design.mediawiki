@@ -623,6 +623,62 @@ public:
 } // namespace ScriptInterface
 ```
 
+==== Calling core methods and functions ====
+
+Script interface classes typically contain a <tt>do_call_method()</tt> method that maps strings to core functions.
+When core functions take parameters, they are converted from a variant type to the required type.
+If conversion fails, for example the user provided a string when an integer was expected,
+the script interface automatically throws an exception that gets converted to a Python exception.
+However, the script interface class (or the core class) must do range checks on these converted values.
+
+Sometimes, the return value of the core function needs to be reduced, typically via a sum
+(e.g. for extensive properties of the system), or via an optional reduction
+(i.e. when only one MPI rank returns a value and all other ranks return an empty object).
+
+```c++
+#include "script_interface/ScriptInterface.hpp"
+#include "script_interface/auto_parameters/AutoParameters.hpp"
+#include <memory>
+#include <stdexcept>
+
+namespace ScriptInterface {
+class MyClass : public AutoParameters<MyClass> {
+  std::shared_ptr<Protocol> m_protocol;
+public:
+  Variant do_call_method(std::string const &name,
+                         VariantMap const &params) override {
+    if (name == "set_velocity") {
+      if (not m_protocol) {
+        throw std::invalid_argument("Set a protocol first");
+      }
+      m_protocol->protocol().set_velocity = get_value<int>(params, "velocity");
+    } else if (name == "set_protocol") {
+      context()->parallel_try_catch([this, &params]() {
+        auto const protocol = params.at("protocol");
+        if (is_none(protocol)) {
+          do_set_parameter("protocol", protocol);
+          return;
+        }
+        // check input arguments
+        m_protocol = get_value<std::shared_ptr<Protocol>>(protocol);
+        auto const direction = get_value<int>(params, "direction");
+        auto const normal = get_value<int>(params, "normal");
+        if (normal == direction) {
+          throw std::invalid_argument("Parameters 'direction' and 'normal' must differ");
+        }
+        ::core_set_protocol(m_protocol->protocol());
+        m_protocol->protocol().set(direction, normal);
+        }
+      });
+    } else if (name == "get_total_force") {
+      auto const force_local = m_protocol->get_force();
+      return mpi_reduce_sum(context()->get_comm(), force_local);
+    }
+    return {};
+  }
+};
+} // namespace ScriptInterface
+```
 
 === Checkpointing ===
 
