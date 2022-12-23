@@ -23,10 +23,14 @@ Improved documentation
 
 * All ESPResSo-specific CMake options are now documented in the installation chapter of the user guide (#4608)
 
+* Python package installation instructions no longer feature package version pinning; instead, `requirements.txt` is used as a constraint file (#4638).
+
 * Minor formatting issues in Sphinx and typos in Python docstrings were addressed (#4608)
 
 Interface changes
 -----------------
+
+* A new boolean property `System.virtual_sites.override_cutoff_check` was introduced to allow disabling the cutoff range checks from virtual sites (#4623).
 
 Removed functionality
 ---------------------
@@ -42,17 +46,25 @@ Performance enhancements
 Bug fixes
 ---------
 
+* The checkpointing mechanism now properly restores the particle quaternion and all derived quantities (#4637). Release 4.2.0 introduced a regression that caused checkpoint files to overwrite the particle quaternion/director by a unit vector pointing along the z direction, when the `DIPOLES` feature was part of the myconfig file. This lead to incorrect trajectories when reloading a simulation from a checkpoint file, if the particle director played a role in the simulation (ex: relative virtual sites, Gay-Berne potential, anisotropic particles, active particles, etc.). In addition, the angular velocity in body frame was restored with the wrong orientation. Since the default myconfig file contains `DIPOLES`, most ESPResSo users were affected.
+
 * Brownian dynamics now integrates the rotational dynamics of rotatable particles whose position is fixed in 3D space (#4548).
 
 * Particles created without a user-specified type can now participate in reactions (#4589)
 
 * When a Monte Carlo displacement move is rejected, the original particle velocity is now restored (#4589)
 
+* Reaction methods now rebuild the list of free particle ids every time `ReactionAlgorithm::do_reaction()` and `WidomInsertion::calculate_particle_insertion_potential_energy()` are called (#4609). This is needed to allow multiple concurrent reactions, as well as avoiding subtle bugs when both the user and a reaction method tried to create a new particle with an id that used to belong to a deleted particle.
+
+* The `System.part.pairs()` method now returns the correct particle pairs when particle ids aren't both contiguous and starting from 0 (#4628). The regression was introduced in 4.2.0.
+
 * The structure factor analysis code no longer double-counts particles when the same particle type is provided twice (#4534).
 
 * The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance (#4534).
 
 * The build system no longer silently ignores invalid external feature definitions in `myconfig.hpp` and CMake files (#4608). This issue would only affect feature developers, as well as users of very old compilers, and would lead to ESPResSo builds missing features.
+
+* The observable tests now longer rely on deprecated numpy options that were removed in numpy 1.24 (#4635)
 
 Under the hood changes
 ----------------------
@@ -65,4 +77,4 @@ Under the hood changes
 
 * The config file generator has been rewritten to properly handle external features and compiler errors (#4608)
 
-* Security hardening for GitHub Workflows (#4577) and Codecov (#4600).
+* Security hardening for GitHub Workflows (#4577, #4638) and Codecov (#4600).
