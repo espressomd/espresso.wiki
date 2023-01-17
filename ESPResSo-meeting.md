@@ -1,17 +1,11 @@
-There is an ESPResSo meeting held at the ICP every 3 weeks. There issues that
+There is an ESPResSo meeting held at the ICP every 3 weeks. Issues that
 came up in the development are discussed as well as plans and experiences are exchanged.
 Everybody who wants to attend in person or via video conferencing is welcome to do so.
 Please contact one of the maintainers for further information.
-If you want to discuss an issue feel free to add it to the list in the next section.
-
-## Date
-
-The scheduled date for the next meeting is December 13. It'll be streamed live on Zoom.
-
-## Agenda for next meeting
 
 ## Proceedings
 
+- [Proceedings of the 2023 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2023-ESPResSo-meetings)
 - [Proceedings of the 2022 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2022-ESPResSo-meetings)
 - [Proceedings of the 2021 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2021-ESPResSo-meetings)
 - [Proceedings of the 2020 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2020-ESPResSo-meetings)
