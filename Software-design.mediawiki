@@ -286,9 +286,29 @@ External libraries can be added to the project after approval from the core team
 
 ==== CMake ====
 
-CMake-based projects that provide functionality to ESPResSo are included using the
+===== Loading packages via environment variables =====
+
+Many libraries and executables can be loaded from the system via environment variables,
+such as <tt>$PKG_CONFIG_PATH</tt> or <tt>$LD_LIBRARY_PATH</tt>. Several inclusion methods
+are available: [https://cmake.org/cmake/help/latest/command/find_package.html find_package],
+[https://cmake.org/cmake/help/latest/command/find_program.html find_program],
+[https://cmake.org/cmake/help/latest/module/FindPkgConfig.html pkg_check_modules].
+
+Examples:
+
+```cmake
+find_package(NumPy REQUIRED)
+find_program(IPYTHON_EXECUTABLE NAMES jupyter ipython3 ipython)
+pkg_check_modules(SCAFACOS scafacos)
+```
+
+===== Including subprojects via FetchContent =====
+
+CMake-based projects that provide functionality to ESPResSo can be included using the
 [https://cmake.org/cmake/help/latest/module/FetchContent.html FetchContent] method.
 This approach enables pinning the library version and patching the source code.
+
+Here is the minimum set of commands needed to populate the waLBerla library in ESPResSo:
 
 ```cmake
 if(ESPRESSO_BUILD_WITH_WALBERLA)
@@ -308,13 +328,121 @@ if(ESPRESSO_BUILD_WITH_WALBERLA)
 endif()
 ```
 
-Another method consists in loading the library from the system via environment variables,
-such as <tt>$PKG_CONFIG_PATH</tt> or <tt>$LD_LIBRARY_PATH</tt>.
+The consumer targets in ESPResSo can then be updated with <tt>target_include_directories()</tt>
+to get visibility of the waLBerla header files during compilation, and with <tt>target_link_libraries()</tt>
+to get visibility of the waLBerla symbols during linking.
 
-```cmake
-find_package(NumPy REQUIRED)
-find_program(IPYTHON_EXECUTABLE NAMES jupyter ipython3 ipython)
-pkg_check_modules(SCAFACOS scafacos)
+Here is a minimum working example that includes the NLopt library, links ESPResSo against it,
+introduces an external feature macro in config.hpp and adds an extra CMake option to activate
+the feature at configure time:
+
+```diff
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index cab2060..3d3d2a8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -93,4 +93,5 @@ option(ESPRESSO_BUILD_WITH_SCAFACOS "Build with ScaFaCoS support" OFF)
+ option(ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS "Build with Stokesian Dynamics"
+        OFF)
++option(ESPRESSO_BUILD_WITH_NLOPT "Build with NLopt support" OFF)
+ option(ESPRESSO_BUILD_BENCHMARKS "Enable benchmarks" OFF)
+ option(ESPRESSO_BUILD_WITH_VALGRIND_MARKERS
+@@ -335,4 +336,24 @@ if(ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS)
+ endif()
+ 
++if(ESPRESSO_BUILD_WITH_NLOPT)
++  include(FetchContent)
++  FetchContent_Declare(
++    nlopt
++    GIT_REPOSITORY https://github.com/stevengj/nlopt.git
++    GIT_TAG        f8692f86b5269112b3760704093d0600adb033e7
++  )
++  if(NOT nlopt_POPULATED)
++    FetchContent_Populate(nlopt)
++    set(BUILD_SHARED_LIBS on CACHE BOOL "")
++    set(NLOPT_FORTRAN off CACHE BOOL "")
++    set(NLOPT_PYTHON off CACHE BOOL "")
++    set(NLOPT_OCTAVE off CACHE BOOL "")
++    set(NLOPT_MATLAB off CACHE BOOL "")
++    set(NLOPT_GUILE off CACHE BOOL "")
++    set(NLOPT_SWIG off CACHE BOOL "")
++    add_subdirectory("${nlopt_SOURCE_DIR}" "${nlopt_BINARY_DIR}")
++  endif()
++endif()
++
+ if(ESPRESSO_BUILD_WITH_VALGRIND_MARKERS)
+   find_package(PkgConfig REQUIRED)
+diff --git a/cmake/espresso_cmake_config.cmakein b/cmake/espresso_cmake_config.cmakein
+index 884c323..78fe040 100644
+--- a/cmake/espresso_cmake_config.cmakein
++++ b/cmake/espresso_cmake_config.cmakein
+@@ -14,4 +14,6 @@
+ #cmakedefine ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS
+ 
++#cmakedefine ESPRESSO_BUILD_WITH_NLOPT
++
+ #cmakedefine ESPRESSO_BUILD_WITH_VALGRIND_MARKERS
+ 
+diff --git a/src/config/features.def b/src/config/features.def
+index 10e462e..46925c0 100644
+--- a/src/config/features.def
++++ b/src/config/features.def
+@@ -121,3 +121,4 @@ SCAFACOS external
+ GSL external
+ STOKESIAN_DYNAMICS external
++NLOPT external
+ VALGRIND_MARKERS external
+diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
+index 2d12bcb..d67c6ec 100644
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -61,4 +61,8 @@ add_library(espresso::core ALIAS espresso_core)
+ set_target_properties(espresso_core PROPERTIES CXX_CLANG_TIDY
+                                                "${ESPRESSO_CXX_CLANG_TIDY}")
++if(ESPRESSO_BUILD_WITH_NLOPT)
++  target_include_directories(espresso_core PRIVATE "${nlopt_SOURCE_DIR}/src")
++  target_link_libraries(espresso_core PRIVATE nlopt)
++endif()
+ 
+ if(ESPRESSO_BUILD_WITH_CUDA)
+diff --git a/src/core/integrate.cpp b/src/core/integrate.cpp
+index 1fddf73..c8714fd 100644
+--- a/src/core/integrate.cpp
++++ b/src/core/integrate.cpp
+@@ -57,4 +57,8 @@
+ #include "virtual_sites.hpp"
+ 
++#ifdef NLOPT
++#include <api/nlopt.h>
++#endif
++
+ #include <profiler/profiler.hpp>
+ 
+@@ -74,4 +78,13 @@
+ #endif
+ 
++#ifdef NLOPT
++void* munge_on_copy(void*) { return nullptr; }
++void* munge_on_destroy(void*) { return nullptr; }
++
++void foo() {
++  nlopt_set_munge(nlopt_opt{}, munge_on_destroy, munge_on_copy);
++}
++#endif
++
+ int integ_switch = INTEG_METHOD_NVT;
+ 
+```
+
+The project is then patched and built as follows:
+
+```sh
+git apply nlopt_mwe.patch
+mkdir build
+cd build
+cmake .. -D ESPRESSO_BUILD_WITH_NLOPT=ON
+make -j
+./pypresso ../testsuite/python/integrate.py
 ```
 
 ==== C++ bridge ====
