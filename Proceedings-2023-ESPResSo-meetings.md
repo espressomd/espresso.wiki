@@ -1,5 +1,17 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-02-06
+
+### waLBerla integration progress report
+- checkpointing now works in parallel
+- thermalized electrokinetics is not ready yet
+- GPU LB is not ready yet (custom interface needs to be written)
+
+### Monte Carlo Python re-implementation
+- MC methods were rewritten as Python code by Pablo
+- overhead from MPI callbacks in the hot loop (make_reaction_attempt)
+- priority is to be able to write the acceptance probability in Python
+
 ## 2023-01-17
 
 ### Build system changes
