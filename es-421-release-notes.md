@@ -6,12 +6,22 @@ ESPResSo 4.2.1
 
 This release provides a number of corrections for the ESPResSo 4.2 line.
 
+Added functionality
+-------------------
+
+* P3M and DipolarP3M can now be used with the hybrid decomposition cell system with 1 MPI node (#4678)
+
+* Lattice-Boltzmann can now be used with the N-square and hybrid decomposition cell systems for more than 1 MPI node (#4676)
 
 Changed requirements
 --------------------
 
+* The nbconvert version requirement was bumped to 6.5.1 to patch an XSS vulnerability (#4658).
+
 Improved documentation
 ----------------------
+
+* The user guide now documents how to improve the reproducibility of simulations that have checkpointing enabled (#4677)
 
 * The user guide now reflects that the lattice-Boltzmann profile observables work in parallel (#4583)
 
@@ -24,6 +34,8 @@ Improved documentation
 * All ESPResSo-specific CMake options are now documented in the installation chapter of the user guide (#4608)
 
 * Python package installation instructions no longer feature package version pinning; instead, `requirements.txt` is used as a constraint file (#4638).
+
+* MMM1D algorithms now properly document their parameter names (#4677)
 
 * Minor formatting issues in Sphinx and typos in Python docstrings were addressed (#4608)
 
@@ -50,6 +62,8 @@ Bug fixes
 
 * The checkpointing mechanism now properly restores LB boundaries (#4649). Release 4.2.0 introduced a regression where reloading LB populations would accidentally reset LB boundary flags.
 
+* The checkpointing mechanism now restores P3M and DipolarP3M solvers without triggering a re-tuning (#4677). In previous releases, the checkpointing code would automatically re-tune these algorithms during a reload, causing tiny deviations in the forces that were problematic for trajectory reproducibility.
+
 * Brownian dynamics now integrates the rotational dynamics of rotatable particles whose position is fixed in 3D space (#4548).
 
 * Particles created without a user-specified type can now participate in reactions (#4589)
@@ -74,6 +88,8 @@ Bug fixes
 
 * Compilation and testsuite issues involving missing or incorrect feature guards were addressed (#4562, #4648).
 
+* The `__dir__()` method of script interface objects no longer raises an exception (#4674).
+
 Under the hood changes
 ----------------------
 
@@ -81,8 +97,12 @@ Under the hood changes
 
 * Several Clang 14 compiler diagnostics have been addressed (#4606).
 
+* Boost 1.81 and later versions are now supported (#4655).
+
 * The pypresso script now prints a warning when running with MCA binding policy "numa" on NUMA architectures that are not supported in singleton mode by Open MPI 4.x (#4607)
 
 * The config file generator has been rewritten to properly handle external features and compiler errors (#4608)
 
 * Security hardening for GitHub Workflows (#4577, #4638) and Codecov (#4600).
+
+* Deployment of the user guide to GitHub Pages now relies on cloud providers to fetch JavaScript dependencies (#4656)
