@@ -17,21 +17,26 @@ Added functionality
 
 * The `DipolarDirectSumCpu` magnetostatic method now supports replicas and works in a MPI-parallel simulation (#4559).
 
+* LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
+
+* The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
+
+* A `ParticleDirectors` observable was added (#4627).
+
+* It is now possible to extract particle neighbor lists with `system.analysis.particle_neighbor_pids()` (#4662). This feature will help prototyping simulations that interface with machine-learned potentials, which take a list of particle positions as input and output the force on the central particle.
+
 Changed requirements
 --------------------
 
-* The waLBerla package is now a dependency of ESPResSo for all LB and EK methods (#2701).
-
-* The waLBerla dependency requires a C++17-capable compiler (#2701).
-
-* The minimal version of all dependencies was increased (#4532): CMake 3.17, and Python packages
-  versions are pinned on versions available in the Ubuntu 20.04 repository.
+* The project now requires a C++17-capable compiler (#4612).
 
 * The Intel oneAPI C++ Compiler is now recognized by the CMake build system (#4532).
 
-* Several compilers now require a minimal version (#4532):
-  GCC >=7.0.0, Clang >=8.0.0, AppleClang >=11.0.0,
-  Intel C++ Compiler Classic >=18.0, Intel oneAPI C++ Compiler >= 2021.0.
+* The minimal version of all dependencies was increased (#4532, #4612): CMake >= 3.18, Python >= 3.9, Cython >= 0.29.21, Boost >= 1.74, CUDA >= 11.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 8.0, Clang >= 9.0.0, AppleClang >= 11.0.0, Intel C++ Compiler Classic >= 18.0, Intel oneAPI C++ Compiler >= 2021.0, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository.
+
+* All project-specific CMake options have been renamed (#4612). This change was required to avoid name collisions with external projects. Please refer to the user guide chapter on installing ESPResSo to find out the new option names. Using the old option names will generate warnings, but CMake will carry on and use default values instead of the values you provided. Please don't ignore these warnings when adapting your build scripts.
+
+* The waLBerla package is now a dependency of ESPResSo for all LB and EK methods (#2701).
 
 Feature configuration at compile time
 -------------------------------------
@@ -40,12 +45,16 @@ Feature configuration at compile time
 
 * waLBerla support is opt-in and can be requested with the `-DWITH_WALBERLA=ON` CMake flag (#2701).
 
+* The CMake option `ESPRESSO_CUDA_COMPILER` was removed in favor of the environment variable `CUDACXX` (#4642).
+
 Improved documentation
 ----------------------
 
 * A Widom insertion tutorial was added (#4546)
 
 * A lattice-Boltzmann sedimentation tutorial was added (#4570)
+
+* The CUDA 11 circular dependency in Ubuntu 22.04 packages is documented (#4642).
 
 Interface changes
 -----------------
@@ -54,11 +63,9 @@ Interface changes
 
 * The original EK class `Electrokinetics` was removed in favor of `EKRoutines` (#2701).
 
-* LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
-
-* The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
-
 * Class attributes expecting 3 boolean values no longer accept integer values (#4541). It is no longer possible to set properties `system.periodicity`, `particle.fix` and `particle.rotation` with e.g. `[1, 1, 1]` or `[0, 0, 1]`.
+
+* ReactionAlgorithm.reaction() now takes `steps` instead of `reaction_steps` as argument for consistency with the MD integrator (#4666)
 
 Removed functionality
 ---------------------
@@ -80,7 +87,17 @@ Bug fixes
 
 * Updating an active non-bonded interactions with `interaction.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
 
+* it is no longer possible to change the reaction constant of an existing reaction with a `gamma` value less or equal to 0 (#4666)
+
+* when setting up a reaction method with two or more reactions, a runtime error is raised if a reaction accidentally overwrites the default charge of a specific type with a different value (#4666)
+
 Under the hood changes
 ----------------------
 
-* Most Cython files have been converted to Python files (#4541)
+* Most Cython files have been converted to Python files (#4541).
+
+* Reaction methods are now fully MPI-parallel and now only invalidate the system state after a batch of particle changes have been applied (#4666).
+
+* Project-specific compiler diagnostics are no longer propagated to external projects like waLBerla (#4642).
+
+* The build system now relies on CMake's native CUDA support (#4642).
