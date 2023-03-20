@@ -37,6 +37,8 @@ Improved documentation
 
 * MMM1D algorithms now properly document their parameter names (#4677)
 
+* Reaction methods now cite the relevant literature (#4681).
+
 * Minor formatting issues in Sphinx and typos in Python docstrings were addressed (#4608)
 
 Interface changes
@@ -66,6 +68,10 @@ Bug fixes
 
 * Brownian dynamics now integrates the rotational dynamics of rotatable particles whose position is fixed in 3D space (#4548).
 
+* Langevin dynamics now properly integrates particles with anisotropic friction (#4683, #4690).
+
+* Particles can no longer be created or updated with a negative mass or a null mass (#4679).
+
 * Particles created without a user-specified type can now participate in reactions (#4589)
 
 * When a Monte Carlo displacement move is rejected, the original particle velocity is now restored (#4589)
@@ -85,6 +91,12 @@ Bug fixes
 * The build system no longer silently ignores invalid external feature definitions in `myconfig.hpp` and CMake files (#4608). This issue would only affect feature developers, as well as users of very old compilers, and would lead to ESPResSo builds missing features.
 
 * The observable tests now longer rely on deprecated numpy options that were removed in numpy 1.24 (#4635)
+
+* The visualizer `*_arrows_type_materials` options now have an effect on arrow materials (#4686)
+
+* The visualizer exception handling mechanism has been made less brittle (#4686)
+
+* The visualizer can randomly freeze when using collision detection or bond breakage; a temporary workaround has been introduced that fixes the issue for simulations that use only 1 MPI rank (#4686)
 
 * Compilation and testsuite issues involving missing or incorrect feature guards were addressed (#4562, #4648).
 
