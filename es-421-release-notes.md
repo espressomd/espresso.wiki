@@ -78,6 +78,8 @@ Bug fixes
 
 * When a Monte Carlo displacement move is rejected, the original particle velocity is now restored (#4589)
 
+* Reaction methods now raise an exception when accidentally calling `method.reaction(steps=20)` instead of `method.reaction(reaction_steps=20)` (#4666). Since 4.2.0 the `steps` argument was ignored, in which case the default value `reaction_steps=1` would used by the core. Note that in the next minor release of ESPResSo, the `reaction_steps` argument will be renamed to `steps`.
+
 * Reaction methods now rebuild the list of free particle ids every time `ReactionAlgorithm::do_reaction()` and `WidomInsertion::calculate_particle_insertion_potential_energy()` are called (#4609). This is needed to allow multiple concurrent reactions, as well as avoiding subtle bugs when both the user and a reaction method tried to create a new particle with an id that used to belong to a deleted particle.
 
 * When all particles are cleared, the reaction methods type map is now also cleared (#4645). In the past, it was possible to attempt a reaction on particles that had just been cleared from the system, which would raise an exception. This bug affected all ESPResSo releases since 4.0.
