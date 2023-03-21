@@ -54,6 +54,8 @@ Removed functionality
 Improved testing
 ----------------
 
+* Improve unit testing of core functionality: P3M, MMM1D, OIF, virtual sites, script interface factory (#4631)
+
 Performance enhancements
 ------------------------
 
