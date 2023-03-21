@@ -1,5 +1,26 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-03-21
+
+### 4.2.1 bugfix release
+- [release notes](https://github.com/espressomd/espresso/wiki/es-421-release-notes) and [PR](https://github.com/espressomd/espresso/pull/4611)
+- tasks:
+   - checkpointing (Mariano, Ingo, David)
+   - Brownian and Langevin dynamics (Christoph, Chinmay)
+   - reaction method bugfixes (Pablo, Keerthi, David)
+   - active matter tutorial (Somesh)
+   - visualizer: arrow materials, collision detection (Ingo)
+   - LB GPU (Alex)
+- investigate Lees-Edwards effects on cluster analysis, fractal dimension, polymer observables (JN)
+
+### waLBerla GPU progress report
+- branch: [jngrad/espresso@walberla_cuda](https://github.com/jngrad/espresso/tree/walberla_cuda)
+- `LBWalberlaImpl` class rewritten to instantiate CUDA fields instead of CPU fields
+- all LB setters and getters pass the tests, macroscopic accessors are 100% CUDA code
+- particle coupling and LB boundaries are implemented
+- VTK writers not yet implemented
+- needs performance improvements
+
 ## 2023-02-06
 
 ### waLBerla integration progress report
