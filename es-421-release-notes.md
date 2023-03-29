@@ -39,6 +39,8 @@ Improved documentation
 
 * Reaction methods now cite the relevant literature (#4681).
 
+* Caveats for chain analysis methods are now documented (#4698).
+
 * Minor formatting issues in Sphinx and typos in Python docstrings were addressed (#4608)
 
 Interface changes
@@ -72,6 +74,8 @@ Bug fixes
 
 * Langevin dynamics now properly integrates particles with anisotropic friction (#4683, #4690).
 
+* A regression that caused virtual sites to incorrectly count their image box when crossing a periodic boundary has been fixed (#4564).
+
 * Particles can no longer be created or updated with a negative mass or a null mass (#4679).
 
 * Particles created without a user-specified type can now participate in reactions (#4589)
@@ -92,7 +96,7 @@ Bug fixes
 
 * The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance (#4534).
 
-* The build system no longer silently ignores invalid external feature definitions in `myconfig.hpp` and CMake files (#4608). This issue would only affect feature developers, as well as users of very old compilers, and would lead to ESPResSo builds missing features.
+* The cluster analysis functions have been disabled for systems with Lees-Edwards periodic boundaries, since the position wrapping code doesn't properly handle the shear offset (#4698).
 
 * The observable tests now longer rely on deprecated numpy options that were removed in numpy 1.24 (#4635)
 
@@ -100,11 +104,15 @@ Bug fixes
 
 * The visualizer exception handling mechanism has been made less brittle (#4686)
 
+* The visualizer no longer raises exception when the optional dependency `freeglut` isn't installed (#4691)
+
 * The visualizer can randomly freeze when using collision detection or bond breakage; a temporary workaround has been introduced that fixes the issue for simulations that use only 1 MPI rank (#4686)
+
+* The `__dir__()` method of script interface objects no longer raises an exception (#4674).
 
 * Compilation and testsuite issues involving missing or incorrect feature guards were addressed (#4562, #4648).
 
-* The `__dir__()` method of script interface objects no longer raises an exception (#4674).
+* The build system no longer silently ignores invalid external feature definitions in `myconfig.hpp` and CMake files (#4608). This issue would only affect feature developers, as well as users of very old compilers, and would lead to ESPResSo builds missing features.
 
 Under the hood changes
 ----------------------
