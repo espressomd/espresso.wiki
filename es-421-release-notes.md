@@ -9,7 +9,7 @@ This release provides a number of corrections for the ESPResSo 4.2 line.
 Added functionality
 -------------------
 
-* P3M and DipolarP3M can now be used with the hybrid decomposition cell system with 1 MPI node (#4678)
+* `P3M` and `DipolarP3M` can now be used with the hybrid decomposition cell system with 1 MPI node (#4678)
 
 * Lattice-Boltzmann can now be used with the N-square and hybrid decomposition cell systems for more than 1 MPI node (#4676)
 
@@ -58,9 +58,6 @@ Improved testing
 
 * Improve unit testing of core functionality: P3M, MMM1D, OIF, virtual sites, script interface factory (#4631)
 
-Performance enhancements
-------------------------
-
 Bug fixes
 ---------
 
@@ -74,7 +71,7 @@ Bug fixes
 
 * Langevin dynamics now properly integrates particles with anisotropic friction (#4683, #4690).
 
-* A regression that caused virtual sites to incorrectly count their image box when crossing a periodic boundary has been fixed (#4564).
+* A regression that caused virtual sites to incorrectly count their image box when crossing a periodic boundary has been fixed (#4564, #4707).
 
 * Particles can no longer be created or updated with a negative mass or a null mass (#4679).
 
@@ -97,6 +94,8 @@ Bug fixes
 * The minimal distance distribution analysis code no longer has an arbitrary cutoff distance when the simulation box is aperiodic (open boundaries); this would cause spurious artifacts to appear in the histogram at `r = np.sum(system.box_l)` when particles were further apart than this arbitrary distance (#4534).
 
 * The cluster analysis functions have been disabled for systems with Lees-Edwards periodic boundaries, since the position wrapping code doesn't properly handle the shear offset (#4698).
+
+* The chain analysis methods now raise an error when the number of chains or beads per chain is invalid (#4708)
 
 * The observable tests now longer rely on deprecated numpy options that were removed in numpy 1.24 (#4635)
 
@@ -122,6 +121,10 @@ Under the hood changes
 * Several Clang 14 compiler diagnostics have been addressed (#4606).
 
 * Boost 1.81 and later versions are now supported (#4655).
+
+* Compiler errors on non-x86 architectures were addressed (#4538).
+
+* Test tolerances were adjusted for non-x86 architectures (#4708).
 
 * The pypresso script now prints a warning when running with MCA binding policy "numa" on NUMA architectures that are not supported in singleton mode by Open MPI 4.x (#4607)
 
