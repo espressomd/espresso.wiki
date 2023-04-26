@@ -85,6 +85,10 @@ Performance enhancements
 Bug fixes
 ---------
 
+* Inertialess tracers are now integrated along the z-axis (#4714). The regression was introduced in February 2022 and affected the 4.2 branch of ESPResSo.
+
+* Inertialess tracers now throw an exception when attempting to use LB GPU with 2 or more MPI ranks (#4714). Before, tracers on non-root MPI ranks would be silently ignored by the CUDA kernels, and would have a constant velocity, either 0 if the particle never visited the fluid domain on the root rank, or the last known velocity if the particle was once on the root rank. This bug affected all ESPResSo versions.
+
 * Updating an active non-bonded interactions with `interaction.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
 
 * it is no longer possible to change the reaction constant of an existing reaction with a `gamma` value less or equal to 0 (#4666)
@@ -94,7 +98,9 @@ Bug fixes
 Under the hood changes
 ----------------------
 
-* Most Cython files have been converted to Python files (#4541).
+* Several Clang 16 and GCC 13 compiler diagnostics have been addressed (#4715).
+
+* Most Cython files have been converted to Python files (#4541, #4713).
 
 * Reaction methods are now fully MPI-parallel and now only invalidate the system state after a batch of particle changes have been applied (#4666).
 
