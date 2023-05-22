@@ -566,6 +566,58 @@ Python classes also control on which MPI nodes the <tt>AutoParameters</tt> objec
 instantiated (field <tt>_so_creation_policy</tt>): either on all nodes (<tt>GLOBAL</tt>
 creation policy, default) or only on the head node (<tt>LOCAL</tt> creation policy).
 
+Here is a simplified UML diagram depicting how the ESPResSo core (and external libraries like
+waLBerla) can exchange data with the Python interpreter via Cython bindings (through the script
+interface):
+
+```mermaid
+classDiagram
+
+class `espressomd.script_interface.ScriptInterfaceHelper` {
+str _so_name
+str _so_creation_policy
+}
+class `espressomd.script_interface.ScriptObjectList` {
+str _so_name
+str _so_creation_policy
+}
+class `espressomd.lb.LBFluidWalberla` {
+str _so_name = "ScriptInterface::LBFluid"
+str _so_creation_policy = "GLOBAL"
+}
+
+`espressomd.script_interface.ScriptInterfaceHelper` <|-- `espressomd.script_interface.ScriptObjectList`
+`espressomd.script_interface.ScriptInterfaceHelper` <|-- `espressomd.lb.LBFluidWalberla`
+
+class `ScriptInterface::ObjectHandle` {
+do_construct(VariantMap parameters): void
+do_call_method(std::string name, VariantMap parameters): Variant
+}
+class `ScriptInterface::ObjectList` {
+std::vector[std::shared_ptr[Object]] objects
+}
+class `ScriptInterface::AutoParameters` {
+std::unordered_map[std::string, AutoParameter] parameters
+}
+
+class `ScriptInterface::LBFluid` {
+std::shared_ptr[espresso::LBFluid] lb_fluid
+}
+
+`ScriptInterface::AutoParameters` <|-- `ScriptInterface::LBFluid`
+`espressomd.script_interface.ScriptObjectList` <--> `ScriptInterface::ObjectList` : cython
+`espressomd.script_interface.ScriptInterfaceHelper` <--> `ScriptInterface::ObjectHandle` : cython
+`espressomd.lb.LBFluidWalberla` <--> `ScriptInterface::LBFluid` : cython
+`ScriptInterface::ObjectHandle` <|-- `ScriptInterface::AutoParameters`
+`ScriptInterface::AutoParameters` <|-- `ScriptInterface::ObjectList`
+
+class `espresso::LBFluid`
+class `walberla::LatticeModel`
+
+`walberla::LatticeModel` <|--  `espresso::LBFluid`
+`ScriptInterface::LBFluid` *-- "1" `espresso::LBFluid`
+```
+
 Below is an example with observable classes. The <tt>Observable</tt> parent class
 has a <tt>shape()</tt> method that can be called directly from an instance of the
 observable. The <tt>AutoParameters</tt> class has an additional <tt>calculate()</tt>
