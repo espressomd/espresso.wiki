@@ -1,5 +1,34 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-05-23
+
+### waLBerla progress report
+
+* the waLBerla implementations of EK/LB are now part of the development branch of ESPResSo
+* still missing: forces on boundaries, EK thermalization, GPU LB
+* GPU LB:
+   * currently each MPI rank manages its pdfs field on device memory
+   * one could instantiate a single entire field on the device and only communicate particle data with MPI rank 0
+   * particle coupling needs to be rewritten as GPU kernels
+
+### Coding day progress report
+
+* LB pressure tensor: awaiting review
+* LB shear profile regression is no longer affecting the current waLBerla LB implementation
+* EK thermalization: RNG and kernels mostly ready, new RNG class was needed in the codegen script
+* removing particle ranges from P3M: goal is to rewrite kernels to take position and charge iterators, and return forces
+* parallel observables: currently the observables are only calculated on MPI rank 0 and require a full copy of all particles; the parallel version should run the kernel in parallel on the local particles and reduce the results to MPI rank 0
+* remove code duplication in the Langevin and LB friction coupling, such that anisotropic particles can be coupled in LB
+* implement virtual particle type that tracks the center of mass of a collection of particles to help distribute a force on all particles from that collection, e.g. for umbrella sampling
+* Lees-Edwards particle coupling: the position and velocity offsets need to be interpolated in the shear boundary
+
+### multiXscale project
+
+* main objectives for ESPResSo:
+   * use high-performance code
+   * write GPU-enabled lattice-based algorithms
+   * write demonstrator using batteries physics
+
 ## 2023-03-21
 
 ### 4.2.1 bugfix release
