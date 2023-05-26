@@ -7,23 +7,27 @@ ESPResSo 4.3
 This is a feature release, i.e., new functionality is added to ESPResSo.
 
 An additional focus of this release is replacing the original
-lattice-Boltzmann code by the waLBerla library. This structural
-change will allow the community to develop new LB methods via
+lattice-Boltzmann and electrokinetics codes by the waLBerla library.
+This structural change will allow the community to develop new LB and EK methods via
 pystencils and lbmpy and couple them to ESPResSo's molecular
 dynamics engine with relative ease.
 
 Added functionality
 -------------------
 
-* The `DipolarDirectSumCpu` magnetostatic method now supports replicas and works in a MPI-parallel simulation (#4559).
+* The original LB and EK methods have been completely replaced with equivalent implementations based on the high-performance waLBerla library (#4726). This is a major API change that requires adapting all LB and EK scripts to use the new classes and arguments.
 
 * LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
+
+* The `DipolarDirectSumCpu` magnetostatic method now supports replicas and works in a MPI-parallel simulation (#4559).
 
 * The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
 
 * A `ParticleDirectors` observable was added (#4627).
 
 * It is now possible to extract particle neighbor lists with `system.analysis.particle_neighbor_pids()` (#4662). This feature will help prototyping simulations that interface with machine-learned potentials, which take a list of particle positions as input and output the force on the central particle.
+
+* The bond breakage feature now supports angle bonds (#4716).
 
 Changed requirements
 --------------------
@@ -32,7 +36,7 @@ Changed requirements
 
 * The Intel oneAPI C++ Compiler is now recognized by the CMake build system (#4532).
 
-* The minimal version of all dependencies was increased (#4532, #4612): CMake >= 3.18, Python >= 3.9, Cython >= 0.29.21, Boost >= 1.74, CUDA >= 11.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 8.0, Clang >= 9.0.0, AppleClang >= 11.0.0, Intel C++ Compiler Classic >= 18.0, Intel oneAPI C++ Compiler >= 2021.0, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository.
+* The minimal version of all dependencies was increased (#4532, #4612, #4717): CMake >= 3.20, Python >= 3.9, Cython >= 0.29.21, Boost >= 1.74, CUDA >= 11.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 8.0, Clang >= 9.0.0, AppleClang >= 11.0.0, Intel C++ Compiler Classic >= 18.0, Intel oneAPI C++ Compiler >= 2021.0, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository.
 
 * All project-specific CMake options have been renamed (#4612). This change was required to avoid name collisions with external projects. Please refer to the user guide chapter on installing ESPResSo to find out the new option names. Using the old option names will generate warnings, but CMake will carry on and use default values instead of the values you provided. Please don't ignore these warnings when adapting your build scripts.
 
@@ -85,10 +89,6 @@ Performance enhancements
 Bug fixes
 ---------
 
-* Inertialess tracers are now integrated along the z-axis (#4714). The regression was introduced in February 2022 and affected the 4.2 branch of ESPResSo.
-
-* Inertialess tracers now throw an exception when attempting to use LB GPU with 2 or more MPI ranks (#4714). Before, tracers on non-root MPI ranks would be silently ignored by the CUDA kernels, and would have a constant velocity, either 0 if the particle never visited the fluid domain on the root rank, or the last known velocity if the particle was once on the root rank. This bug affected all ESPResSo versions.
-
 * Updating an active non-bonded interactions with `interaction.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
 
 * it is no longer possible to change the reaction constant of an existing reaction with a `gamma` value less or equal to 0 (#4666)
@@ -97,8 +97,6 @@ Bug fixes
 
 Under the hood changes
 ----------------------
-
-* Several Clang 16 and GCC 13 compiler diagnostics have been addressed (#4715).
 
 * Most Cython files have been converted to Python files (#4541, #4713).
 
