@@ -1,5 +1,31 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-06-13
+
+### Removing global variables
+
+* tracking ticket: [#2628](https://github.com/espressomd/espresso/issues/2628)
+* the ESPResSo global variables are causing a lot of issue with integration of new features
+   * GPU LB for example is blocked because the GPU primary context expires before the device memory is deallocated, causing a runtime crash at the end of a simulation
+   * machine-learning projects are stalled because the state of an ESPResSo system cannot be reset, and restarting a Python kernel is not feasible on clusters where kernels are tied to allocated slurm jobs
+* a C++ `System` class will be introduced to collect some of the global state of ESPRessSo into the `espressomd.system.System` class ([#4741](https://github.com/espressomd/espresso/pull/4741))
+
+### Coding day progress report
+
+* swimmers
+   * per-particle gamma for Langevin/Brownian/lattice-Boltmann was added ([#4743](https://github.com/espressomd/espresso/pull/4743))
+      * per-particle anisotropic gamma with rotation is unclear in LB: how to do point-coupling of torques in LB?
+   * swimmers will be re-implemented as virtual sites ([RudolfWeeber/espresso#61](https://github.com/RudolfWeeber/espresso/pull/61))
+      * pre-requisite for GPU LB
+* observables
+   * currently, with particle-based observables, we need to communicate the entire particle information to MPI rank 0, and then the relevant property is extracted, which leads to a communication bottleneck
+   * the relevant property could be evaluated on the local MPI ranks, and the result could be sent in a much more compact buffer to MPI rank 0
+* center of mass virtual site
+   * virtual site that tracks the center of a collection of particles, to help redistribute forces e.g. from umbrella sampling
+* new feature: particle dipole field calculation ([#4626](https://github.com/espressomd/espresso/pull/4626))
+* consider running coding days over 3 days to maximize productivity outside the lecture period
+* everyone: cleanup ICP wiki pages, especially about ESPResSo to better find the resources we provide to get started developing
+
 ## 2023-05-23
 
 ### waLBerla progress report
