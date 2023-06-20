@@ -19,11 +19,15 @@ Added functionality
 
 * LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
 
+* LB now supports per-particle gamma (#4743). Only works for isotropic particles.
+
 * The `DipolarDirectSumCpu` magnetostatic method now supports replicas and works in a MPI-parallel simulation (#4559).
+
+* The `DipolarDirectSumCpu` magnetostatic method can now calculate the total dipole field experienced by each particle (#4626). Requires feature `DIPOLE_FIELD_TRACKING`.
 
 * The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
 
-* A `ParticleDirectors` observable was added (#4627).
+* Particle-based observables `ParticleDirectors` and `ParticleDipoleFields` were added (#4627, #4626).
 
 * It is now possible to extract particle neighbor lists with `system.analysis.particle_neighbor_pids()` (#4662). This feature will help prototyping simulations that interface with machine-learned potentials, which take a list of particle positions as input and output the force on the central particle.
 
@@ -67,7 +71,13 @@ Interface changes
 
 * The original EK class `Electrokinetics` was removed in favor of `EKRoutines` (#2701).
 
-* Class attributes expecting 3 boolean values no longer accept integer values (#4541). It is no longer possible to set properties `system.periodicity`, `particle.fix` and `particle.rotation` with e.g. `[1, 1, 1]` or `[0, 0, 1]`.
+* Self-propelled particles (swimmers) have been completely re-implemented (#4745).
+  The propulsion mechanism can now only be set up with a force. When coupling
+  to a LB fluid, a real particle and a virtual site are used to create the dipole.
+
+* Class attributes expecting 3 boolean values no longer accept integer values (#4541).
+  It is no longer possible to set properties `system.periodicity`, `particle.fix` and
+  `particle.rotation` with e.g. `[1, 1, 1]` or `[0, 0, 1]`.
 
 * ReactionAlgorithm.reaction() now takes `steps` instead of `reaction_steps` as argument for consistency with the MD integrator (#4666)
 
@@ -101,6 +111,8 @@ Under the hood changes
 * Most Cython files have been converted to Python files (#4541, #4713).
 
 * Reaction methods are now fully MPI-parallel and now only invalidate the system state after a batch of particle changes have been applied (#4666).
+
+* At system exit, GPU algorithms no longer leak device memory (#4741).
 
 * Project-specific compiler diagnostics are no longer propagated to external projects like waLBerla (#4642).
 
