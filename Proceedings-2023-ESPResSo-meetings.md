@@ -1,5 +1,43 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-07-11
+
+### Removing global variables
+
+* approx. 90 global variables remain, which are an issue for machine learning and parallel tempering
+* electrostatics and magnetostatics actors will soon be members of the System class instead of going to the actors list ([#4749](https://github.com/espressomd/espresso/issues/4749))
+* lb will follow next (depends on another PR)
+* in total, 8 global variables will be removed
+
+Here is the proposed new syntax:
+
+```python
+system.magnetostatics.solver = espressomd.magnetostatics.DipolarDirectSumCpu(...)
+system.electrostatics.solver = espressomd.electrostatics.P3M(...)
+system.electrostatics.extension = espressomd.electrostatic_extensions.ICC(...)
+system.ekcontainer.solver = espressomd.electrokinetics.EKFFT(...)
+system.ekcontainer.add(espressomd.electrokinetics.EKSpecies(...))
+system.lb.set(espressomd.lb.LBFluidWalberla(...))
+
+system.electrostatics.clear()
+system.magnetostatics.clear()
+system.ekcontainer.clear()
+system.ekcontainer.solver = None
+system.lb.clear()
+```
+
+### Status of parallel observables
+
+* instead of communicating all particles to MPI rank 0 and then extract the quantity of interest,
+  extract the quantity on each rank and communicate the buffer
+* for reductions like weighted sums, do a partial reduction on each rank and a final reduction across all ranks
+
+### Status of the new tutorials
+
+* advection-diffusion-reaction tutorial: started
+* capacitor plate tutorial: ELCICC setup is in progress
+   * the goal is calculate the force on an ion between two charged plates with ICC, and then measure the capacitance
+
 ## 2023-06-13
 
 ### Removing global variables
