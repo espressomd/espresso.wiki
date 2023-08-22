@@ -1,5 +1,27 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-08-22
+
+### ELC tutorial
+* simulation is still too slow
+* ELC part is complete
+* ELCIC is still a work in progress
+
+### Ekin tutorial
+* 50% complete
+
+### Coding sprint results
+
+* LB/EK refactor: `lb` and `ekcontainer` are now members of the `System` class, the `system.actors` list was removed
+* the LB collide-then-stream ("push scheme") was switched to stream-then-collide ("pull scheme"), which can be coalesced into a single kernel, but then boundary conditions must be completely rewritten
+* ghost force reduction: remove synchronization barrier by computing the forces twice, instead of accumulating the forces on ghost particles and communicating them at every time step; add a particle flag to switch this behavior, since not all algorithms can avoid a ghost force reduction
+* GCMC tutorial: pretty much done
+* split non-bonded interactions in 3 kernels for central forces, non-symmetric forces and Coulomb-based forces: the goal is to speed-up short-range force calculations using a new memory layout
+* P3M and other long-range interactions are being rewritten to take particle property arrays instead of an array of particles
+* investigate zero-centered LB (PDFs with subtracted background rho_0) for faster kernels
+* fine-grained events for reaction methods: reduce amount of calls to on_particle_change in the reaction methods, and split on_particle_change into more specialized event to avoid reconstructing the cell system upon trivial particle changes
+* center of mass virtual sites: issues with implementation in the core
+
 ## 2023-07-11
 
 ### Removing global variables
