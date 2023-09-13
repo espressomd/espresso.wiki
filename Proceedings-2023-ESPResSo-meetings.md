@@ -1,5 +1,29 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-09-12
+
+### HPC benchmark results
+
+* ESPResSo 4.2.1 was benchmarked on HPC Vega up to 1024 cores
+* benchmark report due end of September
+* the FFT algorithms on CPU and GPU lose a lot of performance when the simulation box is not cubic
+   * relevant to ELC simulations, where a gap space is needed in the z-direction
+   * relevant to P3M simulations that use more than 1 MPI rank
+
+### Global variables progress report
+
+* the box geometry and cell structure are now part of the System class in the core
+* most MPI callbacks were removed from the core
+* script interface of non-bonded interactions needs a rewrite
+
+### Summer school preparations
+
+* we have a CIP pool test account and a Zoom workstation
+   * ESPResSo is in `~/Documents/espresso/build`
+   * can run `pypresso` or `ipypresso` from any location
+   * `tutorial` alias: moves to the tutorial folder and starts Jupyter
+   * `soltut` alias: moves to the solutions and starts Jupyter
+
 ## 2023-08-22
 
 ### ELC tutorial
