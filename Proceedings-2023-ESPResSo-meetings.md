@@ -1,5 +1,26 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-10-24
+
+### Global variables progress report
+
+* next refactoring milestone in [#4816](https://github.com/espressomd/espresso/pull/4816)
+* prototype supports multiple ESPResSo systems in the same simulation scripts
+   * prototype available in [jngrad/multiverse](https://github.com/jngrad/espresso/tree/multiverse)
+   * long-range algorithms are not yet ready for multi-system simulations
+
+### Summer school wrap-up
+
+* For next time:
+   * organize community meeting fully remote and outside the summer school
+   * defer BBQ for 30 min to improve poster session experience
+   * switch from hybrid back to onsite due to low online participation
+      * some lectures might still be recorded for the YouTube channel
+
+### Next coding day
+
+* circa November
+
 ## 2023-09-12
 
 ### HPC benchmark results
