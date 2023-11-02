@@ -77,7 +77,7 @@ make check_python_skip_long
 
 To run these tests in parallel, you can run once the following command to set the maximal number of cores:
 ```sh
-cmake . -DCTEST_ARGS="-j$(nproc)
+cmake . -D ESPRESSO_CTEST_ARGS="-j$(nproc)
 ```
 
 For more details on how to run different types of tests, see the relevant "Running tests" subsections in [[Testing]].
@@ -199,7 +199,7 @@ condor_drain -c ${HOSTNAME}
 
 To run code coverage analysis, create a new build folder or update the current one with:
 ```sh
-cmake . -D CMAKE_BUILD_TYPE=Coverage -D ESPRESSO_BUILD_WITH_COVERAGE=ON -D ESPRESSO_CTEST_ARGS=$(nproc)
+cmake . -D CMAKE_BUILD_TYPE=Coverage -D ESPRESSO_BUILD_WITH_COVERAGE=ON -D ESPRESSO_CTEST_ARGS=-j$(nproc)
 make -j$(nproc)
 ```
 
