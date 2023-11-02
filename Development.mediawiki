@@ -194,3 +194,56 @@ sleep 30 # delay: the drain request takes time
 bash suite.sh
 condor_drain -c ${HOSTNAME}
 ```
+
+= Coverage analysis =
+
+To run code coverage analysis, create a new build folder or update the current one with:
+```sh
+cmake . -D CMAKE_BUILD_TYPE=Coverage -D ESPRESSO_BUILD_WITH_COVERAGE=ON -D ESPRESSO_CTEST_ARGS=$(nproc)
+make -j$(nproc)
+```
+
+Run the C++ unit tests to get minimal code coverage, and then the Python tests for the feature of interest (or the full Python test suite):
+
+```sh
+rm -f $(find src _deps -type f -name "*.gcda") # remove old code coverage data
+make -j$(nproc) check_unit_tests               # get minimal code coverage
+mpiexec -n 2 ./pypresso ../testsuite/python/collision_detection_interface.py
+mpiexec -n 4 ./pypresso ../testsuite/python/collision_detection.py
+mpiexec -n 4 ./pypresso ../testsuite/python/save_checkpoint.py Test__lj
+mpiexec -n 4 ./pypresso ../testsuite/python/test_checkpoint.py Test__lj
+# alternative: run the full Python test suite with `make -j$(nproc) check_python_skip_long`
+```
+
+Now create the code coverage report, and remove superfluous information, such as the STL library,
+Boost libraries, external dependencies and generated waLBerla code. If multiple versions of the C++
+compiler are installed on the computer, and the wrong version of <tt>gcov</tt> is picked up by <tt>lcov</tt>,
+warnings will appear in the terminal.
+
+```sh
+if [ -d "src/walberla_bridge" ]; then
+rm -f $(find src/walberla_bridge/ -type f -name "*.gcda" | grep --color=never generated_kernels)
+fi
+lcov --gcov-tool "${GCOV:-gcov}" -q --directory . --ignore-errors graph --capture --output-file coverage.info # capture coverage info
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" '/usr/*' --output-file "coverage.info" # filter out system
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" '*/doc/*' --output-file "coverage.info" # filter out docs
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath ..)/libs/*" --output-file "coverage.info" # filter out libs
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath .)/src/python/espressomd/*" --output-file "coverage.info" # filter out cython
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath .)/src/walberla_bridge/src/lattice_boltzmann/generated_kernels/*" --output-file "coverage.info"
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath .)/src/walberla_bridge/src/electrokinetics/generated_kernels/*" --output-file "coverage.info"
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath .)/src/walberla_bridge/src/electrokinetics/reactions/generated_kernels/*" --output-file "coverage.info"
+if [ -d "_deps/" ]; then
+lcov --gcov-tool "${GCOV:-gcov}" -q --remove "coverage.info" "$(realpath .)/_deps/*" --output-file "coverage.info" # filter out dependencies
+fi
+```
+
+Finally, create the code coverage report in HTML format:
+
+```sh
+output="coverage_report"
+cp "coverage.info" "${output}.info"
+rm -rf "${output}_html"
+genhtml "${output}.info" --demangle-cpp --quiet --output-directory "${output}_html"
+echo 'center table tbody tr:hover td { box-shadow:inset 0px 3px 2px -2px #AAA, 0px 4px 2px -2px #AAA; }' >> "${output}_html/gcov.css"
+xdg-open "${output}_html/index.html"
+```
