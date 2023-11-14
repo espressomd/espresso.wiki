@@ -1,6 +1,19 @@
 # Proceedings of the 2023 ESPResSo meetings
 
-## 2023-10-24
+## 2023-11-14
+
+### Machine learning tutorial
+
+* atomistic simulation are not the main target of ESPResSo
+* fit a potential to a coarse-grained polyelectrolyte to model solvent interactions and polymer dynamics
+* consider coupling to [IPSuite](https://github.com/zincware/IPSuite)
+* system of interest: polymer melts, such as alkane chains, possibly polyacrylic acid or polystyrene sulfonate chains
+
+### Dropping support for Jupyter Classic
+
+* migrate ESPResSo tutorials to JupyterLab
+
+### 2023-10-24
 
 ### Global variables progress report
 
