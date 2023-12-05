@@ -1,5 +1,16 @@
 # Proceedings of the 2023 ESPResSo meetings
 
+## 2023-12-05
+
+### Coding day progress report
+
+* LB particle coupling bugfix ready for merge
+* electrode tutorial bugfix was merged
+* cluster analysis work is still in progress
+* center-of-mass virtual site feature works on 1 core, MPI parallelization is still needed
+* removal of the `Particle` struct from P3M to make P3M a self-contained library: progress blocked by undefined symbols
+* thermostat global variables refactoring is blocked by integrators refactoring
+
 ## 2023-11-14
 
 ### Machine learning tutorial
