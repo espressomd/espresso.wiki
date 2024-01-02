@@ -28,6 +28,8 @@ Improved testing
 Bug fixes
 ---------
 
+* Virtual sites no longer contribute to the kinetic energy of the system (#4839). The regression was introduced in April 2021 and affected the 4.2 branch of ESPResSo.
+
 * Inertialess tracers are now integrated along the z-axis (#4714). The regression was introduced in February 2022 and affected the 4.2 branch of ESPResSo.
 
 * Inertialess tracers now throw an exception when attempting to use LB GPU with 2 or more MPI ranks (#4714). Before, tracers on non-root MPI ranks would be silently ignored by the CUDA kernels, and would have a constant velocity, either 0 if the particle never visited the fluid domain on the root rank, or the last known velocity if the particle was once on the root rank. This bug affected all ESPResSo versions.
@@ -41,6 +43,10 @@ Bug fixes
 * The OpenGL visualizer now extracts the correct non-bonded potential parameter `sigma` when feature `WCA` is compiled in but `LENNARD_JONES` isn't (#4720). The regression was introduced in 4.2.1.
 
 * Resizing the box now throws a runtime error if there are constraints present (#4778), since constraint preconditions might no longer be fulfilled. For example, a wall constraint might end up outside the box boundaries when the box shrinks.
+
+* The velocity Verlet NpT propagator doesn't apply friction and noise on angular velocities. ESPResSo now throws an error when NpT encounters a rotating particle (#4843). This bug affected all ESPResSo versions.
+
+* The Brownian thermostat can no longer be configured with `act_on_virtual=True` due to an unresolved bug (#4295).
 
 Under the hood changes
 ----------------------
