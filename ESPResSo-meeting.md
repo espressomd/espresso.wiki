@@ -5,6 +5,7 @@ Please contact one of the maintainers for further information.
 
 ## Proceedings
 
+- [Proceedings of the 2024 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2024-ESPResSo-meetings)
 - [Proceedings of the 2023 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2023-ESPResSo-meetings)
 - [Proceedings of the 2022 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2022-ESPResSo-meetings)
 - [Proceedings of the 2021 ESPResSo meetings](https://github.com/espressomd/espresso/wiki/Proceedings-2021-ESPResSo-meetings)
