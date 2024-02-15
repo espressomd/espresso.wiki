@@ -5,7 +5,7 @@
 Installation instructions for Linux and macOS are available online for the following releases:
 
 * [https://espressomd.github.io/doc/installation.html devel]
-* [https://espressomd.github.io/doc4.2.0/installation.html 4.2.0]
+* [https://espressomd.github.io/doc4.2.1/installation.html 4.2.1]
 * [https://espressomd.github.io/doc4.1.4/installation.html 4.1.4]
 * [https://espressomd.github.io/doc4.0.2/installation.html 4.0.2]
 
@@ -14,9 +14,10 @@ Installation instructions for Linux and macOS are available online for the follo
 The software is available via package managers on:
 
 * Fedora: [https://src.fedoraproject.org/rpms/espresso espresso]
-* CentOS 8: [https://pkgs.org/search/?q=python3-espresso- python3-espresso]
-* OpenSUSE Factory: [https://build.opensuse.org/package/show/openSUSE%3AFactory/python3-espressomd python3-espressomd]
-* Spack for HPC: [https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/py-espresso/package.py py-espresso]
+* openSUSE Factory: [https://build.opensuse.org/package/show/openSUSE%3AFactory/python3-espressomd python3-espressomd]
+* openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/python3-espressomd python3-espressomd]
+* EasyBuild: [https://github.com/easybuilders/easybuild-easyconfigs/tree/b8802c252a4e4bc58e5350e8689bb1161293d3fa/easybuild/easyconfigs/e/ESPResSo ESPResSo-4.2.1-foss-2023a]
+* EESSI: [https://github.com/EESSI/software-layer/blob/dc5b90617a4ede20725eaffadf84fb0196fdadae/easystacks/software.eessi.io/2023.06/eessi-2023.06-eb-4.9.0-2023a.yml#L7 ESPResSo-4.2.1-foss-2023a]
 
 == In a Docker container ==
 
