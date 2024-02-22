@@ -1,5 +1,35 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-02-21
+
+### Bee 2.0 cluster
+* Thursday: HPC team meeting to discuss software stack
+* Monday: set up the software stack
+* Tuesday: online meeting with the company
+
+### MultiXscale review highlights
+
+* main objectives of the CoE MultiXscale:
+   * [EESSI](https://www.eessi-hpc.org/): "app store" for scientific software
+   * multiscale simulations with 3 pilot cases: helicopter blades turbulent flow, ultrasound imaging of living tissues, energy storage devices
+   * make software pre-exascale ready
+   * training on using these software
+* ongoing projects for the ICP:
+   * improve scaling efficiency of ESPResSo: LJ simulations have only 50% efficiency at 1024 cores
+   * teaching people how to use this software: CECAM Flagship Schools [1229](https://www.cecam.org/workshop-details/simulating-energy-materials-with-espresso-and-walberla-1229) and [1324](https://www.cecam.org/workshop-details/simulating-soft-matter-across-scales-1324)
+
+### Interactive generative modeling
+
+* ZnDraw+SiMGen project in collaboration with Gábor Csányi
+* demo available at https://zndraw.icp.uni-stuttgart.de/
+
+### LB boundaries bug report
+
+* LB boundaries in the waLBerla version of ESPResSo are broken when using 2 or more MPI ranks
+* the LB ghost layer doesn't contain any information about boundaries, so fluid can flow out into the neighboring LB domain, where it gets trapped into the boundary
+* more details can be found in the bug report [#4859](https://github.com/espressomd/espresso/issues/4859)
+* the solution will require a ghost update after every call to a node/slice/shape boundary velocity setter function
+
 ## 2024-01-30
 
 ### Propagation refactoring
