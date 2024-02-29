@@ -48,6 +48,12 @@ Bug fixes
 
 * The Brownian thermostat can no longer be configured with `act_on_virtual=True` due to an unresolved bug (#4295).
 
+* MEthod `OifCell.elastic_forces()` no longer throws a `TypeError` (#4813).
+
+* Benchmark scripts were adjusted to support large particle numbers (#4753).
+
+* Fatal runtime errors due to MPI global variables lifetime revealed by Boost 1.84 were addressed (#4858).
+
 Under the hood changes
 ----------------------
 
@@ -58,5 +64,7 @@ Under the hood changes
 * Several deprecation warnings emitted by CMake 3.27 have been silenced (#4792)
 
 * Add support for setuptools version 67.3.0 and above (#4709)
+
+* Add support for Python 3.12 in testsuites run by CTest (#4852)
 
 * CI pipeline URLs have been fixed (#4736)
