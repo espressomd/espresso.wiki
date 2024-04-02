@@ -1,5 +1,27 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-04-02
+
+### Implementing pressure waves in LB
+
+* ModEMUS project: nanoparticle diffusion in hydrogel network, by Pablo Blanco (NTNU) (see [Ma et al. 2018](
+https://doi.org/10.1121/1.5083828))
+* currently implemented with Langevin, plan is to use LB instead to improve accuracy
+* ultrasound streaming could be modeled with a gradient pressure via pressure boundary conditions
+
+## GPU LB
+
+* GPU LB with particle coupling implemented in [#4734](https://github.com/espressomd/espresso/pull/4734)
+* requires CUDA>=12.0 to make double-precision `atomicAdd()` available
+* performance is degraded when using more than 1 MPI rank to communicate to the same GPU, need to look into CUDA-aware MPI
+
+### EESSI
+
+* [pyMBE-dev/pyMBE](https://github.com/pyMBE-dev/pyMBE) now uses EESSI for CI/CD
+   * continuous integration PR: [pyMBE-dev/pyMBE#1](https://github.com/pyMBE-dev/pyMBE/pull/1)
+   * continuous delivery PR: [pyMBE-dev/pyMBE#23](https://github.com/pyMBE-dev/pyMBE/pull/23)
+   * deployed docs: https://pymbe-dev.github.io/pyMBE
+
 ## 2024-02-21
 
 ### Bee 2.0 cluster
