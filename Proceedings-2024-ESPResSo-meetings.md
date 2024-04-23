@@ -1,5 +1,19 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-04-23
+
+
+### Planned work with Cabana
+
+* convert particle cells from AoS to SoA ([#4754](https://github.com/espressomd/espresso/issues/4754)), i.e. one array per particle property
+* improves cache locality and CPU optimizations
+* use Cabana to hide optimizations
+
+### New ESPResSo requirements
+
+* bump all version requirements ([#4905](https://github.com/espressomd/espresso/pull/4905))
+* on ICP workstations, only need to update formatting and linter tools with `pip3 install -r requirements.txt autopep8 pycodestyle pylint pre-commit`
+
 ## 2024-04-02
 
 ### Implementing pressure waves in LB
