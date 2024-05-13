@@ -11,19 +11,22 @@ __TOC__
 
 You will need a recent version of CMake to compile the code. If your version of
 CMake is too old, you can install a newer one with the <tt>pip</tt> package manager:
-```bash
-pip3 install --user 'cmake==3.22'
+
+```sh
+python3 -m pip install --user 'cmake==3.22'
 ```
 
 The build time can be reduced by using [https://ccache.samba.org/ ccache].
 This can be enabled by the CMake option <tt>ESPRESSO_BUILD_WITH_CCACHE</tt>, e.g.
-```bash
+
+```sh
 cmake -D ESPRESSO_BUILD_WITH_CCACHE=ON .
 ```
 
 The project doesn't provide a custom [https://cmake.org/cmake/help/v3.18/module/CMakeGraphVizOptions.html CMakeGraphVizOptions]
 configuration file, but it is still possible to export the list of CMake target dependencies
 as a graph with the following commands:
+
 ```sh
 cmake . -D ESPRESSO_BUILD_TESTS=OFF
 cmake --graphviz=targets-deps-graph.dot . ..
@@ -55,32 +58,157 @@ scan-build -k -o static-analysis/ make -j$(nproc) check_unit_tests
 ```sh
 cmake .. -D CMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
 ```
-
 = Python packages =
 
 Make sure all dependencies listed in [https://github.com/espressomd/espresso/blob/python/requirements.txt requirements.txt]
 are installed on your machine. This can be achieved with the following command:
-```bash
-pip3 install --user -r requirements.txt
+
+```sh
+python3 -m pip install --user -r requirements.txt
 ```
 
-The <tt>pip</tt> package manager will always install the newest version of a package, unless
-a version that meets the requirements is found. You can pin a package version like so:
-```bash
-pip3 install --user 'scipy==1.6.0'
+or with the following command, if you only want a specific subset:
+
+```sh
+python3 -m pip install --user -c requirements.txt cython numpy scipy matplotlib
 ```
 
-Some of these dependencies will install binaries, e.g. sphinx, and jupyter and autopep.
+The <tt>pip</tt> package manager will typically install the most recent version of a package,
+unless a version that meets the requirements is already available on the computer.
+You can pin a package version like so:
+
+```sh
+python3 -m pip install --user 'scipy==1.6.0'
+```
+
+Some of these dependencies will install binaries, e.g. sphinx, jupyter and autopep.
 These binaries need to be accessible in your terminal. This is achieved by setting the
 <tt>$PATH</tt> environment variable. This variable can be set automatically by editing your
 <tt>~/.bashrc</tt> and adding the following line:
+
 ```sh
 export PATH="${HOME}/.local/bin/:${HOME}/bin${PATH:+:${PATH}}"
 ```
+
 This shell command adds <tt>~/.local/bin:</tt> in front of the <tt>$PATH</tt> variable.
 If the variable was an empty string, it will set it to <tt>~/.local/bin</tt>. The
 colon symbol acts as a separator between paths.
+You can avoid this step by adopting Python environments,
+which automatically set environment variables up for you.
+This will be discussed in the next section.
 
+== Environments ==
+
+We strongly recommend using Python environments to isolate
+packages required by ESPResSo from packages installed system-wide.
+This can be achieved using [https://docs.python.org/3/library/venv.html venv],
+[https://conda.io/projects/conda/en/latest/index.html conda], or any similar tool.
+Inside an environment, commands of the form <tt>sudo apt install python3-numpy python3-scipy</tt>
+can be rewritten as <tt>python3 -m pip install numpy scipy</tt>,
+and thus do not require root privileges.
+
+Depending on your needs, you may choose to install all ESPResSo
+dependencies inside the environment, or only the subset of
+dependencies not already satisfied by your workstation or cluster.
+For the exact syntax to create and configure an environment,
+please refer to the tool documentation; the next subsections will show
+how to get started with the most common Python environment tools.
+
+Python environment tools may allow you to install a Python executable
+that is more recent than the system-wide Python executable.
+Be aware this might lead to compatibility issues if Cython
+accidentally picks up the system-wide <tt>Python.h</tt> header file.
+In that scenario, you will have to manually adapt the C++ compiler
+include paths to find the correct <tt>Python.h</tt> header file.
+
+=== venv ===
+
+Installing venv:
+
+```sh
+sudo apt install python3-venv
+```
+
+Creating a new environment called "espresso" in the current working directory:
+
+```sh
+python3 -m venv espresso
+source espresso/bin/activate
+python3 -m pip install -c requirements.txt cython numpy scipy matplotlib
+deactivate
+```
+
+Cluster users who rely on module files to load dependencies should opt
+for the following alternative, which automatically detects the existing
+Cython and NumPy packages provided by the cluster environment.
+Only packages not detected system-wide will be installed by pip:
+
+```sh
+module load ESPResSo/4.2.1-foss-2022a # loads ESPResSo, Python, numpy, matplotlib
+python3 -m venv --system-site-packages espresso
+source espresso/bin/activate
+python3 -m pip install -c requirements.txt cython numpy scipy matplotlib
+deactivate
+module purge
+```
+
+In both cases, the system-wide Python executable will be picked up.
+All pip-installed Python packages will be stored in a local folder called "espresso".
+
+The <tt>deactivate</tt> command works similar to <tt>module purge</tt>.
+Python scripts must be executed between the <tt>source</tt>
+and <tt>deactivate</tt> commands.
+
+To use that environment in JupyterLab, register it in a new kernel:
+
+```sh
+source espresso/bin/activate
+python3 -m pip install ipykernel "jupyterlab>=4.0.8" "PyOpenGL>=3.1.5"
+python3 -m ipykernel install --user --name=ESPResSo
+deactivate
+```
+
+Please be aware the "ESPResSo" kernel will be registered outside the environment,
+typically in your home folder. You can later inspect the list of registered kernels
+and delete unwanted ones with the following commands:
+
+```sh
+jupyter kernelspec list
+jupyter kernelspec uninstall ESPResSo
+```
+
+The JupyterLab main menu will now show a new Python kernel called "ESPResSo"
+that uses the virtual environment.
+
+=== conda ===
+
+Please refer to [https://conda.io/projects/conda/en/latest/user-guide/install/index.html Installing conda]
+to find the procedure for your specific operating system.
+
+```sh
+# this is just an example for Anaconda 2024 on Ubuntu...
+wget https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Linux-x86_64.sh 
+bash Anaconda3-2024.02-1-Linux-x86_64.sh 
+source "${HOME}/anaconda3/etc/profile.d/conda.sh"
+export PYTHONPATH="${HOME}/anaconda3/pkgs"
+```
+
+Creating a new environment called "espresso" in the global registry:
+
+```sh
+conda create --name espresso python cython numpy scipy pandas
+conda activate espresso
+conda deactivate
+```
+
+The system-wide Python executable will be picked up by the environment.
+To install a local version of Python, use the following alternative:
+
+```sh
+conda create --name espresso python=3.12 cython numpy scipy pandas
+conda activate espresso
+conda deactivate
+```
 = Linter and code formatter =
 
 The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.llvm.org/docs/ClangFormat.html ClangFormat] and [https://cmake-format.readthedocs.io/en/latest/ cmake-format] for code formatting and [https://pypi.org/project/pylint/ pylint] for [https://en.wikipedia.org/wiki/Lint_(software) linting]. Their execution is managed by [https://pre-commit.com/ pre-commit].
@@ -88,7 +216,7 @@ The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.l
 We recommend that contributors install the necessary dependencies and run the linter and formatters before opening a PR. The Python dependencies are listed at the end of [https://github.com/espressomd/espresso/blob/python/requirements.txt <tt>requirements.txt</tt>] and can be installed locally using the following syntax:
 
 ```sh
-pip3 install --user -c requirements.txt autopep8 pylint pycodestyle
+python3 -m pip install --user -c requirements.txt autopep8 pylint pycodestyle
 ```
 
 Here are a few commands to get you started with pre-commit:
@@ -183,10 +311,10 @@ corresponding Dockerfile in [https://github.com/espressomd/docker <tt>espressomd
 
 The exact ESPResSo build and test sequence can be found in
 [https://github.com/espressomd/espresso/blob/python/.gitlab-ci.yml <tt>.gitlab-ci.yml</tt>].
-Here is how to pull an image locally and run the <tt>maxset</tt> CI job on Ubuntu 20.04:
+Here is how to pull an image locally and run the <tt>maxset</tt> CI job on Ubuntu 24.04:
 
-```bash
-docker run --user espresso docker.pkg.github.com/espressomd/docker/ubuntu-20.04:1c6cfb03f7cedf008cf0d288fe460303627fc217 bash
+```sh
+docker run --shm-size=512m --user espresso -it ghcr.io/espressomd/docker/ubuntu:f7f8ef2c0ca93c67aa16b9f91785492fb04ecc1b bash
 git clone --depth=1 --recursive -b python https://github.com/espressomd/espresso.git
 cd espresso
 export with_ccache=true build_procs=$(nproc) check_procs=$(nproc)
