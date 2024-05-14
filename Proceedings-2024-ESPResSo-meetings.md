@@ -1,7 +1,21 @@
 # Proceedings of the 2024 ESPResSo meetings
 
-## 2024-04-23
+## 2024-05-14
 
+### GPU LB performance improvements
+
+* LB GPU now works in parallel
+* CUDA-aware MPI is still a work-in-progress
+* work on multi-GPU support has just started
+* long-term plan: multi-GPU support with 1 GPU per MPI rank and multiple shared memory threads per MPI rank via OpenMP
+
+### Multi-system ESPResSo simulations
+
+* multi-system simulations are now possible for almost all features
+   * caveats: two systems cannot have particles with the same particle ids, Monte Carlo not yet supported
+* can be enabled with a one-liner change to `system.py` (see last commit in [jngrad/multiverse](https://github.com/jngrad/espresso/tree/multiverse))
+
+## 2024-04-23
 
 ### Planned work with Cabana
 
