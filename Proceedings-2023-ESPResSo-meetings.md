@@ -24,7 +24,7 @@
 
 * migrate ESPResSo tutorials to JupyterLab
 
-### 2023-10-24
+## 2023-10-24
 
 ### Global variables progress report
 
