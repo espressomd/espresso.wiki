@@ -100,9 +100,16 @@ Create the release candidate:
      make -j $(nproc) check_samples
      make -j $(nproc) check_benchmarks
      make check_cmake_install
-     make -j $(nproc) sphinx
      make doxygen
+     make -j $(nproc) sphinx
+     user_guide_html=$(realpath doc/sphinx/html)
+     echo -e '\n\nraise ImportError("")' >> src/python/espressomd/visualization.py
      make -j 3 tutorials_html
+     cd doc/tutorials
+     mkdir html
+     python3 ../../../maintainer/CI/deploy_tutorials.py
+     rsync -a --files-from=deploy_list.txt ./ html
+     jupyter_html=$(realpath html)
      make -j $(nproc) check_utils
      ```
    + Sign tarball
@@ -116,7 +123,6 @@ Create the release candidate:
 * Deploy static documentation to the website
    + In a local fork of [espressomd/espressomd.github.io](https://github.com/espressomd/espressomd.github.io), do:
      ```bash
-     release="4.2.0"
      git checkout landing_page
      sed -i -r "s/latest_release: [0-9\.]+/latest_release: ${release}/" metadata.yml
      git add metadata.yml
@@ -125,10 +131,13 @@ Create the release candidate:
      cp -r ${jupyter_html} tutorials${release}
      rm doc${release}/.buildinfo
      echo -e '\n/* hide todo notes */\ndiv.admonition-todo {\n    display: none;\n}' >> doc${release}/_static/custom.css
-     python3 tutorials.py # first, update release version
+     python3 tutorials.py
+     mv tutorials.md tutorials${release}.md
      git checkout releases
      git add doc${release} tutorials${release}.md tutorials${release}
      git commit -m "Add ${release} user guide and tutorials"
+     git push origin releases:releases
+     git push origin landing_page:landing_page
      ```
 * Close the corresponding milestone ([milestones](https://github.com/espressomd/espresso/milestones))
 * Update website using the CMS
