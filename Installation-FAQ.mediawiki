@@ -5,9 +5,8 @@
 Installation instructions for Linux and macOS are available online for the following releases:
 
 * [https://espressomd.github.io/doc/installation.html devel]
-* [https://espressomd.github.io/doc4.2.1/installation.html 4.2.1]
+* [https://espressomd.github.io/doc4.2.2/installation.html 4.2.2]
 * [https://espressomd.github.io/doc4.1.4/installation.html 4.1.4]
-* [https://espressomd.github.io/doc4.0.2/installation.html 4.0.2]
 
 == From packages ==
 
@@ -26,7 +25,7 @@ Dockerfiles with fully functional build environments can be found for multiple L
 Here is a general procedure to setup a Jupyter-ready ESPResSo installation in a Docker container that can spawn a local server in the container that is accessible from outside. If the installation commands or Docker image get out of date, simply update this bash script based on the <tt>tutorials-samples-maxset</tt> job in the top-level <tt>.gitlab-ci.yml</tt> file. If you have a compatible NVIDIA GPU, you can make it visible by adding <tt>--runtime=nvidia</tt> or <tt>--gpus device=0</tt> to the Docker command and then set the environment variable <tt>with_cuda=true</tt> to build ESPResSo with GPU support.
 
 ```sh
-docker run --user espresso -p 8888:8888 -it espressomd/docker-ubuntu-20.04:08d67d67a4d3c3279cacee975b68c02ec89b2a21 bash
+docker run --user espresso -p 8888:8888 -it ghcr.io/espressomd/docker/ubuntu:f7f8ef2c0ca93c67aa16b9f91785492fb04ecc1b bash
 pip3 install --user jupyter_contrib_nbextensions
 jupyter contrib nbextension install --user
 jupyter nbextension enable rubberband/main
@@ -93,34 +92,16 @@ Note how <tt>python</tt> is used instead of <tt>pypresso</tt>. To run tutorials,
 
 === CMake version is too old ===
 
-Ubuntu 18.04 ships CMake 3.10, which is no longer supported. You can install a more recent version with:
+You can install a more recent version of CMake with:
 ```sh
-pip3 install --user 'cmake==3.17'
+python3 -m pip install --user 'cmake>=3.29'
 ```
 
 If you need ccmake (the curses interface to CMake), you will need to compile CMake from sources.
 
-=== CMake 3.20.2 cannot fetch external projects ===
-
-When running CMake twice in the same build folder with external projects enabled (e.g. Stokesian Dynamics or waLBerla), CMake can fail the second time with the following message:
-
-```
-cmake -D ESPRESSO_BUILD_WITH_CUDA=OFF -D ESPRESSO_BUILD_WITH_WALBERLA=ON ..
-[ 11%] Performing update step for 'stokesian_dynamics-populate'
-fatal: reference is not a tree: 862a7537a366f0c32f0c25e46bd107bea590faea
-CMake Error at /ssd/espresso/build/_deps/stokesian_dynamics-subbuild/stokesian_dynamics-populate-prefix/tmp/stokesian_dynamics-populate-gitupdate.cmake:175 (execute_process):
-  execute_process failed command indexes:
-
-    1: "Child return code: 128"
-
--- Configuring incomplete, errors occurred!
-```
-
-This is a regression in CMake 3.20.2 that was patched in 3.20.3 ([https://gitlab.kitware.com/cmake/cmake/-/issues/22166 ticket cmake/cmake#22166]).
-
 === CMake cannot find ScaFaCoS ===
 
-Follow the installation instructions in [https://github.com/espressomd/docker/blob/c0c36382aed8889d6db62ad1331e4d8c9dcfaeaf/docker/build-and-install-scafacos.sh <tt>build-and-install-scafacos.sh</tt>]. The <tt>--enable-portable-binary</tt> flag disables several architecture-specific optimizations.
+Follow the installation instructions in [https://github.com/espressomd/docker/blob/0c8b319dce023a18e9d1aae5bfc71d0cc1c3a1af/docker/install-scafacos.sh <tt>build-and-install-scafacos.sh</tt>]. The <tt>--enable-portable-binary</tt> flag disables several architecture-specific optimizations.
 
 This will install ScaFaCoS system-wide. To install it in a custom directory, add <tt>--prefix=${HOME}/bin/scafacos</tt> to the <tt>./configure</tt> command, remove the <tt>ldconfig</tt> command, and add the following to your <tt>~/.bashrc</tt> file after the installation:
 
@@ -134,10 +115,6 @@ export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${HOME}/bin/scafaco
 === Compiler error with GCC 11 ===
 
 ESPResSo 4.1.3 and 4.1.4 are missing includes. Apply the patch for 4.1.3 ([https://src.fedoraproject.org/rpms/espresso/blob/77dad47afa6330ab64b14ce1417ec1f99174b88e/f/espresso-gcc11.patch <tt>rpms/espresso@77dad47a</tt>]) or 4.1.4 ([https://src.fedoraproject.org/rpms/espresso/blob/e7dd6efa3bb0bbdcc22815e433830db73a407ade/f/espresso-gcc11.patch <tt>rpms/espresso@e7dd6efa</tt>]).
-
-=== Compiler error with GCC 12 and boost::function ===
-
-Several unit tests in ESPResSo 4.2.0 rely on <tt>boost::function</tt>, which emits <tt>-Wuninitialized</tt> warnings in GCC 12 for Boost <= 1.79.0. Apply the patch to the Boost header files ([https://github.com/boostorg/function/commit/5b4e2797a28f9477d2df5fa915409dac73ff00c6 <tt>boostorg/function@5b4e2797</tt>]) or use a more recent Boost version.
 
 === Compiler error with boost::optional ===
 
@@ -173,13 +150,6 @@ export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}${HOME}/bin/python-modules"
 Works on Bash, Dash, C shell, Z shell.
 
 == Runtime issues ==
-
-=== Tutorial constant-pH fails with pint ===
-
-Ubuntu 18.04 ships pint 0.8 which has several known bugs. You can install a more recent version of pint with:
-```sh
-pip3 install --user 'pint>=X.Y' # X.Y is found in requirements.txt
-```
 
 === Import errors due to missing symbols ===
 
