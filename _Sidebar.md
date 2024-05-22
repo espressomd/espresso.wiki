@@ -21,6 +21,6 @@
    * [4.1.4 release notes](es-414-release-notes)
    * [4.2.0 release notes](es-420-release-notes)
    * [4.2.1 release notes](es-421-release-notes)
-   -->
    * [4.2.2 release notes](es-422-release-notes)
+   -->
    * [4.3.0 release notes](es-430-release-notes)
