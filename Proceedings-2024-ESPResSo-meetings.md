@@ -1,5 +1,22 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-06-04
+
+### Multi-GPU support
+
+* experimental support for multi-GPU LB is underway
+   * requires a suitable CUDA-aware MPI library
+   * for now, use one GPU device per MPI rank
+   * long-term plan: use one GPU device and multiple OpenMP threads per MPI rank
+* planned removal/replacement of the GPU implementations of long-range solvers
+
+### ZnVis new features
+
+* vector field visualization (LB velocities)
+* bacterial growth simulation (non-constant number of particles)
+* raytracing of porous media
+* red blood cell transport in capillary blood vessels
+
 ## 2024-05-14
 
 ### GPU LB performance improvements
