@@ -1,5 +1,17 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-07-03
+
+### Migration to C++20 and CUDA 12
+
+* see [mailing list](https://lists.nongnu.org/archive/html/espressomd-users/2024-06/msg00005.html) for more details
+* version requirements of many dependencies were updated
+
+### Porting to ARM A64FX
+
+* [MultiXscale blog post](https://www.multixscale.eu/2024/06/28/first-portable-test-run-on-two-systems-with-different-architectures/)
+* [EESSI blog post](https://www.eessi.io/docs/blog/2024/06/28/espresso-portable-test-run-eurohpc/)
+
 ## 2024-06-04
 
 ### Multi-GPU support
