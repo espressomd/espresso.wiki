@@ -1,5 +1,31 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-07-23
+
+### Global variables progress report
+
+* now encapsulated: non-bonded and bonded interactions, collision detection, particle list, cluster structure analysis, OIF, IBM, auto-update accumulators, constraints, MPI-IO, MMM1D (#4950)
+* new API: several features now take an ESPResSo system as argument: Cluster Structure, MPI-IO
+* in the future, more features will take a system or particle slice as argument, e.g. Observables (#4954)
+
+### New propagation API
+
+* `system.thermostat` and `system.integrator` will be removed in favor of `system.propagation`
+* possible API: JSON data structure
+   * easy to read from a parameter file
+   * conveys the hierarchical nature of mixed propagation modes
+   * avoids the ambiguity of similarly named parameters, e.g. "gamma" for both Langevin and Brownian, but "gamma0" and "gammaV" for NpT
+  ```python
+  system.propagation.set(kT=1.,
+                         translation={"Langevin": {"gamma": 1.}, "LB": {"gamma": 2.}},
+                         rotation={"Euler"})
+  ```
+* more details in #4953 and in an upcoming announcement on the mailing list
+
+### Coding day
+
+* Tuesday, August 6, 2024
+
 ## 2024-07-03
 
 ### Migration to C++20 and CUDA 12
