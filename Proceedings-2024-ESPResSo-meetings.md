@@ -1,5 +1,18 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-08-13
+
+### Coding day
+
+* progress was made during and after the coding day in improving the script interface, introducing the ZnDraw visualizer in tutorials, fixing a corner case of the Lees-Edwards collision operator in LB, and fixing regressions in the Python implementation of Monte Carlo
+* there is a recurring issue with the difficulty level of C++ tasks
+* the core team needs to improve onboarding of C++ developers
+
+### MetaTensor
+
+* MetaTensor integration in ESPResSo is challenging due to dependencies
+* need to find test cases based on current ML research done with ESPResSo
+
 ## 2024-07-23
 
 ### Global variables progress report
