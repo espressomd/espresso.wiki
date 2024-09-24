@@ -1,5 +1,21 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-09-24
+
+### Summer school tutorials report
+
+* Alex: validated, one missing link to the user guide
+* JN: validated, one missing link to the book chapter
+* Julian: validated
+* Sam: still a work in progress
+* not present: Keerthi, David
+
+### LB performance improvements
+
+* on CPU, the development branch of ESPResSo outperforms the 4.2.2 release ([#4921](https://github.com/espressomd/espresso/issues/4921#issuecomment-2364593908))
+* on GPU, GDRcopy is needed to remove a performance bottleneck in multi-GPU simulations
+
+### other topics
 ## 2024-08-13
 
 ### Coding day
