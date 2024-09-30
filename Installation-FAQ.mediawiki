@@ -25,30 +25,29 @@ Dockerfiles with fully functional build environments can be found for multiple L
 Here is a general procedure to setup a Jupyter-ready ESPResSo installation in a Docker container that can spawn a local server in the container that is accessible from outside. If the installation commands or Docker image get out of date, simply update this bash script based on the <tt>tutorials-samples-maxset</tt> job in the top-level <tt>.gitlab-ci.yml</tt> file. If you have a compatible NVIDIA GPU, you can make it visible by adding <tt>--runtime=nvidia</tt> or <tt>--gpus device=0</tt> to the Docker command and then set the environment variable <tt>with_cuda=true</tt> to build ESPResSo with GPU support.
 
 ```sh
-docker run --user espresso -p 8888:8888 -it ghcr.io/espressomd/docker/ubuntu:f7f8ef2c0ca93c67aa16b9f91785492fb04ecc1b bash
-pip3 install --user jupyter_contrib_nbextensions
-jupyter contrib nbextension install --user
-jupyter nbextension enable rubberband/main
-jupyter nbextension enable exercise2/main
+docker run --user espresso -p 8888:8888 -p 1234:1234 -it ghcr.io/espressomd/docker/ubuntu:f7f8ef2c0ca93c67aa16b9f91785492fb04ecc1b bash
 git clone --depth=1 --recursive -b python https://github.com/espressomd/espresso.git
 cd espresso
-export CC=gcc-8 CXX=g++-8 myconfig=maxset with_cuda=false make_check_unit_tests=false make_check_python=false
+python3 -m pip install --user -c requirements.txt 'zndraw==0.4.6'
+export CC=gcc-12 CXX=g++-12 myconfig=maxset with_cuda=false
+export make_check_unit_tests=false make_check_python=false
 export build_procs=$(nproc) check_procs=$(nproc)
 bash maintainer/CI/build_cmake.sh
 cd build
+export PYTHONPATH=$(realpath src/python)
 make tutorials
 cd doc/tutorials
-../../ipypresso notebook --ip 0.0.0.0 --no-browser
+jupyter lab --ip 0.0.0.0 --no-browser
 ```
 
-The output of the <tt>ipypresso</tt> command will show the localhost URL and the token, usually in this form:
+The output of the <tt>jupyter lab</tt> command will show the localhost URL and the token, usually in this form:
 ```
     To access the notebook, copy and paste one of these URLs:
         http://127.0.0.1:8888/?token=d47146dbd0ad986250730bb091c991f5dadc3b6ec4c75e59
      or localhost:8888/?token=d47146dbd0ad986250730bb091c991f5dadc3b6ec4c75e59
 ```
 
-Copy one of these URLs in your browser to connect to the local server. If port 8888 is already busy, you can use another port with e.g. <tt>-p 8891:8888</tt> in the Docker command; in that case the output of <tt>ipypresso</tt> will incorrectly show 8888 in the URL and you will have to replace it with 8891.
+Copy one of these URLs in your browser to connect to the local server. If port 8888 is already busy, you can use another port with e.g. <tt>-p 8891:8888</tt> in the Docker command; in that case the output of <tt>jupyter lab</tt> will incorrectly show 8888 in the URL and you will have to replace it with 8891.
 
 == In a Gitpod environment ==
 
@@ -78,13 +77,26 @@ The Binder platform offers free spot instances limited to 1 core and 2 GB of RAM
 
 [https://mybinder.org/v2/gh/jngrad/espresso-binder/HEAD https://mybinder.org/v2/gh/jngrad/espresso-binder/HEAD]
 
-The workspace automatically pulls a Docker image containing a pre-built version of ESPResSo 4.2.0 in its default configuration, and then pip installs its python dependencies. This usually takes less than 4 min. In the main Launcher window, you can open a terminal to run simulation scripts:
+The workspace automatically pulls a Docker image containing a pre-built version of the development branch of ESPResSo in its default configuration, and then pip installs its python dependencies. This usually takes less than 4 min. In the main Launcher window, you can open a terminal to run simulation scripts:
 
 ```sh
 $ python samples/p3m.py
 ```
 
 Note how <tt>python</tt> is used instead of <tt>pypresso</tt>. To run tutorials, navigate to the <tt>tutorials/exercises</tt> folder and open one of the notebooks. The solutions are hidden but can be revealed by clicking on the "Show solutions" buttons. The other folder <tt>tutorials/solutions</tt> contains the same notebooks with the solutions already copy-pasted in the code cells. For more details, please refer to the [https://lists.nongnu.org/archive/html/espressomd-users/2022-07/msg00005.html July 14 2022 mailing list thread].
+
+== In a remote machine ==
+
+ESPResSo can be installed on a desktop workstation and remotely accessed to from any ssh-compatible device. Use port forwarding to run Jupyter Lab:
+
+```
+user@laptop:~$ ssh -L 8080:localhost:8080 -L 1234:localhost:1234 user@dekstop
+user@dekstop:~$ jupyter lab --no-browser --port=8080
+```
+
+Here port 8080 is used by JupyterLab and port 1234 is used by the ZnDraw server.
+
+One can also run stand-alone Python scripts; GUI-based software like matplotlib and PyOpenGL should be able to open an interactive window through the ssh connection, if not, add the ssh flag <tt>-X</tt> to explicitly enable X11 forwarding.
 
 = Troubleshooting =
 
