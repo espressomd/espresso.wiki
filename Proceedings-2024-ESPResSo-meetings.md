@@ -1,5 +1,16 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-11-05
+
+### Multi-GPU LB
+
+* for a column system, where each MPI rank contains a cubic slice of the column, optimal performance is achieved by orienting the column main axis along the z-direction
+* for a cuboid system, slicing along the z-direction is also the optimal communication pattern, since slicing along 2 or 3 directions introduces communication with extra partners
+* the default MPI Cartesian topology in ESPResSo is in descending order, for multi-GPU LB the user must manually set it to ascending order
+* due to padding of GPU fields, the memory footprint is minimized when the size of the rank-local LB domain in agrid units along the x-direction is an integer multiple of 64 (single-precision) or 32 (double-precision)
+   * the formula is relatively simple to derive and involves a stepwise function
+   * every time we enter a new step, increasing the size along the x-direction is essentially free since the new data replaces the existing padding, until we reach the next step in the curve
+
 ## 2024-09-24
 
 ### Summer school tutorials report
