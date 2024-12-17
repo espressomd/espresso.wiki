@@ -1,5 +1,36 @@
 # Proceedings of the 2024 ESPResSo meetings
 
+## 2024-12-17
+
+### What to run where, and how long it takes
+
+Hardware at the ICP:
+* 1152 cores and 36 GPUs on the Ant cluster
+* 500 cores and 40 GPUs on the HTCondor infrastructure
+
+Benchmarks:
+* single-core performance: cores on HTCondor have 30% more performance than cores on Ant
+* multi-core performance: on HTCondor, performance stops improving after 4 cores for simulations with 10k particles, and after 8 cores for 100k particles, while for GPU simulations 1 core is usually sufficient
+
+### Parallel performance update
+
+* use shared memory parallelism on the node level (rather than distributed memory) to reduce footprint of ghost particles calculations
+* use struct-of-arrays for particle lists
+* LJ simulation prototype implemented using Kokkos+Cabana
+
+### Improve build system user experience
+
+* feature name change: `CUDA` -> `ESPRESSO_CUDA`, etc. ([#4974](https://github.com/espressomd/espresso/issues/4974))
+* reduce number of CMake configuration options, e.g. with a unified `-D ESPRESSO_BUILD_WITH_ARCHS="scalar,avx2,cuda"` option
+* unify Python classes for CPU, AVX2 and GPU kernels with an extra argument `arch`:
+   * `arch="cpu:auto"`: default value, maximal portability, selects the fastest kernel available for the current hardware
+   * `arch="cpu:avx2"`: selects AVX2 kernels if supported by the hardware (Intel, AMD), otherwise raise error
+   * `arch="cpu:neon"`: selects Neon kernels if supported by the hardware (ARM), otherwise raise error
+   * `arch="cpu:scalar"`: selects scalar kernels (no vectorization, slowest)
+   * `arch="gpu:auto"`: selects the GPU kernels against which ESPResSo was built if a matching GPU is available, otherwise raise error
+   * `arch="gpu:cuda"`: selects the CUDA GPU kernels if an Nvidia GPU is available, otherwise raise error
+   * `arch="gpu:rocm"`: selects the ROCm GPU kernels if an AMD GPU is available, otherwise raise error
+
 ## 2024-11-05
 
 ### Multi-GPU LB
