@@ -32,6 +32,20 @@ that <tt>boost::mpi</tt> operations can be carried out outside of the core.
 
 == Core ==
 
+=== System class ===
+
+The ESPResSo system class leverages the [https://en.wikipedia.org/wiki/Composite_pattern composite design pattern]
+to store features in a tree-like structure. Each node (leaf or branch) stores a reference
+to the parent node. In this way, the long-range electrostatic solver leaf can access the box geometry
+leaf to determine the box length, or the cell structure leaf to verify the system is charge-neutral.
+Each leaf is stored as an [https://en.wikipedia.org/wiki/Opaque_pointer opaque pointer].
+The reference to the parent is stored as a weak pointer to improve
+[https://en.wikipedia.org/wiki/Separation_of_concerns separation of concerns]
+and avoid issues caused by circular references.
+
+Practical implications of this design are explained in
+[https://espressomd.github.io/dox/SystemClassDesign.html System class design].
+
 === Hooks mechanism ===
 
 The ESPResSo core is designed to be extremely modular. Algorithms implemented
