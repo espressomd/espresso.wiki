@@ -348,7 +348,7 @@ The consumer targets in ESPResSo can then be updated with <tt>target_include_dir
 to get visibility of the waLBerla header files during compilation, and with <tt>target_link_libraries()</tt>
 to get visibility of the waLBerla symbols during linking.
 
-Here is a small self-contained example with the Cabana library: [`af7634e`](https://github.com/espressomd/espresso/commit/af7634edf344a21cf7bdde5aa8aa4837ce84bdcb)
+Here is a small self-contained example with the Cabana library: [https://github.com/espressomd/espresso/commit/af7634edf344a21cf7bdde5aa8aa4837ce84bdcb <tt>af7634e</tt>].
 
 Here is a minimum working example that includes the NLopt library, links ESPResSo against it,
 introduces an external feature macro in config.hpp and adds an extra CMake option to activate
