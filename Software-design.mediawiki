@@ -325,16 +325,18 @@ This approach enables pinning the library version and patching the source code.
 Here is the minimum set of commands needed to populate the waLBerla library in ESPResSo:
 
 ```cmake
+include(FetchContent)
+FetchContent_Declare(
+  walberla
+  GIT_REPOSITORY https://i10git.cs.fau.de/walberla/walberla.git
+  GIT_TAG        64a4d68
+  PATCH_COMMAND  patch -p0 --ignore-whitespace -i ${CMAKE_CURRENT_SOURCE_DIR}/cmake/walberla.patch
+)
 if(ESPRESSO_BUILD_WITH_WALBERLA)
-  include(FetchContent)
-  FetchContent_Declare(
-    walberla
-    GIT_REPOSITORY https://i10git.cs.fau.de/walberla/walberla
-    GIT_TAG        64a4d68
-    PATCH_COMMAND  patch -p0 --ignore-whitespace -i
-                   ${PROJECT_SOURCE_DIR}/cmake/waLBerlaFunctions.patch
-  )
-  FetchContent_Populate(walberla)
+  FetchContent_GetProperties(walberla)
+  if(NOT walberla_POPULATED)
+    FetchContent_MakeAvailable(walberla)
+  endif()
   set(WALBERLA_BUILD_TESTS off CACHE BOOL "")
   set(CMAKE_POSITION_INDEPENDENT_CODE on CACHE BOOL "")
   add_subdirectory("${walberla_SOURCE_DIR}" "${walberla_BINARY_DIR}")
@@ -345,6 +347,8 @@ endif()
 The consumer targets in ESPResSo can then be updated with <tt>target_include_directories()</tt>
 to get visibility of the waLBerla header files during compilation, and with <tt>target_link_libraries()</tt>
 to get visibility of the waLBerla symbols during linking.
+
+Here is a small self-contained example with the Cabana library: [`af7634e`](https://github.com/espressomd/espresso/commit/af7634edf344a21cf7bdde5aa8aa4837ce84bdcb)
 
 Here is a minimum working example that includes the NLopt library, links ESPResSo against it,
 introduces an external feature macro in config.hpp and adds an extra CMake option to activate
@@ -361,7 +365,7 @@ index cab2060..3d3d2a8 100644
 +option(ESPRESSO_BUILD_WITH_NLOPT "Build with NLopt support" OFF)
  option(ESPRESSO_BUILD_BENCHMARKS "Enable benchmarks" OFF)
  option(ESPRESSO_BUILD_WITH_VALGRIND_MARKERS
-@@ -335,4 +336,24 @@ if(ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS)
+@@ -335,4 +336,25 @@ if(ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS)
  endif()
  
 +if(ESPRESSO_BUILD_WITH_NLOPT)
@@ -371,17 +375,18 @@ index cab2060..3d3d2a8 100644
 +    GIT_REPOSITORY https://github.com/stevengj/nlopt.git
 +    GIT_TAG        f8692f86b5269112b3760704093d0600adb033e7
 +  )
++  FetchContent_GetProperties(nlopt)
 +  if(NOT nlopt_POPULATED)
-+    FetchContent_Populate(nlopt)
-+    set(BUILD_SHARED_LIBS on CACHE BOOL "")
-+    set(NLOPT_FORTRAN off CACHE BOOL "")
-+    set(NLOPT_PYTHON off CACHE BOOL "")
-+    set(NLOPT_OCTAVE off CACHE BOOL "")
-+    set(NLOPT_MATLAB off CACHE BOOL "")
-+    set(NLOPT_GUILE off CACHE BOOL "")
-+    set(NLOPT_SWIG off CACHE BOOL "")
-+    add_subdirectory("${nlopt_SOURCE_DIR}" "${nlopt_BINARY_DIR}")
++    FetchContent_MakeAvailable(nlopt)
 +  endif()
++  set(BUILD_SHARED_LIBS on CACHE BOOL "")
++  set(NLOPT_FORTRAN off CACHE BOOL "")
++  set(NLOPT_PYTHON off CACHE BOOL "")
++  set(NLOPT_OCTAVE off CACHE BOOL "")
++  set(NLOPT_MATLAB off CACHE BOOL "")
++  set(NLOPT_GUILE off CACHE BOOL "")
++  set(NLOPT_SWIG off CACHE BOOL "")
++  add_subdirectory("${nlopt_SOURCE_DIR}" "${nlopt_BINARY_DIR}")
 +endif()
 +
  if(ESPRESSO_BUILD_WITH_VALGRIND_MARKERS)
@@ -455,7 +460,7 @@ git apply nlopt_mwe.patch
 mkdir build
 cd build
 cmake .. -D ESPRESSO_BUILD_WITH_NLOPT=ON
-make -j
+make -j $(nproc)
 ./pypresso ../testsuite/python/integrate.py
 ```
 
