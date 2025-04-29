@@ -1,4 +1,14 @@
 # Proceedings of the 2025 ESPResSo meetings
+## 2025-04-29
+
+### Shared-memory parallelism
+
+* MPI: tasks share data by serializing/communicating/deserializing buffers
+* SMP: tasks can access each other's data (both read and write)
+   * care must be taken to avoid race conditions
+   * use abstraction layers (Kokkos, Cabana)
+* single-node calculations use OpenMP, multiple-nodes calculation use MPI+OpenMP
+* for small parallel jobs, users will most often use OpenMP instead of MPI
 
 ## 2025-03-04
 
