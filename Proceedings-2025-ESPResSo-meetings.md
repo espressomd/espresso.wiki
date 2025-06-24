@@ -1,4 +1,26 @@
 # Proceedings of the 2025 ESPResSo meetings
+## 2025-06-24
+
+### Shared memory short-range loop
+
+* Verlet list is fully parallel
+* force calculation scales reasonably well
+* conversion from AoS to SoA currently doesn't scale well, needs to be investigated further
+
+### Lattice-Boltzmann improvements
+
+* zero-centered LB
+   * background fluid density is normalized to 1
+   * LB population field now stores deviations from the equilibrium population
+   * improves numerical accuracy in single-precision kernels
+* combined stream-collide kernels
+   * single-step streaming and collide
+   * 5% speed-up on CPU, 20% speed-up on GPU
+   * LB populations now refer to post-collide populations
+* MPI+OpenMP LB
+   * OpenMP scales better than pure MPI up to 4 threads, beyond that MPI is more favorable
+   * some parts of the LB code that are MPI-parallel are OpenMP-serial, needs further work
+
 ## 2025-04-29
 
 ### Shared-memory parallelism
