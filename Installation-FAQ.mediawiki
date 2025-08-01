@@ -13,10 +13,11 @@ Installation instructions for Linux and macOS are available online for the follo
 The software is available via package managers on:
 
 * Fedora: [https://src.fedoraproject.org/rpms/espresso espresso]
-* openSUSE Factory: [https://build.opensuse.org/package/show/openSUSE%3AFactory/python3-espressomd python3-espressomd]
+* openSUSE Factory: [https://build.opensuse.org/package/show/openSUSE:Factory/espresso espresso]
 * openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/python3-espressomd python3-espressomd]
-* EasyBuild: [https://github.com/easybuilders/easybuild-easyconfigs/tree/b8802c252a4e4bc58e5350e8689bb1161293d3fa/easybuild/easyconfigs/e/ESPResSo ESPResSo-4.2.1-foss-2023a]
-* EESSI: [https://github.com/EESSI/software-layer/blob/dc5b90617a4ede20725eaffadf84fb0196fdadae/easystacks/software.eessi.io/2023.06/eessi-2023.06-eb-4.9.0-2023a.yml#L7 ESPResSo-4.2.1-foss-2023a]
+* EasyBuild: [https://github.com/easybuilders/easybuild-easyconfigs/blob/4488df01d52d8de7639116a632eb54f68b75f29f/easybuild/easyconfigs/e/ESPResSo ESPResSo-4.2.2-foss-2023b]
+* EESSI: [https://github.com/Neves-P/software-layer/blob/7368d39d3ebbe9370f59755eb4fb304ac76e3811/easystacks/software.eessi.io/2023.06/accel/nvidia/eessi-2023.06-eb-4.9.3-2023a-CUDA.yml#L3 ESPResSo-4.2.2-foss-2023a-CUDA-12.1.1]
+* EESSI-dev: [https://github.com/multixscale/dev.eessi.io-espresso ESPResSo/8aa60cecd56cdd10ab62042c567552f347374f36-foss-2023b] (development version)
 
 == In a Docker container ==
 
