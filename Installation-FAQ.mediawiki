@@ -13,8 +13,7 @@ Installation instructions for Linux and macOS are available online for the follo
 The software is available via package managers on:
 
 * Fedora: [https://src.fedoraproject.org/rpms/espresso espresso]
-* openSUSE Factory: [https://build.opensuse.org/package/show/openSUSE:Factory/espresso espresso]
-* openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/python3-espressomd python3-espressomd]
+* openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/python3-espressomd python3-espressomd] (package name will change to "espresso" around mid-August 2025)
 * EasyBuild: [https://github.com/easybuilders/easybuild-easyconfigs/blob/4488df01d52d8de7639116a632eb54f68b75f29f/easybuild/easyconfigs/e/ESPResSo ESPResSo-4.2.2-foss-2023b]
 * EESSI: [https://github.com/Neves-P/software-layer/blob/7368d39d3ebbe9370f59755eb4fb304ac76e3811/easystacks/software.eessi.io/2023.06/accel/nvidia/eessi-2023.06-eb-4.9.3-2023a-CUDA.yml#L3 ESPResSo-4.2.2-foss-2023a-CUDA-12.1.1]
 * EESSI-dev: [https://github.com/multixscale/dev.eessi.io-espresso ESPResSo/8aa60cecd56cdd10ab62042c567552f347374f36-foss-2023b] (development version)
