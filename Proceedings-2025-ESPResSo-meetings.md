@@ -1,5 +1,14 @@
 # Proceedings of the 2025 ESPResSo meetings
 
+## 2025-09-16
+
+### Summer school tutorials
+
+* SwarmRL: confirmed to work on the computer pool
+* MLIPs: tutorial mostly complete, needs some polishing
+* chemical space exploration: all dependencies were installed
+* LJ and polymers: ESPResSo ASE interface to ZnDraw needs a new flag to control periodic images ([#5171](https://github.com/espressomd/espresso/pull/5171))
+
 ## 2025-08-26
 
 ### Particle data performance improvement for ASE
