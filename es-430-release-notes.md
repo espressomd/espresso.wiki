@@ -1,16 +1,17 @@
-These are the draft release notes for ESPResSo 4.3.0 ([milestone](https://github.com/espressomd/espresso/milestone/12)).
+These are the draft release notes for ESPResSo 5.0.0 ([milestone](https://github.com/espressomd/espresso/milestone/12)).
 
 
-ESPResSo 4.3
+ESPResSo 5.0
 ============
 
-This is a feature release, i.e., new functionality is added to ESPResSo.
+This is a major release. New features were added, deprecated features were removed. The API has changed, and some of these changes are silent, i.e. warnings aren't necessarily emitted when running a script designed for ESPResSo 4.x that relies on features that have significantly changed in in ESPResSo 5.0.
 
-An additional focus of this release is replacing the original
+A major focus of this release is replacing the original
 lattice-Boltzmann and electrokinetics codes by the waLBerla library.
 This structural change will allow the community to develop new LB and EK methods via
 pystencils and lbmpy and couple them to ESPResSo's molecular
 dynamics engine with relative ease.
+In addition, OpenMP parallelization and MPI+OpenMP parallelization were introduced.
 
 Added functionality
 -------------------
@@ -29,9 +30,13 @@ Added functionality
 
 * Thermostats and integrators have been redesigned as unified *propagators* (#4820, #4603). Multiple combinations of thermostats and integrators are now supported to solve multiphysics problems. While the Python interface remains mostly unchanged, internally the user-selected integrator is now the "main" integrator. Alternative integration schemes can then be enabled on a per-particle basis using the new `propagation` flag. An important consequence is that all virtual site types can now be enabled in the same simulation.
 
-* The `magnetostatics.DipolarDirectSumCpu()` feature now supports replicas and works in a MPI-parallel simulation (#4559).
+* The `magnetostatics.DipolarDirectSumCpu()` feature now works in a MPI-parallel simulation (#4559).
 
-* The `magnetostatics.DipolarDirectSumCpu()` feature can now calculate the total dipole field experienced by each particle (#4626). Requires feature `DIPOLE_FIELD_TRACKING`.
+* The `magnetostatics.DipolarDirectSumCpu()` feature now supports replicas via the new optional argument `n_replicas` (#4559).
+
+* The `magnetostatics.DipolarDirectSumGpu()` feature now supports replicas via the new optional argument `n_replicas` (#5094).
+
+* The `magnetostatics.DipolarDirectSumCpu()` and `magnetostatics.DipolarDirectSumGpu()` features can now calculate the total dipole field experienced by each particle (#4626, #5094). Requires feature `DIPOLE_FIELD_TRACKING`.
 
 * Particle-based observables `ParticleDirectors()` and `ParticleDipoleFields()` were added (#4627, #4626).
 
@@ -40,6 +45,12 @@ Added functionality
 * The bond breakage feature now supports angle bonds (#4716).
 
 * Instrumentation tools Caliper, CUDA-GDB and kernprof are now natively supported (#4747).
+
+* Instrumentation feature FPE (floating-point exceptions) is now natively supported on x86 and Armv8 architectures (#5020).
+
+* Tabulated interaction `TabulatedNonBonded` got a new method `set_analytical()` to automatically set the energy and force from the analytical expression of the potential using SymPy (#5019).
+
+* Observable `PairwiseDistances` and accumulator `ContactTime` were introduced to track the contact time, i.e. number of consecutive time steps during which two particles are closer than a cutoff value (#5032).
 
 Changed requirements
 --------------------
@@ -119,6 +130,8 @@ Interface changes
 
 * `interactions.ThermalizedBond()` parameter `seed` was moved to `system.thermostat.set_thermalized_bond()` (#4845). This change better reflects the fact there is only one global seed for all thermalized bonds; until now this global seed was overwritten by any newly created thermalized bond, whether it was added to the system or not.
 
+* All P3M algorithms now accept an extra argument `tune_limits` to constrain the range of mesh values exploring during mesh size tuning (#5017)
+
 Removed functionality
 ---------------------
 
@@ -165,12 +178,18 @@ Bug fixes
 
 * Adding the same object twice in an `ObjectList` now raises a runtime error; removing an unknown object from an `ObjectList` now raises a runtime error (#4779). In previous ESPResSo versions, adding the same object twice in a list could have unintended side-effects.
 
+* The `SimplePore` distance function was corrected and no longer generates `NaN` values (#5016)
+
 Under the hood changes
 ----------------------
 
 * Most Cython files have been converted to Python files (#4541, #4713).
 
 * Cython 3 is now supported (#4845).
+
+* The Armv8 architecture is now tested in CI (#5020).
+
+* Sources of NaN, float overflow, and most float underflow were addressed (#5020).
 
 * GPU algorithms no longer leak device memory (#4741, #4764).
 
@@ -185,3 +204,7 @@ Under the hood changes
 * The script interface was massively simplified (#4816).
 
 * Most global variables were removed (#4741, #4783, #4816, #4845, #4950).
+
+* The ESPResSo repository can now be cloned without git flag `--recursive` (#5031).
+  ESPResSo developers are now expected to integrate new third-party libraries using
+  the CMake `FetchContent` mechanism instead of git submodules.
