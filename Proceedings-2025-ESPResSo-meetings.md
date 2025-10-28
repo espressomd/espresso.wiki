@@ -1,5 +1,25 @@
 # Proceedings of the 2025 ESPResSo meetings
 
+## 2025-10-28
+
+### Boltzmann inversion tutorial
+
+* part 1: simulation with charged colloids and explicit ions, compute RDF and Boltzmann invert it
+* part 2: use inverse distribution to create an effective potential between neutral colloids and no ions
+
+### Support for GitPod integration
+
+* removing GitPod support due to lack of users, as measured internally and from summer school participants feedback
+* similar functionality can be obtained via [GitHub codespaces](https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces)
+
+### Summer school feedback
+
+* participants feedback similar to previous years, more spread out due to the larger audience
+* the machine-learning flavor of this year's iteration was well-received
+* organization aspects:
+   * tutorials were delivered and reviewed late and couldn't be integrated into the main branch of ESPResSo in time for the school, and thus didn't make it into the Binder instance
+   * feedback from Christian: for next year, set September 1st as the deadline for tutorials, and use the weekly group seminar to get periodic updates from all tutorial authors and reviewers before the deadline
+
 ## 2025-09-16
 
 ### Summer school tutorials
