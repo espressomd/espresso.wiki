@@ -1,5 +1,12 @@
 # Proceedings of the 2025 ESPResSo meetings
 
+## 2025-11-18
+
+### Performance-portable libraries
+
+* compilation issues solved for the CrayClang compiler toolchain ([#5201](https://github.com/espressomd/espresso/pull/5201))
+* heFFTe integration is progressing well ([#5189](https://github.com/espressomd/espresso/pull/5189)), but performance bottlenecks are still present
+
 ## 2025-10-28
 
 ### Boltzmann inversion tutorial
