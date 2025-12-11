@@ -6,17 +6,17 @@ ESPResSo 5.0
 
 This is a major release. New features were added, deprecated features were removed. The API has changed, and some of these changes are silent, i.e. warnings aren't necessarily emitted when running a script designed for ESPResSo 4.x that relies on features that have significantly changed in in ESPResSo 5.0.
 
-A major focus of this release is replacing the original
-lattice-Boltzmann and electrokinetics codes by the waLBerla library.
-This structural change will allow the community to develop new LB and EK methods via
-pystencils and lbmpy and couple them to ESPResSo's molecular
+With this release, we replace the original lattice-Boltzmann and electrokinetics solvers by ones backed by the waLBerla library.
+The solvers are bsaed on automated code generation via LbmPy and PyStencils. This will allow the community to develop new LB and EK methods and couple them to ESPResSo's molecular
 dynamics engine with relative ease.
-In addition, OpenMP parallelization and MPI+OpenMP parallelization were introduced.
+Moreover, this release includes initial support for shared-memory parallism for short-ranged force calculation, P3M electrostatics and lattice-Boltzmann hydrodynamics. For now, using this feature is only recommended for simulations running on several CPU cores and a single GPU. 
 
 Added functionality
 -------------------
 
 * The original LB and EK methods have been completely replaced with equivalent implementations based on the high-performance waLBerla library (#4726). This is a major API change that requires adapting all LB and EK scripts to use the new classes and arguments.
+
+* LB now support Lees-Edwards boundary conditions (#4977).
 
 * LB and EK methods now support setting boundary slip velocities on individual nodes (#4252).
 
@@ -42,6 +42,8 @@ Added functionality
 
 * It is now possible to extract particle neighbor lists with `system.analysis.particle_neighbor_pids()` (#4662). This feature will help prototyping simulations that interface with machine-learned potentials, which take a list of particle positions as input and output the force on the central particle.
 
+* Observable `PairwiseDistances` and accumulator `ContactTime` were introduced to track the contact time, i.e. number of consecutive time steps during which two particles are closer than a cutoff value (#5032).
+
 * The bond breakage feature now supports angle bonds (#4716).
 
 * Instrumentation tools Caliper, CUDA-GDB and kernprof are now natively supported (#4747).
@@ -50,7 +52,6 @@ Added functionality
 
 * Tabulated interaction `TabulatedNonBonded` got a new method `set_analytical()` to automatically set the energy and force from the analytical expression of the potential using SymPy (#5019).
 
-* Observable `PairwiseDistances` and accumulator `ContactTime` were introduced to track the contact time, i.e. number of consecutive time steps during which two particles are closer than a cutoff value (#5032).
 
 Changed requirements
 --------------------
@@ -104,7 +105,6 @@ Interface changes
 
 * The original EK class `Electrokinetics` was removed in favor of `EKSpecies` (#2701, #4726).
 
-* LB now support Lees-Edwards boundary conditions (#4977).
 
 * Self-propelled particles (swimmers) have been completely re-implemented (#4745).
   The propulsion mechanism can now only be set up with a force. When coupling
