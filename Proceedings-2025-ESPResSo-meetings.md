@@ -1,5 +1,28 @@
 # Proceedings of the 2025 ESPResSo meetings
 
+## 2025-12-09
+
+### P3M improvements
+
+* P3M algorithm now implements real-to-complex FFT
+   * the grid in Fourier space is almost twice as small, which speeds up long-range energy/force/pressure calculation
+   * 25% speed-up on 1 core, for larger core counts the speed-up is not consistent (see second figure in [5204 (comment)](https://github.com/espressomd/espresso/pull/5204#issuecomment-3580860540), axes are logarithmic)
+   * the parallel efficiency decreased since the data point for the 1 core case is used as the baseline
+* serial code in the charge assignment and force assignment functions was ported to OpenMP to leverage shared memory parallelism
+   * enabled with CMake option `-D ESPRESSO_BUILD_WITH_SHARED_MEMORY_PARALLELISM=ON`
+
+### New virtual sites implementations
+
+#### Stoner-Wohlfarth method
+
+* new method for magnetodynamics ([#5188](https://github.com/espressomd/espresso/pull/5188))
+* dipole moment can now be decoupled from the quaternion
+* Néel relaxation is now available
+
+#### Center of mass virtual sites
+
+* one can now create interactions with the center of mass of a molecule; forces are redistributed from the virtual site to all particles in molecule ([#5199](https://github.com/espressomd/espresso/pull/5199))
+
 ## 2025-11-18
 
 ### Performance-portable libraries
