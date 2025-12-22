@@ -124,31 +124,36 @@ export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${HOME}/bin/scafaco
 
 == Compilation issues ==
 
-=== Compiler error with GCC 11 ===
+=== Compiler error due to incomplete type in stl_pair and recursive_variant ===
 
-ESPResSo 4.1.3 and 4.1.4 are missing includes. Apply the patch for 4.1.3 ([https://src.fedoraproject.org/rpms/espresso/blob/77dad47afa6330ab64b14ce1417ec1f99174b88e/f/espresso-gcc11.patch <tt>rpms/espresso@77dad47a</tt>]) or 4.1.4 ([https://src.fedoraproject.org/rpms/espresso/blob/e7dd6efa3bb0bbdcc22815e433830db73a407ade/f/espresso-gcc11.patch <tt>rpms/espresso@e7dd6efa</tt>]).
+ESPResSo 5.0 requires GCC >= 12. When using Clang-based compiler toolchains (Clang, CrayClang, InteLLVM, AppleClang, etc.), one has to choose the C++ library implementation, e.g. libc++ (LLVM C++ library) or libstdc++ (GCC C++ library). On Linux operating systems, Clang-based compiler toolchains often pick up the libstdc++ library. Its "version" cannot be determined programmatically; when GCC is the selected compiler, the GCC version can be used as a proxy, but when another compiler is used, one has to manually check it is picking up a supported C++ library version. Each C++ version (C++20, C++23, etc.) is supported by multiple GCC C++ library versions (11, 12, 13, etc.) via ifdefs on the C++ version. Each GCC major release (11, 12, 13, etc.) brings quality-of-life improvements to template-based functions/classes in the STL that simplify SFINAE in client codes.
 
-=== Compiler error with boost::optional ===
+For example, on a Fedora operating system, using Clang and libstdc++ from GCC 11, the script interface fails to compile with this error message:
 
-Error message:
 ```
-/usr/include/boost/serialization/optional.hpp:98:8: error: ‘version’ is not a class template
-   98 | struct version<boost::optional<T> > {
-```
-or
-```
-/usr/include/boost/serialization/optional.hpp:98:8: error: explicit specialization of undeclared template struct ‘version'
-/usr/include/boost/serialization/version.hpp:36:8: error: redefinition of ‘version'
+In file included from /usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/utility:70:
+/usr/lib/gcc/x86_64-redhat-linux/11/../../../../include/c++/11/bits/stl_pair.h:218:11: error: field has incomplete type
+'ScriptInterface::impl::recursive_variant<ScriptInterface::None, bool, int, unsigned long, double, std::basic_string<char>,
+std::filesystem::path, std::shared_ptr<ScriptInterface::ObjectHandle>, Utils::Vector<bool, 3>, Utils::Vector<int, 3>,
+Utils::Vector<double, 2>, Utils::Vector<double, 3>, Utils::Vector<double, 4>, std::vector<int>, std::vector<double>>'
+      _T2 second;                ///< The second member
+          ^
 ```
 
-ESPResSo 4.1.3 and 4.1.4 are hit by a bug in Boost 1.74.0. Apply the patch in [https://github.com/espressomd/espresso/issues/3864#issuecomment-718515450 #3864 (comment)].
+The path would show <tt>/usr/include/c++/11/utility</tt> on an Ubuntu operating system. The issue here lies in the definition of the ESPResSo recursive variant, which only became viable with new SFINAE definitions introduced in the STL header files of GCC 12.
+
+The solution consists in adapting the compiler command line to select libstdc++ 12 (or any later version):
+
+```sh
+cmake .. -D CMAKE_CXX_FLAGS=" -I/usr/include/x86_64-linux-gnu/c++/12 -I/usr/include/c++/12 --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/12"
+```
 
 === Compiler error with std::get ===
 
 Error message:
 
 ```
-/work/jgrad/espresso422/src/utils/include/utils/get.hpp(28): error:
+/work/user/espresso422/src/utils/include/utils/get.hpp(28): error:
 no instance of overloaded function "std::get" matches the argument list
     argument types are: (
         const thrust::THRUST_200302_860_NS::detail::tuple_of_iterator_references<
@@ -191,18 +196,18 @@ Patch:
 Error message:
 
 ```
-/work/jgrad/espresso422/src/utils/include/utils/flatten.hpp: In static member function ‘static OutputIterator
+/work/user/espresso422/src/utils/include/utils/flatten.hpp: In static member function ‘static OutputIterator
 Utils::detail::flatten_impl<Container, OutputIterator, <template-parameter-1-3> >::apply(const Container&, OutputIterator)’:
-/work/jgrad/espresso422/src/utils/include/utils/flatten.hpp:31:21: error: ‘__T0’ was not declared in this scope; did you mean ‘__y0’?
+/work/user/espresso422/src/utils/include/utils/flatten.hpp:31:21: error: ‘__T0’ was not declared in this scope; did you mean ‘__y0’?
    31 |       out = flatten_impl<decltype(e), OutputIterator>::apply(e, out);
       |                     ^~~~
       |                     __y0
-/work/jgrad/espresso422/src/utils/include/utils/flatten.hpp:31:41: error: template argument 1 is invalid
+/work/user/espresso422/src/utils/include/utils/flatten.hpp:31:41: error: template argument 1 is invalid
    31 |       out = flatten_impl<decltype(e), OutputIterator>::apply(e, out);
       |                                         ^
 CMake Error at Espresso_core_generated_EspressoSystemInterface_cuda.cu.o.Release.cmake:274 (message):
   Error generating file
-  /work/jgrad/espresso422/build/src/core/CMakeFiles/Espresso_core.dir//./Espresso_core_generated_EspressoSystemInterface_cuda.cu.o
+  /work/user/espresso422/build/src/core/CMakeFiles/Espresso_core.dir//./Espresso_core_generated_EspressoSystemInterface_cuda.cu.o
 ```
 
 Affects ESPResSo 4.2 built with CUDA. More details in [https://github.com/espressomd/espresso/pull/4991 espressomd/espresso#4991].
@@ -224,6 +229,25 @@ Patch:
  
      return out;
 ```
+
+=== Compiler error with GCC 11 ===
+
+ESPResSo 4.1.3 and 4.1.4 are missing includes. Apply the patch for 4.1.3 ([https://src.fedoraproject.org/rpms/espresso/blob/77dad47afa6330ab64b14ce1417ec1f99174b88e/f/espresso-gcc11.patch <tt>rpms/espresso@77dad47a</tt>]) or 4.1.4 ([https://src.fedoraproject.org/rpms/espresso/blob/e7dd6efa3bb0bbdcc22815e433830db73a407ade/f/espresso-gcc11.patch <tt>rpms/espresso@e7dd6efa</tt>]).
+
+=== Compiler error with boost::optional ===
+
+Error message:
+```
+/usr/include/boost/serialization/optional.hpp:98:8: error: ‘version’ is not a class template
+   98 | struct version<boost::optional<T> > {
+```
+or
+```
+/usr/include/boost/serialization/optional.hpp:98:8: error: explicit specialization of undeclared template struct ‘version'
+/usr/include/boost/serialization/version.hpp:36:8: error: redefinition of ‘version'
+```
+
+ESPResSo 4.1.3 and 4.1.4 are hit by a bug in Boost 1.74.0. Apply the patch in [https://github.com/espressomd/espresso/issues/3864#issuecomment-718515450 #3864 (comment)].
 
 === Cannot import io when building the Cython code ===
 
