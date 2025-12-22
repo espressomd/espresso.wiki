@@ -124,9 +124,9 @@ export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${HOME}/bin/scafaco
 
 == Compilation issues ==
 
-=== Compiler error due to incomplete type in stl_pair and recursive_variant ===
+=== Compiler error due to unsupported libstdc++ ===
 
-ESPResSo 5.0 requires GCC >= 12. When using Clang-based compiler toolchains (Clang, CrayClang, InteLLVM, AppleClang, etc.), one has to choose the C++ library implementation, e.g. libc++ (LLVM C++ library) or libstdc++ (GCC C++ library). On Linux operating systems, Clang-based compiler toolchains often pick up the libstdc++ library. Its "version" cannot be determined programmatically; when GCC is the selected compiler, the GCC version can be used as a proxy, but when another compiler is used, one has to manually check it is picking up a supported C++ library version. Each C++ version (C++20, C++23, etc.) is supported by multiple GCC C++ library versions (11, 12, 13, etc.) via ifdefs on the C++ version. Each GCC major release (11, 12, 13, etc.) brings quality-of-life improvements to template-based functions/classes in the STL that simplify SFINAE in client codes.
+ESPResSo 5.0 requires GCC >= 12. When using Clang-based compiler toolchains (Clang, CrayClang, InteLLVM, AppleClang, etc.), one has to choose the C++ library implementation, e.g. libc++ (LLVM C++ library) or libstdc++ (GCC C++ library). On Linux operating systems, Clang-based compiler toolchains often pick up the libstdc++ library. Each C++ version (C++20, C++23, etc.) is supported by multiple GCC C++ library versions (11, 12, 13, etc.) via ifdefs on the C++ version. Each GCC major release (11, 12, 13, etc.) brings quality-of-life improvements to template-based functions/classes in the STL that simplify SFINAE in client codes.
 
 For example, on a Fedora operating system, using Clang and libstdc++ from GCC 11, the script interface fails to compile with this error message:
 
@@ -142,10 +142,15 @@ Utils::Vector<double, 2>, Utils::Vector<double, 3>, Utils::Vector<double, 4>, st
 
 The path would show <tt>/usr/include/c++/11/utility</tt> on an Ubuntu operating system. The issue here lies in the definition of the ESPResSo recursive variant, which only became viable with new SFINAE definitions introduced in the STL header files of GCC 12.
 
-The solution consists in adapting the compiler command line to select libstdc++ 12 (or any later version):
+The solution is to adapt the C++ compiler command lines to select libstdc++ 12 (or any later version). For example on Ubuntu, the CMake command line could look like this:
 
 ```sh
-cmake .. -D CMAKE_CXX_FLAGS=" -I/usr/include/x86_64-linux-gnu/c++/12 -I/usr/include/c++/12 --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/12"
+CC=clang-20 CXX=clang++-20 CUDACXX=clang++-20 CUDAARCHS="75;86" cmake .. \
+  -D ESPRESSO_BUILD_WITH_CUDA=ON -D CUDAToolkit_ROOT="/usr/local/cuda-12.3" \
+  -D CMAKE_CXX_FLAGS=" -I/usr/include/x86_64-linux-gnu/c++/12 -I/usr/include/c++/12 --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/12" \
+  -D CMAKE_CUDA_FLAGS="-I/usr/include/x86_64-linux-gnu/c++/12 -I/usr/include/c++/12 --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/12 --cuda-path=/usr/local/cuda-12.3" \
+  -D CMAKE_SHARED_LINKER_FLAGS="-Wl,-L/usr/lib/gcc/x86_64-linux-gnu/12" \
+  -D CMAKE_EXE_LINKER_FLAGS="-Wl,-L/usr/lib/gcc/x86_64-linux-gnu/12"
 ```
 
 === Compiler error with std::get ===
