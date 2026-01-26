@@ -13,7 +13,7 @@ Installation instructions for Linux and macOS are available online for the follo
 The software is available via package managers on:
 
 * Fedora: [https://src.fedoraproject.org/rpms/espresso espresso]
-* openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/python3-espressomd python3-espressomd] (package name will change to "espresso" around mid-August 2025)
+* openSUSE Tumbleweed: [https://build.opensuse.org/package/show/devel:languages:python:numeric/espresso espresso]
 * EasyBuild: [https://github.com/easybuilders/easybuild-easyconfigs/blob/4488df01d52d8de7639116a632eb54f68b75f29f/easybuild/easyconfigs/e/ESPResSo ESPResSo-4.2.2-foss-2023b]
 * EESSI: [https://github.com/Neves-P/software-layer/blob/7368d39d3ebbe9370f59755eb4fb304ac76e3811/easystacks/software.eessi.io/2023.06/accel/nvidia/eessi-2023.06-eb-4.9.3-2023a-CUDA.yml#L3 ESPResSo-4.2.2-foss-2023a-CUDA-12.1.1]
 * EESSI-dev: [https://github.com/multixscale/dev.eessi.io-espresso ESPResSo/8aa60cecd56cdd10ab62042c567552f347374f36-foss-2023b] (development version)
@@ -49,27 +49,13 @@ The output of the <tt>jupyter lab</tt> command will show the localhost URL and t
 
 Copy one of these URLs in your browser to connect to the local server. If port 8888 is already busy, you can use another port with e.g. <tt>-p 8891:8888</tt> in the Docker command; in that case the output of <tt>jupyter lab</tt> will incorrectly show 8888 in the URL and you will have to replace it with 8891.
 
-== In a Gitpod environment ==
+== In Codespaces ==
 
-Users with a registered account on Gitpod can create a workspace suitable for building ESPResSo. The workspace automatically pulls dependencies and builds the source code in the default configuration. This usually takes 15 min. Here is the direct link:
+Codespaces users can create a workspace suitable for building ESPResSo. This usually takes 15 min. Here is the direct link:
 
-[https://gitpod.io/#https://github.com/espressomd/espresso https://gitpod.io/#https://github.com/espressomd/espresso].
+[https://codespaces.new/espressomd/espresso https://codespaces.new/espressomd/espresso]
 
-Once the build has completed, use the terminal to run simulation scripts:
-
-```sh
-$ ./pypresso ../samples/p3m.py
-```
-
-or start a JupyterLab session:
-
-```sh
-$ cd ${GITPOD_REPO_ROOT}/build/doc/tutorials
-$ ../../ipypresso lab --NotebookApp.allow_origin="$(gp url 8888)" \
-    --port=8888 --no-browser
-```
-
-In the bottom-right corner of the IDE, a notification will appear in a box to mention port 8888 is now active. Click the orange button "Make public" to open that port and then Ctrl+click one of the urls in the terminal output to open JupyterLab in a pop-up window. Some web browsers may block the pop-up and ask you to confirm opening an url that starts with <tt>https://8888-espressomd-espresso-</tt>, if that's the case, click on "Allow" to open JupyterLab in a new browser tab. For more information, please refer to the [https://espressomd.github.io/doc/running.html#running-in-the-cloud relevant section in the user guide].
+Instructions to trigger the build and run Jupyter Notebooks are available [https://github.com/jngrad/espresso/blob/56650c84701c70279d822fa2fdae1131a79beb69/.devcontainer/Readme.md here].
 
 == In a Binder instance ==
 
