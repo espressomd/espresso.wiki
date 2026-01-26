@@ -4,13 +4,20 @@ These are the draft release notes for ESPResSo 5.0.0 ([milestone](https://github
 ESPResSo 5.0
 ============
 
+
 This is a major release. New features were added, deprecated features were removed. The API has changed, and some of these changes are silent, i.e. warnings aren't necessarily emitted when running a script designed for ESPResSo 4.x that relies on features that have significantly changed in in ESPResSo 5.0.
 
-With this release, we replace the original lattice-Boltzmann and electrokinetics solvers by ones backed by the waLBerla library.
-The solvers are based on automated code generation via LbmPy and PyStencils.
-This will allow the community to develop new LB and EK methods and couple them to ESPResSo's molecular dynamics engine with relative ease.
-Moreover, this release includes initial support for shared-memory parallelism for short-ranged force calculation, P3M electrostatics and lattice-Boltzmann hydrodynamics.
-For now, using this feature is only recommended for simulations running on several CPU cores and a single GPU.
+Highlights of the release include
+
+* rewrite of lattice-Boltzmann and electrokinetic using solvers backed by the waLBerla framework. For LB, this includes enhanced capabilities including vectorization support on the CPU and multi-GPu support, per-cell boundary conditions to build arbitrary geometries, per-particle friction coefficients, and Lees-Edwards boundary conditions.
+* faster writing of simulation trajectories using the H5MD file format, particularly in parallel simulations
+* per-particle selection of equation of motion
+* the thermalized Stoner-Wolfarth model for magnetodynamics, and the ability to obtain local magnetic fields at the particles'positions
+* virtual sites trackiong the center of mass of a group of particles
+* initial support for shared-memory paralellism for some scenarios
+* several new tutorials, e.g., on the sedimentation of particles in a fluid, the Boltzmann inversion technique, and electrode modelling.
+
+
 
 Added functionality
 -------------------
