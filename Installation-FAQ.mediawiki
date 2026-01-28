@@ -313,6 +313,16 @@ export OMPI_MCA_hwloc_base_binding_policy="l3cache"
 export OMPI_MCA_rmaps_base_mapping_policy="l3cache"
 ```
 
+=== Yaksa warnings when a simulation terminates ===
+
+When using MPICH built with Yaksa (default in Fedora 43 for most CPU architectures), a warning may be emitted when Python exits:
+
+```
+[WARNING] yaksa: 1 leaked handle pool objects
+```
+
+This warning finds its origin in Boost.MPI <= 1.83, where a custom MPI datatype for the C++ bool type is allocated on the first communication involving a boolean value, but the MPI datatype isn't freed in the Boost MPI environment destructor. See [https://github.com/boostorg/mpi/pull/154 boostorg/mpi#154] and [https://github.com/boostorg/mpi/pull/163 boostorg/mpi#163] for more details.
+
 === Unit tests runtime error about libcuda.so ===
 
 The following error message can appear if your OpenMPI library was built with CUDA support but your hardware doesn't have a CUDA-capable GPU:
