@@ -83,7 +83,7 @@ using Cell = Testing::Cell<Particle>;
 Configure tests in [https://github.com/espressomd/espresso/tree/python/src/core/unit_tests/CMakeLists.txt src/core/unit_tests/CMakeLists.txt] using the syntax
 
 ```cmake
-unit_test(NAME <mytest> SRC <mytest.cpp> [DEPENDS <target1>[, ...]] [NUM_PROC <N>])
+unit_test(NAME <mytest> SRC <mytest.cpp> [DEPENDS <target1>[ ...]] [NUM_PROC <N>])
 ```
 
 where <tt>NUM_PROC</tt> instructs CTest to run the binary through MPI with
@@ -117,7 +117,7 @@ The test file path can be followed by one of these modifiers:
 * <tt>-v</tt> to print test names in real time
 * <tt>TestClass</tt> to run only that particular unittest class
 * <tt>TestClass.test_example</tt> to run only that particular unittest class method
-* <tt>Test__axis_x</tt> to instantiate a class <tt>Test</tt> with parameters <tt>["axis_x"]</tt> (only for generative test cases marked with the <tt>ARGUMENTS</tt> option in <tt>testsuite/python/CMakeLists.txt</tt>)
+* <tt>Test__axis_x</tt> to instantiate a class <tt>Test</tt> with parameters <tt>["axis_x"]</tt> (only for generative test cases marked with the <tt>ARGUMENTS</tt> option in <tt>testsuite/python/CMakeLists.txt</tt>, for example checkpoint tests)
 
 == Writing tests ==
 
@@ -167,8 +167,8 @@ Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite
 ```cmake
 python_test(FILE <mytest.py>
             MAX_NUM_PROC <N>
-            [LABELS <label1> [, ...]]
-            [DEPENDENCIES <../dependency1.py>[, ...]])
+            [LABELS <label1> [ ...]]
+            [DEPENDENCIES <dependency1.py>[ ...]])
 ```
 
 where <tt>MAX_NUM_PROC</tt> instructs CTest to run the script through MPI
@@ -205,9 +205,9 @@ module because of their non-standard filenames. Some scripts need to be
 imported together in the same Python session for them to work, while others
 need to access resources (i.e. .dat files) found in the same directory as
 the scripts. This last issue is solved by copying the complete
-<tt>/samples</tt> directory to <tt>/build/testsuite/scripts/samples/local_samples</tt>, the
-<tt>/doc/tutorials</tt> directory to <tt>/build/testsuite/scripts/tutorials/local_tutorials</tt> and the
-<tt>/maintainer/benchmarks</tt> directory to <tt>/build/testsuite/scripts/benchmarks/local_benchmarks</tt>.
+<tt>/samples</tt> directory to <tt>/build/testsuite/samples/local_samples</tt>, the
+<tt>/doc/tutorials</tt> directory to <tt>/build/testsuite/tutorials/local_tutorials</tt> and the
+<tt>/maintainer/benchmarks</tt> directory to <tt>/build/testsuite/benchmarks/local_benchmarks</tt>.
 
 Since importing a Python script causes its execution, the simulation will
 run upon import, at which point all global variables become accessible to
@@ -286,12 +286,12 @@ of the numerical results being tested. Here is one method in bash:
 
 ```bash
 test_type="samples"  # or test_type="tutorials"
-test_name="dpd"      # or test_name="02-charged_system-1"
-make local_${test_type}
-cd testsuite/scripts/${test_type}/
+test_name="dpd"      # or test_name="charged_system"
+make -j$(nproc) local_${test_type}
+cd testsuite/${test_type}/
 for i in {1..100}; do
-  rm -f local_${test_type/tutorials/${test_type}/${test_name%-[0-9]}}/${test_name}_processed.py
-  ../../../pypresso test_${test_name}.py
+  rm -f local_${test_type}/${test_name%-[0-9]}/${test_name}__processed.py
+  ../../pypresso test_${test_name}.py
   if [ $? != "0" ]; then
     echo "failure after ${i} trials"
     break
@@ -299,20 +299,20 @@ for i in {1..100}; do
 done
 ```
 
-Store new tests in [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples testsuite/scripts/samples/],
-[https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials testsuite/scripts/tutorials/] and
-[https://github.com/espressomd/espresso/tree/python/testsuite/scripts/benchmarks testsuite/scripts/benchmarks/].
+Store new tests in [https://github.com/espressomd/espresso/tree/python/testsuite/samples testsuite/samples/],
+[https://github.com/espressomd/espresso/tree/python/testsuite/tutorials testsuite/tutorials/] and
+[https://github.com/espressomd/espresso/tree/python/testsuite/benchmarks testsuite/benchmarks/].
 
 == CMakeLists.txt ==
 
-Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/samples/CMakeLists.txt testsuite/scripts/samples/CMakeLists.txt]
-and [https://github.com/espressomd/espresso/tree/python/testsuite/scripts/tutorials/CMakeLists.txt testsuite/scripts/tutorials/CMakeLists.txt] using the syntax
+Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/samples/CMakeLists.txt testsuite/samples/CMakeLists.txt]
+and [https://github.com/espressomd/espresso/tree/python/testsuite/tutorials/CMakeLists.txt testsuite/tutorials/CMakeLists.txt] using the syntax
 
 ```cmake
 sample_test(FILE <mytest.py>
             [LABELS "<label1>[; ...]"]
             [SUFFIX "<suffix>"]
-            [DEPENDENCIES <../dependency1.py>[, ...]])
+            [DEPENDENCIES <dependency1.py>[ ...]])
 ```
 
 for samples, or <tt>tutorial_test()</tt> for tutorials and their bonus scripts.
@@ -412,7 +412,7 @@ The following tests FAILED:
 Configure tests in [https://github.com/espressomd/espresso/tree/python/testsuite/cmake/CMakeLists.txt testsuite/cmake/CMakeLists.txt] using the syntax
 
 ```cmake
-cmake_test(FILE <mytest.sh> [DEPENDENCIES <../dependency1.sh>[, ...]])
+cmake_test(FILE <mytest.sh> [DEPENDENCIES <dependency1.sh>[ ...]])
 ```
 
 Files listed in <tt>DEPENDENCIES</tt> are passed to <tt>configure_file()</tt>.
