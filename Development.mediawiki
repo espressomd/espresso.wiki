@@ -114,7 +114,7 @@ for common simulation techniques (P3M algorithm, LJ liquid) and bash scripts to 
 == Running individual benchmarks ==
 
 All benchmarks rely on the <tt>argparse</tt> module to tweak their simulation parameters.
-Use <tt>pypresso --help lj.py</tt> to show the list of command line options. Several
+Use <tt>pypresso lj.py --help</tt> to show the list of command line options. Several
 benchmarks provide a <tt>--visualizer</tt> option to visualize the simulation box.
 
 == Running a benchmark suite ==
@@ -122,7 +122,7 @@ benchmarks provide a <tt>--visualizer</tt> option to visualize the simulation bo
 The benchmark suite is based on the CTest framework. By default, each simulation will run with
 MPI using 1, 2, 4, 8 and 16 threads. The timing statistics will be stored as comma-separated values.
 
-=== For a single configuration ===
+=== For a single myconfig file ===
 
 Procedure:
 * customize the benchmark simulation parameters by editing the <tt>python_benchmark()</tt> calls in [https://github.com/espressomd/espresso/blob/python/maintainer/benchmarks/CMakeLists.txt <tt>CMakeLists.txt</tt>]
@@ -134,7 +134,7 @@ The data is appended to a file <tt>benchmarks.csv.part</tt>.
 
 To automatize that task for multiple myconfig files and/or multiple commits, see the next section.
 
-=== For multiple configurations ===
+=== For multiple myconfig files or multiple commits ===
 
 The benchmarks can be executed in a loop over multiple commits and myconfig files.
 The loop is designed to halt and run a cleanup action at the first error using <tt>set -e</tt>.
