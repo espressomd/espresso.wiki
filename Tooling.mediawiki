@@ -13,7 +13,7 @@ You will need a recent version of CMake to compile the code. If your version of
 CMake is too old, you can install a newer one with the <tt>pip</tt> package manager:
 
 ```sh
-python3 -m pip install --user 'cmake==3.22'
+python -m pip install 'cmake>=4.2.0'
 ```
 
 The build time can be reduced by using [https://ccache.samba.org/ ccache].
@@ -39,10 +39,10 @@ The build system integrates well with static analysis tools:
 
 [https://clang.llvm.org/extra/clang-tidy/ Clang-Tidy]:
 ```sh
-cmake .. -D ESPRESSO_BUILD_WITH_CLANG_TIDY=ON
+CC=clang CXX=clang++ cmake .. -D ESPRESSO_BUILD_WITH_CLANG_TIDY=ON
 ```
 
-[https://sourceforge.net/projects/cppcheck/ Cppcheck]:
+[https://cppcheck.sourceforge.io Cppcheck]:
 ```sh
 cmake .. -D ESPRESSO_BUILD_WITH_CPPCHECK=ON -D CMAKE_BUILD_TYPE=Debug -D ESPRESSO_BUILD_WITH_CUDA=OFF
 ```
@@ -56,7 +56,7 @@ scan-build -k -o static-analysis/ make -j$(nproc) check_unit_tests
 
 [https://include-what-you-use.org/ include-what-you-use]:
 ```sh
-cmake .. -D CMAKE_CXX_INCLUDE_WHAT_YOU_USE="iwyu;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config.hpp"
+CC=clang CXX=clang++ cmake .. -D CMAKE_CXX_INCLUDE_WHAT_YOU_USE="path/to/include-what-you-use;-Xiwyu;--no_fwd_decls;-Xiwyu;--max_line_length=120;-Xiwyu;--keep=config/config.hpp""
 ```
 = Python packages =
 
@@ -64,13 +64,13 @@ Make sure all dependencies listed in [https://github.com/espressomd/espresso/blo
 are installed on your machine. This can be achieved with the following command:
 
 ```sh
-python3 -m pip install --user -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 or with the following command, if you only want a specific subset:
 
 ```sh
-python3 -m pip install --user -c requirements.txt cython numpy scipy matplotlib
+python3 -m pip install -c requirements.txt cython numpy scipy matplotlib
 ```
 
 The <tt>pip</tt> package manager will typically install the most recent version of a package,
@@ -78,7 +78,7 @@ unless a version that meets the requirements is already available on the compute
 You can pin a package version like so:
 
 ```sh
-python3 -m pip install --user 'scipy==1.6.0'
+python3 -m pip install 'scipy==1.16.3'
 ```
 
 Some of these dependencies will install binaries, e.g. sphinx, jupyter and autopep.
@@ -216,7 +216,7 @@ The project uses [https://pypi.org/project/autopep8/ autopep8], [https://clang.l
 We recommend that contributors install the necessary dependencies and run the linter and formatters before opening a PR. The Python dependencies are listed at the end of [https://github.com/espressomd/espresso/blob/python/requirements.txt <tt>requirements.txt</tt>] and can be installed locally using the following syntax:
 
 ```sh
-python3 -m pip install --user -c requirements.txt autopep8 pylint pycodestyle
+python3 -m pip install -c requirements.txt autopep8 pylint pycodestyle
 ```
 
 Here are a few commands to get you started with pre-commit:
