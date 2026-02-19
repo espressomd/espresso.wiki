@@ -17,8 +17,6 @@ Highlights of the release include
 * initial support for shared-memory paralellism for some scenarios
 * several new tutorials, e.g., on the sedimentation of particles in a fluid, the Boltzmann inversion technique, and electrode modelling.
 
-
-
 Added functionality
 -------------------
 
@@ -33,7 +31,7 @@ Added functionality
 
 * The OpenGL visualizer now uses different colors for arrows representing fluid velocities and slip velocities (#4252).
 
-* ESPResSo now supports the ZnDraw visualizer (#4967, #5115).
+* ESPResSo now supports the ZnDraw visualizer (#4967, #5115, #5217).
 
 * ESPResSo now has Atomic Simulation Environment (ASE) bindings (#4912), including calculators (#5162). One application is interfacing ESPResSo with machine-learned potentials.
 
@@ -73,9 +71,7 @@ Changed requirements
 
 * The project now requires C++20 and CUDA 12 (#4612, #4931).
 
-* The Intel oneAPI C++ Compiler is now recognized by the CMake build system (#4532).
-
-* The Cray Clang compiler is now recognized by the CMake build system (#5201).
+* The build system now fully supports the Intel oneAPI C++ Compiler (#4532), the Cray Clang compiler (#5201), and the NVIDIA HPC SDK (#5257).
 
 * The minimal version of all dependencies was increased (#4532, #4612, #4717, #4931, #5093, #5201): CMake >= 3.27.6, Python >= 3.11, Cython >= 3.0.4, Boost >= 1.83, CUDA >= 12.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 12.2, Clang >= 18.1, AppleClang >= 17.0, CrayClang >= 17.0, Intel oneAPI C++ Compiler >= 2023.1, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository. CUDA 12.6 and later versions are now supported (#5129).
 
@@ -111,6 +107,8 @@ Improved documentation
 
 * A machine-learned potentials tutorial was added (#4982).
 
+* An atomistic water simulation tutorial was added (#5174).
+
 * An electrodes tutorial with ICC/ELC/ELC-IC was added (#4784).
 
 * A Boltzmann inversion tutorial was added (#5187).
@@ -141,6 +139,8 @@ Interface changes
   to a LB fluid, a real particle and a virtual site are used to create the dipole.
 
 * The long-range actors API was completely redesigned (#4749).
+
+* CPU and GPU algorithms now have a unified Python class (#5230). Pass optional argument `gpu=True` to the constructor to select the GPU backend. For example, class `espressomd.electrostatics.P3MGPU` was removed in favor of `espressomd.electrostatics.P3M`, which now manages both the CPU and GPU backends.
 
 * The virtual sites API was completely redesigned (#4820, #4603).
 
@@ -207,7 +207,7 @@ Performance enhancements
 
 * The `RegularDecomposition` cell system no longers uses a ghost layer when the simulation has only 1 MPI rank (and any number of OpenMP threads), which improves performance of a Lennard-Jones simulation by 11% for 1 thread (#5157).
 
-* Shared-memory parallelism (OpenMP) is now supported in short-range force calculation (#5097), Coulomb and Dipolar P3M (#5086, #5189), LB and EK (#5083).
+* Shared-memory parallelism (OpenMP) is now supported in short-range force calculation (#4754, #5097), Coulomb and Dipolar P3M (#5086, #5189), LB and EK (#5083).
 
 Bug fixes
 ---------
@@ -245,6 +245,8 @@ Bug fixes
   that supports extended precision floating-point numbers (#5136).
 
 * OpenMPI 5.0 now longer triggers random PRRTE errors at system exit (#5093).
+
+* Default-constructed `Utils::Vector` and `Utils::Array` objects are now properly zero-initialized (#5257). In previous releases, the default constructor could accidentally leave the underlying data uninitialized when using the NVHPC compiler toolchain and building at the -O2 or -O3 optimization level (#5263).
 
 Under the hood changes
 ----------------------
