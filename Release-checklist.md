@@ -32,7 +32,7 @@ Create the release candidate:
 * Run CI jobs that are set to manual
 * Push the release
    + Fetch the release candidate
-   + Update version number from `X.Y-dev` to `X.Y.Z` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
+   + Update version number `X.Y.Z` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
    + Push to the relevant branch
    + In the CI of that branch, run all jobs
    + Workflow:
@@ -40,8 +40,7 @@ Create the release candidate:
         ```bash
         git checkout -b 4.0 4.0rc
         vi CMakeLists.txt
-        vi src/config/version.hpp.in
-        git add CMakeLists.txt src/config/version.hpp.in
+        git add CMakeLists.txt
         git commit -S -m 'Update version number to 4.0'
         git verify-commit HEAD
         git push upstream 4.0
@@ -50,8 +49,7 @@ Create the release candidate:
         ```bash
         git checkout -b 4.1 4.1rc
         vi CMakeLists.txt
-        vi src/config/version.hpp.in
-        git add CMakeLists.txt src/config/version.hpp.in
+        git add CMakeLists.txt
         git commit -S -m 'Update version number to 4.1'
         git verify-commit HEAD
         git push upstream 4.1
@@ -67,59 +65,9 @@ Create the release candidate:
         git push upstream 4.1.2rc:4.1
         ```
    + Relevant thread: [#2585](https://github.com/espressomd/espresso/pull/2585#issuecomment-487079922)
-* Make tarball
-   + Create tarball
-     ```bash
-     release="4.1.2"
-     tarball="espresso-${release}.tar.gz"
-     # fetch the bash script
-     cd /work/jgrad/git
-     mkdir git-archive-all
-     git clone https://github.com/meitar/git-archive-all.sh.git git-archive-all
-     # tar the release branch
-     cd /work/jgrad/git/espresso-fork
-     git fetch upstream ${release}
-     git checkout ${release}
-     bash ../git-archive-all/git-archive-all.sh --format tar.gz --prefix "espresso/" ${tarball}
-     ```
-   + Manually unpack tarball, configure with maxset and test installation + documentation
-     ```bash
-     tar xfz ${tarball}
-     cd espresso
-     mkdir build
-     cd build
-     cp ../maintainer/configs/maxset.hpp myconfig.hpp
-     rm -rf /tmp/espresso-unit-tests
-     cmake .. -D ESPRESSO_BUILD_WITH_CUDA=ON -D ESPRESSO_BUILD_WITH_HDF5=ON \
-         -D ESPRESSO_BUILD_WITH_STOKESIAN_DYNAMICS=ON -D ESPRESSO_BUILD_WITH_SCAFACOS=ON \
-         -D CMAKE_INSTALL_PREFIX=/tmp/espresso-unit-tests -D ESPRESSO_CTEST_ARGS=-j$(nproc)
-     make -j $(nproc)
-     make -j $(nproc) check_unit_tests
-     make -j $(nproc) check_python
-     make -j $(nproc) check_tutorials
-     make -j $(nproc) check_samples
-     make -j $(nproc) check_benchmarks
-     make check_cmake_install
-     make doxygen
-     make -j $(nproc) sphinx
-     user_guide_html=$(realpath doc/sphinx/html)
-     echo -e '\n\nraise ImportError("")' >> src/python/espressomd/visualization.py
-     make -j 3 tutorials_html
-     cd doc/tutorials
-     mkdir html
-     python3 ../../../maintainer/CI/deploy_tutorials.py
-     rsync -a --files-from=deploy_list.txt ./ html
-     jupyter_html=$(realpath html)
-     make -j $(nproc) check_utils
-     ```
-   + Sign tarball
-     ```bash
-     gpg --output ${tarball}.sig --detach-sig ${tarball}
-     gpg --verify ${tarball}.sig ${tarball}
-     ```
 
 ## No changes after this
-* Tag release and upload tarball+signature using [Draft a new release](https://github.com/espressomd/espresso/releases/new)
+* Publish release using [Draft a new release](https://github.com/espressomd/espresso/releases/new)
 * Deploy static documentation to the website
    + In a local fork of [espressomd/espressomd.github.io](https://github.com/espressomd/espressomd.github.io), do:
      ```bash
@@ -152,4 +100,4 @@ Create the release candidate:
 * Post release notes to the users mailing list (espressomd-users@nongnu.org)
 * Update the python branch
    + Port improvements from the release into the python branch: release notes, grammar/spell checking, new authors, etc.
-   + Update version number from `X.Y-dev` to `X.Y+1-dev` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt) and `X.Y+1` in [`/src/config/version.hpp.in`](https://github.com/espressomd/espresso/blob/python/src/config/version.hpp.in)
+   + Update version number from `X.Y.Z` to `X.Y+1.0` in [`/CMakeLists.txt`](https://github.com/espressomd/espresso/blob/python/CMakeLists.txt)
