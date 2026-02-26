@@ -20,7 +20,7 @@ Create the release candidate:
    + Update names of core developers if applicable
    
 ### For all releases
-* Update [`/NEWS`](https://github.com/espressomd/espresso/blob/python/NEWS) file to include release notes for current release
+* Update [`/CHANGELOG.md`](https://github.com/espressomd/espresso/blob/python/CHANGELOG.md) file to include release notes for current release
 * Spell and grammar check comments and docs
    + Relevant thread: [#2216](https://github.com/espressomd/espresso/pull/2216)
 * Check and fix copyright headers
@@ -37,7 +37,7 @@ Create the release candidate:
    + In the CI of that branch, run all jobs
    + Workflow:
       - Major release: push to new branch "X.0"
-        ```bash
+        ```sh
         git checkout -b 4.0 4.0rc
         vi CMakeLists.txt
         git add CMakeLists.txt
@@ -46,7 +46,7 @@ Create the release candidate:
         git push upstream 4.0
         ```
       + Minor release: push to new branch "X.Y"
-        ```bash
+        ```sh
         git checkout -b 4.1 4.1rc
         vi CMakeLists.txt
         git add CMakeLists.txt
@@ -55,7 +55,7 @@ Create the release candidate:
         git push upstream 4.1
         ```
       + Bugfix release: push to old branch "X.Y"
-        ```bash
+        ```sh
         git checkout 4.1.2rc
         vi CMakeLists.txt
         git add CMakeLists.txt
@@ -70,17 +70,21 @@ Create the release candidate:
 * Publish release using [Draft a new release](https://github.com/espressomd/espresso/releases/new)
 * Deploy static documentation to the website
    + In a local fork of [espressomd/espressomd.github.io](https://github.com/espressomd/espressomd.github.io), do:
-     ```bash
+     ```sh
+     release=5.0.0
      git checkout landing_page
      sed -i -r "s/latest_release: [0-9\.]+/latest_release: ${release}/" metadata.yml
      git add metadata.yml
      git commit -m "Update to release ${release}"
-     cp -r ${user_guide_html} doc${release}
-     cp -r ${jupyter_html} tutorials${release}
+     unzip artifacts-sphinx.zip
+     unzip artifacts-tutorials.zip
+     mv build/doc/sphinx/html/ doc${release}
      rm doc${release}/.buildinfo
      echo -e '\n/* hide todo notes */\ndiv.admonition-todo {\n    display: none;\n}' >> doc${release}/_static/custom.css
-     python3 tutorials.py
+     mv build/doc/tutorials/html/ tutorials${release}
+     make tutorials.md
      mv tutorials.md tutorials${release}.md
+     rm -r build
      git checkout releases
      git add doc${release} tutorials${release}.md tutorials${release}
      git commit -m "Add ${release} user guide and tutorials"
@@ -89,14 +93,10 @@ Create the release candidate:
      ```
 * Close the corresponding milestone ([milestones](https://github.com/espressomd/espresso/milestones))
 * Update website using the CMS
-   + in https://espressomd.org/wordpress/documentation
-      - Update the latest release documentation
-      - Update list of tutorials if anything changed
    + in https://espressomd.org/wordpress/download
       - Update the latest release download (tarball link, release notes and git clone command)
    + in https://espressomd.org/wordpress
       - Add release news post
-      - Remove release posts of older versions
 * Post release notes to the users mailing list (espressomd-users@nongnu.org)
 * Update the python branch
    + Port improvements from the release into the python branch: release notes, grammar/spell checking, new authors, etc.
