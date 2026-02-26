@@ -69,11 +69,11 @@ Added functionality
 Changed requirements
 --------------------
 
-* The project now requires C++20 and CUDA 12 (#4612, #4931).
+* The project now requires C++20 and CUDA 12 (#3918, #4612, #4931).
 
 * The build system now fully supports the Intel oneAPI C++ Compiler (#4532), the Cray Clang compiler (#5201), and the NVIDIA HPC SDK (#5257).
 
-* The minimal version of all dependencies was increased (#4532, #4612, #4717, #4931, #5093, #5201): CMake >= 3.27.6, Python >= 3.11, Cython >= 3.0.4, Boost >= 1.83, CUDA >= 12.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 12.2, Clang >= 18.1, AppleClang >= 17.0, CrayClang >= 17.0, Intel oneAPI C++ Compiler >= 2023.1, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository. CUDA 12.6 and later versions are now supported (#5129).
+* The minimal version of all dependencies was increased (#4532, #4612, #4717, #4931, #5093, #5201, #5223): CMake >= 3.27.6, Python >= 3.11, Cython >= 3.0.4, Boost >= 1.83, CUDA >= 12.0, OpenMPI >= 4.0, MPICH >= 3.4.1, GCC >= 12.2, Clang >= 18.1, AppleClang >= 17.0, CrayClang >= 17.0, Intel oneAPI C++ Compiler >= 2023.1, and Python packages versions are pinned on versions available in the Ubuntu 22.04 repository. CUDA 12.6 and later versions are now supported (#5129).
 
 * The waLBerla library is now a dependency for all LB and EK methods (#2701, #4726). If not found, it is built from sources automatically.
 
@@ -112,6 +112,8 @@ Improved documentation
 * An electrodes tutorial with ICC/ELC/ELC-IC was added (#4784).
 
 * A Boltzmann inversion tutorial was added (#5187).
+
+* A Grand Canonical Monte Carlo tutorial was added (#4670).
 
 * The electrokinetics tutorial was completely rewritten and now features chemical reactions (#4782).
 
@@ -172,6 +174,8 @@ Interface changes
 
 * Bonds breakage can now be triggered manually (#4995). This is meant to be used in Lees-Edwards simulations with a time-dependent shear, since bonds extending across the shear boundary can increase in length without a change in particle positions when the simulation time increases.
 
+* `Analysis.particle_energy()` was renamed to `Analysis.particle_non_bonded_energy()` to better reflect the calculated quantity, since kinetic, bonded, electrostatic and magnetostatic contributions are not part of this energy (#5226)
+
 Removed functionality
 ---------------------
 
@@ -214,7 +218,7 @@ Bug fixes
 
 * UTF-8 strings are now supported in all features (#5128).
 
-* Updating an active non-bonded interactions via e.g. `system.non_bonded_inter[0, 0].lennard_jones.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction.
+* Updating an active non-bonded interactions via e.g. `system.non_bonded_inter[0, 0].lennard_jones.set_params()` now uses the default arguments when optional arguments are missing and raises an error when required arguments are missing (#4558). In previous ESPResSo versions, missing optional and required arguments would be recycled from the previous state of the non-bonded interaction (#4569).
 
 * Thermalized LB simulations are now fully decorrelated (#4845, #4848). In previous ESPResSo versions, the LB thermostat `seed` argument was actually used as the RNG counter, thus ensemble runs would produce almost the same trajectory.
 
@@ -247,6 +251,8 @@ Bug fixes
 * OpenMPI 5.0 now longer triggers random PRRTE errors at system exit (#5093).
 
 * Default-constructed `Utils::Vector` and `Utils::Array` objects are now properly zero-initialized (#5257). In previous releases, the default constructor could accidentally leave the underlying data uninitialized when using the NVHPC compiler toolchain and building at the -O2 or -O3 optimization level (#5263).
+
+* Thole corrections are no longer part of the energy calculated by `Analysis.particle_non_bonded_energy()` (#5226)
 
 Under the hood changes
 ----------------------
