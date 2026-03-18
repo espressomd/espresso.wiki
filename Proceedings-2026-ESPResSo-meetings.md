@@ -1,5 +1,24 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-03-17
+
+### Planned color gradient feature
+
+* re-usable building blocks in the `LBWalberlaImpl` class were moved out of the class to simplify the creation of new LB schemes
+* an unthermalized two-phase color gradient scheme is currently being developed (both fluids have the same density but different viscosities)
+
+### 5.1 release wishlist
+
+* [milestone](https://github.com/espressomd/espresso/milestone/15)
+* prioritized features:
+   * make kokkos and OpenMP mandatory (they are optional in 5.0)
+      * needed to improve parallel performance
+      * would massively reduce number of `myconfig.hpp` features, since enabling all optional particle properties would no longer negatively impact performance
+   * find drop-in replacement for Boost.MPI
+      * would massively simplify installation on HPC clusters and allow packaging on Pypi
+   * simplify external forces updates by machine-learned potentials
+   * merge Monte Carlo Python re-implementation
+
 ## 2026-01-20
 
 ### Recent API changes in the development branch
