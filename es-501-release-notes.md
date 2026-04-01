@@ -1,4 +1,4 @@
-These are the draft release notes for ESPResSo 5.0.1 ([milestone](https://github.com/espressomd/espresso/milestone/15)).
+These are the draft release notes for ESPResSo 5.0.1 ([milestone](https://github.com/espressomd/espresso/milestone/16)).
 
 ## ESPResSo 5.0.1
 
