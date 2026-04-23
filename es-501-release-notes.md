@@ -16,11 +16,18 @@ ticket numbers on https://github.com/espressomd/espresso
 * Missing feature guards in the short-range loop that prevented compiling ESPResSo were added (#5274). Only affected the compilation of ESPResSo when configured with `-D ESPRESSO_BUILD_WITH_SHARED_MEMORY_PARALLELISM=ON` and with a custom `myconfig.hpp` file that contained a small number of features.
 * Configuring ESPResSo with `-D ESPRESSO_BUILD_WITH_SHARED_MEMORY_PARALLELISM=ON` no longer enables hardware-specific optimizations as a side-effect (#5286).
 * Floating-point exceptions (FPE) instrumentation is now temporarily disabled when calling third-party libraries known to raise FPE flags (#5286). In addition, user-requested hardware-specific optimization flags that introduce FPE as a side-effect of speculative execution are automatically disabled when FPE instrumentation is enabled.
+* Features in the `myconfig.hpp` file are now evaluated transitively (#5297). All ESPResSo versions since 4.0.0 would only activate implied features up to one degree of separation, leading to inconsistent feature activation. For example, if feature A is requested in `myconfig.hpp`, and A depends on B, and B depends on C, only A and B would be activated. This issue can be encountered when a small number of high-level features are enabled in `myconfig.hpp`, for example requesting magnetodynamics would activate dipoles but not rotation, preventing ESPResSo from being compiled. Starting with release 5.0.1, the entire dependency tree is evaluated.
+* A source of undefined behavior that would cause a double free when ESPResSo was built with the nvc++ compiler version up to and including 26.3 was resolved (#5302).
 
 ### Improved functionality
 
 * The Lees-Edwards boundary conditions restriction was lifted from the cluster analysis function (#4965).
 * The ELC error formula now follows the original paper and allows for ELC and ELCIC to tune to slightly larger summation limits (#5280).
+
+### Improved performance
+
+* The electrokinetics CPU kernels now support OpenMP (#5287)
+* The LB/EK GPU VTK writers now carry out a single CUDA memcopy per local domain (#5283). This removes a performance regression introduced in 5.0.0.
 
 ### Improved documentation
 
@@ -29,4 +36,6 @@ ticket numbers on https://github.com/espressomd/espresso
 
 ### Under the hood changes
 
-* A few harmless compiler diagnostics are now silenced at build time (#5274, #5286).
+* A few harmless compiler diagnostics are now silenced (#5274, #5283, #5286).
+* The LB/EK GPU kernels are now compiled with OpenMP support (#5292).
+* Library hdf5 version 2.0 is now fully supported (#5296).
