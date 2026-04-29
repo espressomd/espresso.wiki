@@ -1,5 +1,14 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-04-28
+
+* Python re-implementation of reaction methods ([#4765](https://github.com/espressomd/espresso/pull/4765))
+   * enables custom acceptance criteria
+* Python re-implementation of ELC and ELCIC
+* OpenMP, Kokkos, and Cabana are now mandatory
+* the bond loop and energy calculation kernels are now OpenMP-parallel
+* 5.0.1 bugfix release in preparation ([changelog](https://github.com/espressomd/espresso/wiki/es-501-release-notes))
+
 ## 2026-03-17
 
 ### Planned color gradient feature
