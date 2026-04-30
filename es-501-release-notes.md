@@ -12,7 +12,9 @@ ticket numbers on https://github.com/espressomd/espresso
 ### Bug fixes
 
 * The Lees-Edwards shear velocity is now properly handled in the simulation engine (#5282). A sign error was introduced in 5.0.0.
+* Electrokinetics unit conversion was fixed (#5304). This required introducing a new parameter `tau` to `EKNone` and `EKFFT`.
 * Dihedral bonds checkpointing was fixed (#5279). A regression introduced in 5.0.0 prevented the checkpointing mechanism from reloading dihedral bonds.
+* The VTK reader can now parse unstructured VTK files that contain boundaries (#5303).
 * Missing feature guards in the short-range loop that prevented compiling ESPResSo were added (#5274). Only affected the compilation of ESPResSo when configured with `-D ESPRESSO_BUILD_WITH_SHARED_MEMORY_PARALLELISM=ON` and with a custom `myconfig.hpp` file that contained a small number of features.
 * Configuring ESPResSo with `-D ESPRESSO_BUILD_WITH_SHARED_MEMORY_PARALLELISM=ON` no longer enables hardware-specific optimizations as a side-effect (#5286).
 * Floating-point exceptions (FPE) instrumentation is now temporarily disabled when calling third-party libraries known to raise FPE flags (#5286). In addition, user-requested hardware-specific optimization flags that introduce FPE as a side-effect of speculative execution are automatically disabled when FPE instrumentation is enabled.
@@ -23,6 +25,7 @@ ticket numbers on https://github.com/espressomd/espresso
 
 * The Lees-Edwards boundary conditions restriction was lifted from the cluster analysis function (#4965).
 * The ELC error formula now follows the original paper and allows for ELC and ELCIC to tune to slightly larger summation limits (#5280).
+* The Electrokinetics `EKNone` solver is now available on the GPU (#5304).
 
 ### Improved performance
 
