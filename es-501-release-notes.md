@@ -31,6 +31,7 @@ ticket numbers on https://github.com/espressomd/espresso
 
 * The electrokinetics CPU kernels now support OpenMP (#5287)
 * The LB/EK GPU VTK writers now carry out a single CUDA memcopy per local domain (#5283). This removes a performance regression introduced in 5.0.0.
+* The DPD pair force is now optimized for the standard ramps k=1 and k=2 (#5300).
 
 ### Improved documentation
 
@@ -42,3 +43,4 @@ ticket numbers on https://github.com/espressomd/espresso
 * A few harmless compiler diagnostics are now silenced (#5274, #5283, #5286).
 * The LB/EK GPU kernels are now compiled with OpenMP support (#5292).
 * Library hdf5 version 2.0 is now fully supported (#5296).
+* Library Kokkos is no longer built in-place with features deprecated in version 4.0 (#5313).
