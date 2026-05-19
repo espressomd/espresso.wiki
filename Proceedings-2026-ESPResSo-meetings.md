@@ -1,5 +1,30 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-05-19
+
+### Bugfix release 5.0.1
+
+* bugfix release almost complete ([changelog](https://github.com/espressomd/espresso/wiki/es-501-release-notes))
+* no new bug was reported on the mailing list (thread: [ESPResSo 5.0.1 code freeze](https://lists.nongnu.org/archive/html/espressomd-users/2026-05/msg00000.html))
+
+### RSE 102 course
+
+Link to [course material](https://github.com/RSE-102/Lecture-Material) and [course curriculum](https://campus.uni-stuttgart.de/cusonline/wbLv.wbShowLVDetail?pStpSpNr=420424).
+
+Feedback from participants:
+- teaches foundational skills to work on and collaborate on software more efficiently
+- skills are transferable, e.g. pip packaging guidelines can be used to structure small projects that are not meant to be deposited on Pypi, yet might be shared with coworkers or deposited on DaRUS
+- some topics like SOLID principles and containerization are extremely useful, yet easy to overlook (or impossible to discover) in a self-taught environment, i.e. one needs to actively engage with them with a worksheet to realize how valuable they are
+- SOLID principles and design patterns help understand how existing codes are structured, and help write code that is more sustainable and easier to modify/extend
+- the course is also useful to participants with prior experience in RSEng, because the scope is broad enough that some topics will be new
+- course attendance should take place early in the Ph.D. journey, if possible at the start of the M.Sc. to really benefit from compound interest
+- the reflection day is a valuable part of the course and helps overcome sources of friction when adopting new skills in one's everyday software development practice
+- suggestions for improvement:
+   - include agentic AI best practices ([ticket](https://github.com/RSE-102/Lecture-Material/issues/24))
+   - provide installation instructions for Docker ([ticket](https://github.com/RSE-102/Lecture-Material/issues/32))
+   - create branching exercises for students with different levels of proficiency (e.g. pip for beginners and vu for false beginners)
+   - course communication should better reflect that M.Sc. students are eligible to attend
+
 ## 2026-04-28
 
 * Python re-implementation of reaction methods ([#4765](https://github.com/espressomd/espresso/pull/4765))
