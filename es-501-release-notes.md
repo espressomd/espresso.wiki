@@ -13,6 +13,8 @@ ticket numbers on https://github.com/espressomd/espresso
 
 * The Lees-Edwards shear velocity is now properly handled in the simulation engine (#5282). A sign error was introduced in 5.0.0.
 * Electrokinetics unit conversion was fixed (#5304). This required introducing a new parameter `tau` to `EKNone` and `EKFFT`.
+* EK node and slice getters now return the imposed value for nodes with boundary conditions (#5327).
+* EK GPU and EK CPU objects can no longer be mixed in the same EK container (#5327).
 * Dihedral bonds checkpointing was fixed (#5279). A regression introduced in 5.0.0 prevented the checkpointing mechanism from reloading dihedral bonds.
 * Interpolation-based constraints built from a grid now properly check the input grid is larger than the simulation box (#5324). This prevents segmentation faults when the input grid is too small.
 * The VTK reader can now parse unstructured VTK files that contain boundaries (#5303).
