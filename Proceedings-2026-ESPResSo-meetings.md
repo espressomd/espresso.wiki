@@ -1,5 +1,16 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-07-21
+
+### DPD pressure
+
+* the DPD stress observable and DPD stress analysis functions were renamed to pressure and no longer add a negative sign
+* the pressure tensor is no longer transposed; this bug didn't affect symmetric potentials
+
+### Array-based storage
+
+* the switch to array-based particle storage will improve scalability of LJ and P3M algorithms
+
 ## 2026-05-19
 
 ### Bugfix release 5.0.1
