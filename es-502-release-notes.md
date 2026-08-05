@@ -20,18 +20,26 @@ ticket numbers on https://github.com/espressomd/espresso
 * The DPD pressure tensor now includes the noise contribution (#5332). The DPD noise contribution was missing since release 4.1.0.
 * The DPD stress tensor was replaced with the DPD pressure tensor: `system.analysis.dpd_stress()` was removed in favor of `system.analysis.dpd_pressure()` and `espressomd.observables.DPDStress` was removed in favor of `espressomd.observables.DPDPressure` (#5398). The removed features were returning the negative of the transpose of the pressure tensor.
 * DPD force calculation is now skipped in excluded pairs (#5343).
+* Excluded particle pairs now work again in the ghost layer (#5334). The regression was introduced in release 5.0.0.
 * The DipolarP3M method now requires a `prefactor` argument (#5378).
+* The integrator now always recalculates forces when argument `recalc_forces=True` is given (#5350).
 * The `SpheroCylinder` shape no longer generates random constraint distances and forces when the `direction` argument is missing (#5344).
 * The `Torus` shape no longer random or NaN distances and forces when a particle lies on the torus symmetry axis, torus surface, or torus core circle (#5346).
 * hdf5 files can now write particle charges and forces independently of each other (#5366). Previously, selecting the forces would automatically select charges too, and vice-versa. The regression was introduced in March 2022 and affected all versions since the 4.2.0 release.
+* hdf5 1D time series no longer feature a spurious null entry in the first time step (#5342).
 * EK species added to an EK container must now have the same tau (#5383).
 * LB node populations must now be exactly 19 values (#5384).
 * `LBVelocityProfile` optional defaults are no longer ignored (#5375).
+* LB particle coupling now gracefully handles ghost particles pointing to deleted particles (#5406). Release 5.0.0 introduced a regression that could potentially cause a simulation to crash if a particle was deleted and then coupled to a LB fluid.
 * `system.analysis.angular_momentum()` and `system.analysis.center_of_mass()` now accept `p_type=-1` as a sentinel value to select all non-virtual particles (#5373).
 * The cluster analysis `fractal_dimension()` method now generates a clear error message when argument `dr` is missing (#5374).
 * `system.analysis.calc_rh()` now reject chains shorter than 2 beads (#5371).
+* Accumulators now require `delta_N` to be greater than zero (#5358).
 * Tabulated potentials now support constant potentials with a single bin (#5369).
 * Checkpointing now works for systems without a time step (#5365).
+* The reaction algorithms exhaustive O(N) exclusion-range check (`search_algorithm="order_n"`, the default) now also works when the exclusion radius is larger than the ghost layer (#5386).
+* Reaction algorithms method `change_reaction_constant()` now properly parses the `reaction_id` argument (#5339).
+* Reaction algorithms method `set_cylindrical_constraint_in_z_direction()` now properly documents its arguments (#5376).
 
 ### Improved functionality
 
