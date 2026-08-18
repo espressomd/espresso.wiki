@@ -1,5 +1,20 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-08-18
+
+### 5.1 release update
+
+* [milestone](https://github.com/espressomd/espresso/milestone/15)
+* new features: stress tensor for magnetic interactions, dihedral bonds and rigid bonds (rattle)
+* magnetodynamics for DP3M
+* performance improvements: fully multi-threaded FFT for single-node P3M and Ekin, multi-node asynchronous ghost communication, short-range loop force kernels optimized for different combinations of active feature, buffered and multi-threaded pressure/energy calculators, multi-threaded DipolarDirectSum, multi-threaded Monte Carlo
+
+### 5.0.2 release update
+
+* [milestone](https://github.com/espressomd/espresso/milestone/17)
+* multiple performance improvements
+* major ELCIC bugfixes
+
 ## 2026-07-21
 
 ### DPD pressure
