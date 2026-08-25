@@ -13,16 +13,18 @@ ticket numbers on https://github.com/espressomd/espresso
 
 * The multiple tau correlator `finalize()` method no longer discards compression results (#5335).
 * The lattice-Boltzmann method now properly exchanges LB populations during ghost communication (#5382). A regression was introduced in release 5.0.0 that could lead to incorrect LB flux density profiles immediately after updating a LB node density from the Python interface.
-* FENE bonds compressed beyond their limit now throw an exception during energy calculation (#5352).
+* FENE bonds compressed beyond their limit now raise an exception during energy calculation (#5352).
 * Zero-length vectors are now properly handled during vector normalization (#5349). The old behavior would lead to divisions by zero in the thermalized Stoner–Wohlfarth model for magnetodynamics.
-* Mass-related analysis functions now throw an exception when no particle is found (#5372).
+* Mass-related analysis functions now raise an exception when no particle is found (#5372).
 * ParticleSlice objects initialized with unsorted pids now return particle properties in the requested order, rather than in ascending order (#5336).
 * The DPD pressure tensor now includes the noise contribution (#5332). The DPD noise contribution was missing since release 4.1.0.
 * The DPD stress tensor was replaced with the DPD pressure tensor: `system.analysis.dpd_stress()` was removed in favor of `system.analysis.dpd_pressure()` and `espressomd.observables.DPDStress` was removed in favor of `espressomd.observables.DPDPressure` (#5398). The removed features were returning the negative of the transpose of the pressure tensor.
 * DPD force calculation is now skipped in excluded pairs (#5343).
 * Excluded particle pairs now work again in the ghost layer (#5334). The regression was introduced in release 5.0.0.
-* The DipolarP3M method now requires a `prefactor` argument (#5378).
+* The `DipolarP3M` solver now requires a `prefactor` argument (#5378).
+* The `DipolarDirectSum` solver now raises an exception when a GPU is requested but feature `CUDA` was not compiled in (#5363).
 * The integrator now always recalculates forces when argument `recalc_forces=True` is given (#5350).
+* The `tune_skin()` parameters now undergo sanity checks (#5356).
 * The `SpheroCylinder` shape no longer generates random constraint distances and forces when the `direction` argument is missing (#5344).
 * The `Torus` shape no longer random or NaN distances and forces when a particle lies on the torus symmetry axis, torus surface, or torus core circle (#5346).
 * hdf5 files can now write particle charges and forces independently of each other (#5366). Previously, selecting the forces would automatically select charges too, and vice-versa. The regression was introduced in March 2022 and affected all versions since the 4.2.0 release.
@@ -34,15 +36,20 @@ ticket numbers on https://github.com/espressomd/espresso
 * LB particle coupling now gracefully handles ghost particles pointing to deleted particles (#5406). Release 5.0.0 introduced a regression that could potentially cause a simulation to crash if a particle was deleted and then coupled to a LB fluid.
 * `system.analysis.angular_momentum()` and `system.analysis.center_of_mass()` now accept `p_type=-1` as a sentinel value to select all non-virtual particles (#5373).
 * The cluster analysis `fractal_dimension()` method now generates a clear error message when argument `dr` is missing (#5374).
+* Calculating the fractal dimension of a degenerate cluster now raises an exception (#5370).
 * All `BreakageSpec` parameters are now required (#5368). Since release 4.2.0, parameter `defaulting breakage_length` would default to 0 when no value was provided by the user, and the method would automatically break all bonds of the specified type on the first integration step.
+* A bug in the bond breakage "none" specification was fixed (#5364).
 * `system.analysis.calc_rh()` now reject chains shorter than 2 beads (#5371).
 * Accumulators now require `delta_N` to be greater than zero (#5358).
+* `PairwiseDistances` and `ContactTimes` now work with MPI (#5338).
+* The `EnergyCriterion` cut-off argument is now mandatory (#5362). Previously, the argument would default to zero if omitted.
 * Tabulated potentials now support constant potentials with a single bin (#5369).
 * Checkpointing now works for systems without a time step (#5365).
 * The reaction algorithms exhaustive O(N) exclusion-range check (`search_algorithm="order_n"`, the default) now also works when the exclusion radius is larger than the ghost layer (#5386).
 * Reaction algorithms method `change_reaction_constant()` now properly parses the `reaction_id` argument (#5339).
 * Reaction algorithms method `set_cylindrical_constraint_in_z_direction()` now properly documents its arguments (#5376).
 * The ELCIC method is no longer compatible with GPU solvers (#5409). It was never implemented for the GPU, but was accidentally made available for GPU in the Python interface of release 4.2.0. When enabled on a GPU solver, it would silently skip image charges.
+* Missing per-type particle radii in Stokesian Dynamics now raise an exception instead of triggering a MPI deadlock (#5359).
 
 ### Improved functionality
 
