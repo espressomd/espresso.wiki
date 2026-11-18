@@ -11,6 +11,7 @@ ticket numbers on https://github.com/espressomd/espresso
 
 ### Bug fixes
 
+* Particle torques are no longer accidentally transformed from body frame to lab frame twice per time step when forces are not reused (#5470). The Brownian, Stokesian, and Euler propagation modes were particularly affected by this bug, although in principle all propagation modes could potentially read torques in the wrong reference frame depending on how the user would instruct the integrator to handle forces and torques on the first integration step. Likewise, the Python interface particle handle getter `p.torque_lab` could return incorrect torques depending on which propagation mode was used to integrate its equations of motion. Simulation scripts that started with all particle directors aligned along the z-axis may not necessarily have been affected by this bug, if there was a single call to `system.integrator.run()` for the entire simulation. This bug was confirmed to affect ESPResSo 4.2.2 for the Brownian rotational dynamics when virtual sites relative are present and for the Stokesian rotational dynamics.
 * The multiple tau correlator `finalize()` method no longer discards compression results (#5335).
 * The lattice-Boltzmann method now properly exchanges LB populations during ghost communication (#5382). A regression was introduced in release 5.0.0 that could lead to incorrect LB flux density profiles immediately after updating a LB node density from the Python interface.
 * FENE bonds compressed beyond their limit now raise an exception during energy calculation (#5352).
@@ -23,6 +24,8 @@ ticket numbers on https://github.com/espressomd/espresso
 * Excluded particle pairs now work again in the ghost layer (#5334). The regression was introduced in release 5.0.0.
 * The `DipolarP3M` solver now requires a `prefactor` argument (#5378).
 * The `DipolarDirectSum` solver now raises an exception when a GPU is requested but feature `CUDA` was not compiled in (#5363).
+* The ELCIC method now assigns mirror forces to the correct particles (#5424).
+* The ELCIC method is no longer compatible with GPU solvers (#5409). It was never implemented for the GPU, but was accidentally made available for GPU in the Python interface of release 4.2.0. When enabled on a GPU solver, it would silently skip image charges.
 * The integrator now always recalculates forces when argument `recalc_forces=True` is given (#5350).
 * The `tune_skin()` parameters now undergo sanity checks (#5356).
 * The `SpheroCylinder` shape no longer generates random constraint distances and forces when the `direction` argument is missing (#5344).
@@ -34,9 +37,12 @@ ticket numbers on https://github.com/espressomd/espresso
 * LB node populations must now be exactly 19 values (#5384).
 * `LBVelocityProfile` optional defaults are no longer ignored (#5375).
 * LB particle coupling now gracefully handles ghost particles pointing to deleted particles (#5406). Release 5.0.0 introduced a regression that could potentially cause a simulation to crash if a particle was deleted and then coupled to a LB fluid.
+* LB particle coupling now properly rescales the coupling force when tau is an integer multiple of the MD time step, i.e. when there are multiple MD time steps per LB time step (#5473).
+* `system.change_volume_and_rescale_particles("xyz")` now computes the scaling factor for each dimension independently instead of assuming a cubic box, instead of silently corrupting y/z particle positions in rectangular boxes (#5337).
 * `system.analysis.angular_momentum()` and `system.analysis.center_of_mass()` now accept `p_type=-1` as a sentinel value to select all non-virtual particles (#5373).
 * The cluster analysis `fractal_dimension()` method now generates a clear error message when argument `dr` is missing (#5374).
 * Calculating the fractal dimension of a degenerate cluster now raises an exception (#5370).
+* `GlueToSurface` now validates the arity of parameters `bond_centers` and `bond_vs`, for consistency with `BindAtPointOfCollision` and `BindCenters` (#5367).
 * All `BreakageSpec` parameters are now required (#5368). Since release 4.2.0, parameter `defaulting breakage_length` would default to 0 when no value was provided by the user, and the method would automatically break all bonds of the specified type on the first integration step.
 * A bug in the bond breakage "none" specification was fixed (#5364).
 * `system.analysis.calc_rh()` now reject chains shorter than 2 beads (#5371).
@@ -48,8 +54,9 @@ ticket numbers on https://github.com/espressomd/espresso
 * The reaction algorithms exhaustive O(N) exclusion-range check (`search_algorithm="order_n"`, the default) now also works when the exclusion radius is larger than the ghost layer (#5386).
 * Reaction algorithms method `change_reaction_constant()` now properly parses the `reaction_id` argument (#5339).
 * Reaction algorithms method `set_cylindrical_constraint_in_z_direction()` now properly documents its arguments (#5376).
-* The ELCIC method is no longer compatible with GPU solvers (#5409). It was never implemented for the GPU, but was accidentally made available for GPU in the Python interface of release 4.2.0. When enabled on a GPU solver, it would silently skip image charges.
 * Missing per-type particle radii in Stokesian Dynamics now raise an exception instead of triggering a MPI deadlock (#5359).
+* The soft-sphere potential now properly handles pathological cases that arise when particles overlap (#5355).
+* The ZnDraw visualizer forces data exchange was fixed (#5435).
 
 ### Improved functionality
 
@@ -62,10 +69,13 @@ ticket numbers on https://github.com/espressomd/espresso
 ### Improved documentation
 
 * It is now possible to show the docstring of bound C++ methods in Jupyter notebooks with Shift+Tab, and in Python interpreters via the `help()` function (#5413). In previous releases, their docstrings were empty.
+* A sign error in the LJ tutorial long-range correction formula was fixed (#5438)
 
 ### Under the hood changes
 
 * Support for the nvc toolchain as C compiler and the nvc++ and nvcc toolchains as C++ host compilers was improved (#5394).
+* Support for the Clang 22 and nvcc 13.4 toolchains was improved (#5432).
+* Support for Open MPI 5.0, CMake 4.0, ASAN, and LSAN was improved (#5458).
 * Relocatable device code and separable CUDA compilation are no longer enabled by default by the CMake project (#5394).
 * Deprecated C++20 features were removed to allow building the project in C++26 mode (#5397).
 * The Caliper and NLopt version requirements were increased (#5394, #5397).
