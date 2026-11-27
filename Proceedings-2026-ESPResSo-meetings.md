@@ -1,5 +1,24 @@
 # Proceedings of the 2026 ESPResSo meetings
 
+## 2026-11-24
+
+### Update to pystencils 2
+
+* new code generation based on sweepgen (#5468)
+* kernel development will be more sustainable
+* kernels for ARM/RISC-V/ROCm could potentially be generated on-the-fly in a reproducible way during the build process with all optimizations of the host hardware enabled, i.e. we would no longer have to ship the kernels with ESPResSo
+* merging will be delayed to ESPResSo 5.2 due to the size of the project
+
+## 2026-10-27
+
+### CPU performance benchmarks
+
+* LJ and P3M received major performance updates: non-blocking communication, optimized FFT layouts and plans
+* simulations can now run with 1 MPI per node (all cores of a node share work with OpenMP)
+   * although, for many MD methods performance improves when allocating more than 1 MPI rank per node
+   * the exact distribution of MPI ranks vs OpenMP threads per node to use for best performance depends on the algorithms active in the simulation (e.g. FFT)
+   * when using multiple MPI ranks per node, they almost always communicate via shared memory anyway (requires hardware with unified memory)
+
 ## 2026-08-18
 
 ### 5.1 release update
