@@ -14,6 +14,9 @@ ticket numbers on https://github.com/espressomd/espresso
 * Particle torques are no longer accidentally transformed from body frame to lab frame twice per time step when forces are not reused (#5470). The Brownian, Stokesian, and Euler propagation modes were particularly affected by this bug, although in principle all propagation modes could potentially read torques in the wrong reference frame depending on how the user would instruct the integrator to handle forces and torques on the first integration step. Likewise, the Python interface particle handle getter `p.torque_lab` could return incorrect torques depending on which propagation mode was used to integrate its equations of motion. Simulation scripts that started with all particle directors aligned along the z-axis may not necessarily have been affected by this bug, if there was a single call to `system.integrator.run()` for the entire simulation. This bug was confirmed to affect ESPResSo 4.2.2 for the Brownian rotational dynamics when virtual sites relative are present and for the Stokesian rotational dynamics.
 * The multiple tau correlator `finalize()` method no longer discards compression results (#5335).
 * The lattice-Boltzmann method now properly exchanges LB populations during ghost communication (#5382). A regression was introduced in release 5.0.0 that could lead to incorrect LB flux density profiles immediately after updating a LB node density from the Python interface.
+* The LB thermostat now properly rescales the particle coupling force when the MD time step and LB time step are different (#5473).
+* The LB checkpointing mechanism now properly restores LB velocities (#5479). A regression was introduced in release 5.0.0 that could lead to incorrect velocity interpolation for particle coupling, LB boundaries, and Lees-Edwards, when reloading from a checkpoint file.
+* LB with Lees-Edwards now properly sanitizes the user-provided shear direction (#5481).
 * FENE bonds compressed beyond their limit now raise an exception during energy calculation (#5352).
 * Zero-length vectors are now properly handled during vector normalization (#5349). The old behavior would lead to divisions by zero in the thermalized Stoner–Wohlfarth model for magnetodynamics.
 * Mass-related analysis functions now raise an exception when no particle is found (#5372).
@@ -55,6 +58,7 @@ ticket numbers on https://github.com/espressomd/espresso
 * Reaction algorithms method `change_reaction_constant()` now properly parses the `reaction_id` argument (#5339).
 * Reaction algorithms method `set_cylindrical_constraint_in_z_direction()` now properly documents its arguments (#5376).
 * Missing per-type particle radii in Stokesian Dynamics now raise an exception instead of triggering a MPI deadlock (#5359).
+* Duplicate particle types in the Galilei `ComFixed` feature now longer lead to a segmentation fault (#5361). The `system.comfixed.types` getter now returns sorted entries, instead of entries in random order.
 * The soft-sphere potential now properly handles pathological cases that arise when particles overlap (#5355).
 * The ZnDraw visualizer forces data exchange was fixed (#5435).
 
@@ -69,7 +73,9 @@ ticket numbers on https://github.com/espressomd/espresso
 ### Improved documentation
 
 * It is now possible to show the docstring of bound C++ methods in Jupyter notebooks with Shift+Tab, and in Python interpreters via the `help()` function (#5413). In previous releases, their docstrings were empty.
-* A sign error in the LJ tutorial long-range correction formula was fixed (#5438)
+* A sign error in the LJ tutorial long-range correction formula was fixed (#5438).
+* The DPD non-bonded interaction documentation was completely rewritten (#5482).
+* The performance and memory usage implications of choosing large particle types are now documented (#5482).
 
 ### Under the hood changes
 
@@ -77,5 +83,7 @@ ticket numbers on https://github.com/espressomd/espresso
 * Support for the Clang 22 and nvcc 13.4 toolchains was improved (#5432).
 * Support for Open MPI 5.0, CMake 4.0, ASAN, and LSAN was improved (#5458).
 * Relocatable device code and separable CUDA compilation are no longer enabled by default by the CMake project (#5394).
+* CMake option `ESPRESSO_CMAKE_CUDA_ARCHITECTURES` was removed in favor of the standard `CMAKE_CUDA_ARCHITECTURES` (#5486).
 * Deprecated C++20 features were removed to allow building the project in C++26 mode (#5397).
 * The Caliper and NLopt version requirements were increased (#5394, #5397).
+* The `check` CMake target was redesigned to avoid core oversubscription when using the Ninja build system (#5484).
