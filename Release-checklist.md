@@ -64,6 +64,7 @@ Create the release candidate:
         git fetch upstream 4.1
         git push upstream 4.1.2rc:4.1
         ```
+   + Alternatively, the version update in the changelog and CMakeLists.txt can be achieved in the [GitHub interface](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) (VS code), in which case the commit will be signed by the GitHub private key
    + Relevant thread: [#2585](https://github.com/espressomd/espresso/pull/2585#issuecomment-487079922)
 
 ## No changes after this
@@ -86,6 +87,7 @@ Create the release candidate:
      mv tutorials.md tutorials${release}.md
      rm -r build
      git checkout releases
+     sed -i "s|(tutorials/|(tutorials${release}/|g" tutorials${release}.md
      git add doc${release} tutorials${release}.md tutorials${release}
      git commit -m "Add ${release} user guide and tutorials"
      git push origin releases:releases
