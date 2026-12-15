@@ -24,6 +24,7 @@
    * [4.2.2 release notes](es-422-release-notes)
    * [5.0.0 release notes](es-500-release-notes)
    * [5.0.1 release notes](es-501-release-notes)
-   -->
    * [5.0.2 release notes](es-502-release-notes)
+   -->
    * [5.1.0 release notes](es-510-release-notes)
+   * [5.2.0 release notes](es-520-release-notes)
